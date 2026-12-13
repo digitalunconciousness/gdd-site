@@ -1,0 +1,98 @@
+"""The look and the server's headers: the token colour pairs the stylesheet uses for text meet WCAG
+AA, the tokens are the house ones, and the Caddyfile sends the plan's headers."""
+from __future__ import annotations
+
+import pathlib
+import re
+import sys
+import unittest
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "tests"))
+
+CSS = (ROOT / "static" / "css" / "site.css").read_text()
+HOUSE = {"bg": "#150a28", "bg2": "#1f0f3d", "panel": "#1f1240", "border": "#3d1e6b",
+         "magenta": "#ff2e9f", "cyan": "#7dfaff", "lime": "#5ef2b0", "red": "#ff4d6d",
+         "amber": "#ffb74d", "text": "#ece3ff", "dim": "#9080b0"}
+
+
+def luminance(hex_colour: str) -> float:
+    h = hex_colour.lstrip("#")
+    out = []
+    for i in (0, 2, 4):
+        c = int(h[i:i + 2], 16) / 255
+        out.append(c / 12.92 if c <= 0.03928 else ((c + 0.055) / 1.055) ** 2.4)
+    r, g, b = out
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b
+
+
+def contrast(a: str, b: str) -> float:
+    la, lb = sorted((luminance(a), luminance(b)), reverse=True)
+    return (la + 0.05) / (lb + 0.05)
+
+
+class Tokens(unittest.TestCase):
+    def test_the_stylesheet_defines_the_house_tokens(self):
+        for name, value in HOUSE.items():
+            with self.subTest(name=name):
+                self.assertRegex(CSS, rf"--{name}:\s*{value};")
+
+    def test_text_pairs_meet_wcag_aa(self):
+        # Every foreground used for text, on every background it sits on. Normal text: 4.5:1.
+        fg = ("text", "dim", "cyan", "magenta", "lime", "amber", "red")
+        bg = ("bg", "bg2", "panel")
+        for f in fg:
+            for b in bg:
+                with self.subTest(fg=f, bg=b):
+                    self.assertGreaterEqual(contrast(HOUSE[f], HOUSE[b]), 4.5,
+                                            f"{f} on {b} is {contrast(HOUSE[f], HOUSE[b]):.2f}:1")
+
+    def test_focus_is_never_removed(self):
+        self.assertNotRegex(CSS, r"outline:\s*(none|0)\b")
+        self.assertIn(":focus-visible", CSS)
+
+    def test_no_browser_storage_or_cookies_in_our_script(self):
+        js = (ROOT / "static" / "js" / "search.js").read_text()
+        for word in ("localStorage", "sessionStorage", "indexedDB", "document.cookie", "fetch(", "http"):
+            self.assertNotIn(word, js)
+
+    def test_no_third_party_requests_in_layouts(self):
+        for p in (ROOT / "layouts").rglob("*.html"):
+            text = p.read_text()
+            # A plain link is fine; anything the browser loads by itself is not.
+            for m in re.finditer(r'(?:\bsrc="|<link\b[^>]*\bhref=")(https?://[^"]+)"', text):
+                with self.subTest(file=p.name, url=m.group(1)):
+                    self.fail("a layout loads from another host")
+            self.assertNotIn("fonts.googleapis", text)
+
+
+class Headers(unittest.TestCase):
+    CSP = ("default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; style-src 'self'; "
+           "img-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; "
+           "form-action 'none'; frame-ancestors 'none'")
+
+    def test_the_caddyfile_sends_the_plans_headers(self):
+        import serve
+        h = serve.caddy_headers()
+        self.assertEqual(h["Content-Security-Policy"], self.CSP)
+        self.assertEqual(h["X-Content-Type-Options"], "nosniff")
+        self.assertEqual(h["Referrer-Policy"], "no-referrer")
+        self.assertEqual(h["Permissions-Policy"], "camera=(), microphone=(), geolocation=()")
+
+    def test_caddy_serves_current_without_tls(self):
+        text = (ROOT / "deploy" / "Caddyfile").read_text()
+        self.assertIn("auto_https off", text)
+        self.assertIn("root * /srv/gdd/current", text)
+        self.assertIn(":80 {", text)
+
+    def test_hugos_privacy_embeds_are_all_disabled(self):
+        import tomllib
+        cfg = tomllib.loads((ROOT / "hugo.toml").read_text())
+        self.assertTrue(cfg["privacy"])
+        for name, section in cfg["privacy"].items():
+            with self.subTest(name=name):
+                self.assertIs(section.get("disable"), True)
+
+
+if __name__ == "__main__":
+    unittest.main()

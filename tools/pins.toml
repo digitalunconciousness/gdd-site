@@ -1,0 +1,41 @@
+# Every binary and font the build uses, pinned by version and sha256. tools/fetch_pins.py
+# downloads each file once, refuses it unless the sha256 matches, and keeps it in a cache named by
+# that hash. A version bump is a pull request that changes the url and the sha256 together.
+
+[hugo]
+version = "0.172.2"
+url = "https://github.com/gohugoio/hugo/releases/download/v0.172.2/hugo_0.172.2_linux-amd64.tar.gz"
+sha256 = "8f27e562529248dad36756f6f21a9b9564bf0bfa0e6e1c7157c35c8469e32980"
+member = "hugo"             # the file taken out of the archive, into .bin/
+
+[pagefind]
+version = "1.6.0"
+url = "https://github.com/Pagefind/pagefind/releases/download/v1.6.0/pagefind-v1.6.0-x86_64-unknown-linux-musl.tar.gz"
+sha256 = "004d40c9a644c995dadc42b8031196c6f17e7a6dacf9a6c15c63286dd6ead5f2"
+member = "pagefind"
+
+# The house fonts, from one google/fonts commit (the same files and hashes GATBOX's bootstrap
+# pins). A .ttf is converted to .woff2 with woff2_compress (Debian's woff2 package); each font's
+# OFL text is served beside it, as the licence asks.
+[fonts]
+commit = "23e54b51ddffbc7713c583748e3bd86f62b1fa4a"
+
+[[fonts.file]]
+path = "ofl/chakrapetch/ChakraPetch-SemiBold.ttf"
+sha256 = "45264de3204ddbd5fb3e14a2402acd5c630d16650ae5fc221d2c52da46a6734b"
+dest = "ChakraPetch-SemiBold.woff2"
+
+[[fonts.file]]
+path = "ofl/chakrapetch/OFL.txt"
+sha256 = "13831d02389d917d22fcfa6c79f98f8acbf61d230add0e73a4d4dc5f3bfb9e56"
+dest = "ChakraPetch-OFL.txt"
+
+[[fonts.file]]
+path = "ofl/sharetechmono/ShareTechMono-Regular.ttf"
+sha256 = "9ceab1f87414829af259c0f537573ae03ef7dd3147c0b27a36a1a0beb6732677"
+dest = "ShareTechMono-Regular.woff2"
+
+[[fonts.file]]
+path = "ofl/sharetechmono/OFL.txt"
+sha256 = "9d96f445b6e9c701428811d0177f894874f8d6f07ecc30d568c506542368f3ff"
+dest = "ShareTechMono-OFL.txt"
