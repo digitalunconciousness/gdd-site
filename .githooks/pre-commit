@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# Refuse a commit the content check refuses (tools/check_content.py): fields, fixed lists, drafts,
+# chips, files, and the owner's patterns. Enabled per clone with:
+#
+#     git config core.hooksPath .githooks
+#
+# It checks the working tree, so stash anything you don't mean to commit if it fails on that.
+set -u
+ROOT=$(git rev-parse --show-toplevel) || exit 1
+if ! python3 "$ROOT/tools/check_content.py" --root "$ROOT"; then
+  printf '\npre-commit: REFUSED by the content check. Fix the findings above.\n' >&2
+  exit 1
+fi

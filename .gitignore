@@ -1,0 +1,29 @@
+# Hugo's output and caches
+/public/
+/resources/
+.hugo_build.lock
+
+# What tools/fetch_pins.py puts in place from tools/pins.toml (checked by sha256, never committed)
+/.bin/
+/static/fonts/
+/static/pagefind/
+
+# The journal import's sources (S2): never in the repository
+/import/
+
+# Local only: the owner's patterns and anything derived from them
+*.local
+*.local.*
+.githooks/patterns.local
+.githooks/patterns.local.*
+!.githooks/patterns.local.example
+
+# Secrets never go in git
+.env
+*.env
+*.key
+*.pem
+*.token
+
+__pycache__/
+*.pyc
