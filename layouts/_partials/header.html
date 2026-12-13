@@ -1,0 +1,11 @@
+<header class="site">
+  <a class="brand" href="/"><span class="brand-mark">GDD</span><span class="brand-name">Greybard Diagnostics and Design</span></a>
+  <nav aria-label="Site">
+    <ul>
+    {{ $here := .RelPermalink }}
+    {{ range slice (dict "u" "/log/" "t" "Log") (dict "u" "/repairs/" "t" "Repairs") (dict "u" "/gatbox/" "t" "GATBOX") (dict "u" "/simulator/" "t" "Simulator") (dict "u" "/projects/" "t" "Projects") (dict "u" "/search/" "t" "Search") (dict "u" "/about/" "t" "About") }}
+      <li><a href="{{ .u }}"{{ if hasPrefix $here .u }} aria-current="page"{{ end }}>{{ .t }}</a></li>
+    {{ end }}
+    </ul>
+  </nav>
+</header>

@@ -1,0 +1,113 @@
+# Module keys, unique across projects. status: built, partial or planned, in words on every page
+# that shows it. A name still marked [fill] is the owner's to write; the content check refuses a
+# published entry that uses such a module.
+
+# GATBOX (status from GATBOX's CLAUDE.md, 2026-12-13)
+[rail]
+name = "Meter and rail logger"
+project = "gatbox"
+status = "built"
+[t48]
+name = "EPROM dump and burn (T48)"
+project = "gatbox"
+status = "built"
+[dash]
+name = "7-inch dashboard"
+project = "gatbox"
+status = "built"
+[manuals]
+name = "Manuals and library"
+project = "gatbox"
+status = "built"
+[scanner]
+name = "Barcode scanner"
+project = "gatbox"
+status = "built"
+[logic]
+name = "Logic analyzer"
+project = "gatbox"
+status = "built"
+[disk]
+name = "Disk imaging"
+project = "gatbox"
+status = "built"
+[hub]
+name = "Sync with the hubs"
+project = "gatbox"
+status = "built"
+[enclosure]
+name = "Enclosure"
+project = "gatbox"
+status = "planned"
+[scope]
+name = "Scope and generator"
+project = "gatbox"
+status = "planned"
+[bus-driver]
+name = "Bus driver"
+project = "gatbox"
+status = "planned"
+[lights]
+name = "[fill] lights"
+project = "gatbox"
+status = "planned"
+[probe]
+name = "[fill] probe"
+project = "gatbox"
+status = "planned"
+[power]
+name = "[fill] power"
+project = "gatbox"
+status = "planned"
+[ask]
+name = "[fill] ask"
+project = "gatbox"
+status = "planned"
+[supergun]
+name = "[fill] supergun"
+project = "gatbox"
+status = "planned"
+
+# The simulator (status from its wiki's phase table, 2026-12-13)
+[sim-netlist]
+name = "Fault devices, netlists and RAM faults"
+project = "simulator"
+status = "built"
+phases = "1, 2, 5, 5.5"
+[sim-bus]
+name = "Cabinet bus and MAME bridge"
+project = "simulator"
+status = "built"
+phases = "3, 3.5"
+[sim-peripherals]
+name = "Power supply, trackball, coin mech and audio"
+project = "simulator"
+status = "built"
+phases = "4, 6"
+[sim-crt]
+name = "Monitor models and CRT effects"
+project = "simulator"
+status = "built"
+phases = "6"
+[sim-training]
+name = "Cabinet UI, board inspector and training mode"
+project = "simulator"
+status = "partial"
+phases = "7, 8, 11"
+note = "Phases 7 and 8 are complete; 11 is planned."
+[sim-desktop]
+name = "Desktop app and releases"
+project = "simulator"
+status = "partial"
+phases = "9"
+note = "The wiki marks phase 9 complete. No run from a fresh checkout has been recorded yet."
+[sim-twin]
+name = "3D cabinet"
+project = "simulator"
+status = "planned"
+phases = "10"
+[sim-parts]
+name = "Physical parts and checks against a real cabinet"
+project = "simulator"
+status = "planned"
+phases = "12"

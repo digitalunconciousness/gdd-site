@@ -1,0 +1,219 @@
+/* GDD site: the house Synthwave tokens (GATBOX's CLAUDE.md and DESIGN.md), for reading long
+   write-ups on a phone or a desk. Colour means status; glow is on the brand mark and the current
+   page only. */
+
+@font-face {
+  font-family: "Chakra Petch";
+  src: url("/fonts/ChakraPetch-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Share Tech Mono";
+  src: url("/fonts/ShareTechMono-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+:root {
+  --bg: #150a28;
+  --bg2: #1f0f3d;
+  --panel: #1f1240;
+  --border: #3d1e6b;
+  --magenta: #ff2e9f;
+  --cyan: #7dfaff;
+  --lime: #5ef2b0;
+  --red: #ff4d6d;
+  --amber: #ffb74d;
+  --text: #ece3ff;
+  --dim: #9080b0;
+  --display: "Chakra Petch", system-ui, sans-serif;
+  --mono: "Share Tech Mono", ui-monospace, monospace;
+  --measure: 72ch;
+  --gutter: 16px;
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(180deg, var(--bg2), var(--bg)) fixed;
+  background-color: var(--bg);
+  color: var(--text);
+  font: 17px/1.6 var(--mono);
+  overflow-wrap: break-word;
+}
+
+a { color: var(--cyan); text-underline-offset: 0.18em; }
+a:hover { color: var(--text); text-decoration-thickness: 2px; }
+a:active { color: var(--magenta); }
+a, button, summary, select, label[for], [role="button"] { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--magenta); outline-offset: 3px; }
+
+.skip { position: absolute; left: -9999px; top: 0; }
+.skip:focus { left: var(--gutter); top: 8px; z-index: 10; background: var(--panel); padding: 10px 14px; }
+
+h1, h2, h3 { font-family: var(--display); font-weight: 600; line-height: 1.2; letter-spacing: 0.01em; }
+h1 { font-size: clamp(1.7rem, 5vw, 2.4rem); margin: 0.2em 0 0.4em; }
+h2 { font-size: 1.35rem; margin: 2em 0 0.6em; }
+h3 { font-size: 1.1rem; margin: 1.6em 0 0.5em; }
+p, ul, ol, dl, table { margin: 0 0 1em; }
+code, .mono { font-family: var(--mono); }
+
+/* The header: brand mark left, the sections as a wrapping row. */
+header.site {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px;
+  padding: 14px var(--gutter);
+  border-bottom: 1px solid var(--border);
+}
+.brand { display: flex; align-items: baseline; gap: 12px; text-decoration: none; color: var(--text); min-height: 44px; align-items: center; }
+.brand-mark {
+  font-family: var(--display); font-size: 1.5rem; color: var(--magenta);
+  text-shadow: 0 0 10px rgba(255, 46, 159, 0.55);
+}
+.brand-name { font-family: var(--display); font-size: 0.95rem; color: var(--dim); }
+nav ul { display: flex; flex-wrap: wrap; gap: 0 4px; list-style: none; margin: 0; padding: 0; }
+nav a {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 10px;
+  text-decoration: none; color: var(--text); border-bottom: 2px solid transparent;
+}
+nav a:hover { color: var(--cyan); border-bottom-color: var(--border); }
+nav a[aria-current="page"] { color: var(--magenta); border-bottom-color: var(--magenta); text-shadow: 0 0 8px rgba(255, 46, 159, 0.45); }
+
+main { max-width: calc(var(--measure) + 2 * var(--gutter)); margin: 0 auto; padding: 24px var(--gutter) 48px; }
+body.kind-home main { max-width: 1100px; }
+
+footer.site {
+  border-top: 1px solid var(--border); color: var(--dim);
+  padding: 20px var(--gutter) 32px; font-size: 0.9rem;
+}
+footer.site p { max-width: var(--measure); margin: 0 auto 0.5em; }
+/* The footer's text starts where the page's text starts. */
+body.kind-home footer.site p { max-width: calc(1100px - 2 * var(--gutter)); }
+footer.site a { color: var(--cyan); }
+
+/* Home: the intro, then repairs and the log side by side on a wide screen. */
+.intro { max-width: var(--measure); margin-bottom: 8px; }
+.intro h1 { font-size: clamp(1.8rem, 6vw, 3rem); }
+.home-cols { display: grid; gap: 8px 48px; }
+@media (min-width: 860px) { .home-cols { grid-template-columns: 1fr 1fr; } }
+.home-cols h2 a { color: var(--text); text-decoration: none; border-bottom: 2px solid var(--magenta); }
+.home-cols h2 a:hover { color: var(--magenta); }
+
+/* Lists of entries: the date in a fixed column, the title, then status as a word. */
+.rows { list-style: none; padding: 0; }
+.row {
+  display: grid; grid-template-columns: 11ch 1fr; gap: 2px 14px; align-items: baseline;
+  padding: 10px 0; border-bottom: 1px solid var(--border);
+}
+.row time { color: var(--dim); }
+.row-title { font-family: var(--display); font-size: 1.05rem; min-height: 24px; }
+.row .status, .row .draft { grid-column: 2; justify-self: start; }
+@media (max-width: 420px) {
+  .row { grid-template-columns: 1fr; }
+  .row .status, .row .draft { grid-column: 1; }
+}
+
+.page-head { margin-bottom: 1.4em; }
+.kicker { color: var(--dim); margin: 0; }
+.feed { margin: 0; font-size: 0.9rem; }
+.dim { color: var(--dim); }
+.empty { color: var(--dim); border: 1px dashed var(--border); padding: 12px 14px; }
+.note { border: 1px solid var(--amber); padding: 8px 14px; background: var(--panel); }
+.draft { color: var(--amber); border: 1px solid var(--amber); padding: 0 6px; font-size: 0.85rem; }
+
+/* Status: always a word; the colour only repeats it. */
+.status { font-family: var(--mono); padding: 1px 8px; border: 1px solid currentColor; font-size: 0.9rem; white-space: nowrap; }
+.st-fixed, .mod-built { color: var(--lime); }
+.st-diagnosed, .st-waiting-parts, .st-partial, .mod-partial { color: var(--cyan); }
+.st-open { color: var(--magenta); }
+.mod-planned { color: var(--dim); }
+.status-line { margin: 0.4em 0 0; }
+
+/* A repair's guided layer: banners, then the four facts a tech needs. */
+.banner { border: 2px solid var(--red); background: rgba(255, 77, 109, 0.08); padding: 12px 16px; margin-bottom: 1.2em; }
+.banner p { margin: 0; }
+.banner-title { font-family: var(--display); color: var(--red); margin-bottom: 4px !important; }
+.facts { display: grid; gap: 4px 18px; }
+.facts dt { font-family: var(--display); color: var(--magenta); }
+.facts dd { margin: 0 0 12px; }
+.facts dd p { margin: 0; }
+@media (min-width: 640px) {
+  .facts { grid-template-columns: 17ch 1fr; }
+  .facts dd { margin-bottom: 8px; }
+}
+.guided { background: var(--panel); border: 1px solid var(--border); padding: 18px 18px 8px; }
+.machine { border-top: 1px solid var(--border); padding-top: 12px; margin-top: 4px; }
+
+.terms { margin: 0 0 8px; }
+.terms-label { color: var(--dim); margin-right: 4px; }
+.tag { display: inline-block; font-family: var(--mono); padding: 2px 6px; margin: 2px 0; }
+.projects { margin: 0; }
+
+.entry-foot { border-top: 1px solid var(--border); margin-top: 2em; padding-top: 1em; }
+
+.term-list { list-style: none; padding: 0; columns: 16ch auto; column-gap: 24px; }
+.term-list li { break-inside: avoid; padding: 6px 0; }
+.count { color: var(--dim); }
+
+.project { border-top: 1px solid var(--border); padding-top: 4px; }
+.links { display: flex; flex-wrap: wrap; gap: 4px 20px; list-style: none; padding: 0; }
+.links a { display: inline-flex; min-height: 44px; align-items: center; }
+
+/* Tables scroll inside their own box on a phone, never the page. */
+.table-wrap { overflow-x: auto; margin-bottom: 1em; }
+table { border-collapse: collapse; width: 100%; }
+caption { text-align: left; color: var(--dim); padding-bottom: 6px; }
+th, td { border-bottom: 1px solid var(--border); padding: 8px 10px; text-align: left; vertical-align: top; }
+th { font-family: var(--display); font-weight: 600; color: var(--dim); }
+
+img { max-width: 100%; height: auto; }
+pre { overflow-x: auto; background: var(--panel); border: 1px solid var(--border); padding: 12px; }
+blockquote { margin: 0 0 1em; padding-left: 14px; border-left: 3px solid var(--border); color: var(--dim); }
+hr { border: 0; border-top: 1px solid var(--border); }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+
+/* Search: Pagefind's Component UI as shipped, on the house tokens through its own variables. */
+.search {
+  --pf-background: var(--panel);
+  --pf-text: var(--text);
+  --pf-text-secondary: var(--text);
+  --pf-text-muted: var(--dim);
+  --pf-border: var(--border);
+  --pf-border-focus: var(--magenta);
+  --pf-outline-focus: var(--magenta);
+  --pf-hover: var(--bg2);
+  --pf-mark: var(--cyan);
+  --pf-summary-font-size: 15px;
+  --pf-result-title-font-size: 17px;
+  --pf-result-excerpt-font-size: 15px;
+  --pf-font: var(--mono);
+  --pf-border-radius: 2px;
+  --pf-input-height: 48px;
+  --pf-input-font-size: 17px;
+  --pf-skeleton: var(--bg2);
+  --pf-skeleton-shine: var(--border);
+  --pf-error-bg: rgba(255, 77, 109, 0.08);
+  --pf-error-border: var(--red);
+  --pf-error-text: var(--text);
+  --pf-error-text-secondary: var(--text);
+  --pf-shadow-sm: none;
+  --pf-shadow-md: none;
+  --pf-shadow-lg: none;
+  /* Pagefind's own icons are data: URLs, which img-src 'self' refuses; these are served here. */
+  --pf-icon-search: url("/img/icon-search.svg");
+  --pf-icon-arrow: url("/img/icon-arrow.svg");
+}
+.search-label { margin: 0 0 6px; }
+.search-cols > * { min-width: 0; }
+.search-cols { display: grid; gap: 16px 28px; margin-top: 12px; }
+@media (min-width: 860px) {
+  main:has(> .search) { max-width: 1100px; }
+  .search-cols { grid-template-columns: 250px 1fr; }
+}
+.search a { color: var(--cyan); }
+.error { color: var(--text); border: 1px solid var(--red); padding: 8px 12px; }

@@ -1,0 +1,10 @@
+{{ define "main" }}
+{{ $p := index hugo.Data.projects .Data.Term }}
+<header class="page-head">
+  <p class="kicker">Project log</p>
+  <h1>{{ with $p }}{{ .name }}{{ else }}{{ .Title }}{{ end }}</h1>
+  {{ with $p }}<p>{{ .summary }}</p>{{ end }}
+  {{ with .OutputFormats.Get "rss" }}<p class="feed"><a href="{{ .RelPermalink }}">RSS feed for this project</a></p>{{ end }}
+</header>
+{{ partial "entry-list.html" (dict "pages" .Pages "empty" "No entries yet.") }}
+{{ end }}

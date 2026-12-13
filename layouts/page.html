@@ -1,0 +1,7 @@
+{{ define "main" }}
+<article data-pagefind-body>
+  <header class="page-head"><h1>{{ .Title }}</h1></header>
+  <span hidden data-pagefind-filter="kind:page"></span>
+  {{ .Content }}
+</article>
+{{ end }}

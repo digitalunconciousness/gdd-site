@@ -1,0 +1,10 @@
+{{- /* The entry's attached files (page bundle resources), raw: the full layer. */ -}}
+{{ $files := .Resources.ByType "image" | append (.Resources.Match "**.{csv,json,sr,txt,log}") }}
+{{ with $files }}
+<section class="files" aria-labelledby="h-files">
+  <h2 id="h-files">Files</h2>
+  <ul>
+  {{ range . }}<li><a href="{{ .RelPermalink }}">{{ .Name }}</a> <span class="dim">{{ .MediaType.SubType }}{{ with .Content }}, {{ len . | lang.FormatNumber 0 }} bytes{{ end }}</span></li>{{ end }}
+  </ul>
+</section>
+{{ end }}

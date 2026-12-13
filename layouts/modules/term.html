@@ -1,0 +1,10 @@
+{{ define "main" }}
+{{ $m := index hugo.Data.modules .Data.Term }}
+<header class="page-head">
+  <p class="kicker">Module{{ with $m }}{{ with index hugo.Data.projects .project }} · {{ .name }}{{ end }}{{ end }}</p>
+  <h1>{{ with $m }}{{ .name }}{{ else }}{{ .Title }}{{ end }}</h1>
+  {{ with $m }}<p class="status-line">Status: <span class="status mod-{{ .status }}">{{ index (dict "built" "Built" "partial" "Partly built" "planned" "Planned") .status }}</span>{{ with .note }} · {{ . }}{{ end }}</p>{{ end }}
+  {{ with .OutputFormats.Get "rss" }}<p class="feed"><a href="{{ .RelPermalink }}">RSS feed for this module</a></p>{{ end }}
+</header>
+{{ partial "entry-list.html" (dict "pages" .Pages "empty" "No entries yet.") }}
+{{ end }}

@@ -1,0 +1,59 @@
+{{ define "main" }}
+{{ $p := .Params }}
+<article class="entry repair" data-pagefind-body>
+  <header class="page-head">
+    <p class="kicker" data-pagefind-ignore>Repair · <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>{{ if ne .Lastmod .Date }} · updated <time datetime="{{ .Lastmod.Format "2006-01-02" }}">{{ .Lastmod.Format "2006-01-02" }}</time>{{ end }}{{ if .Draft }} · <span class="draft">draft</span>{{ end }}</p>
+    <h1>{{ .Title }}</h1>
+    <p class="status-line">Status: {{ partial "status.html" $p.status }}</p>
+  </header>
+  <span hidden data-pagefind-filter="kind:repair"></span>
+
+  {{/* Guided: what it is, what was wrong, what fixed it, what to do next. */}}
+  <section class="guided" aria-label="Summary">
+    {{ range $p.safety }}{{ with index hugo.Data.safety . }}
+    <div class="banner" role="note"><p class="banner-title">Safety: {{ .title }}</p><p>{{ .text }}</p></div>
+    {{ end }}{{ end }}
+    {{ if $p.from_memory }}<p class="note">Written from memory, after the job. Some details may be thin.</p>{{ end }}
+    <dl class="facts">
+      {{ with $p.symptom }}<dt data-pagefind-ignore>Symptom</dt><dd>{{ . | markdownify }}</dd>{{ end }}
+      {{ with $p.root_cause }}<dt data-pagefind-ignore>Cause</dt><dd>{{ . | markdownify }}</dd>{{ end }}
+      {{ with $p.fix }}<dt data-pagefind-ignore>Fix</dt><dd>{{ . | markdownify }}</dd>{{ end }}
+      {{ with $p.next_tech }}<dt data-pagefind-ignore>For the next tech</dt><dd>{{ . | markdownify }}</dd>{{ end }}
+    </dl>
+    <div class="machine">
+      {{ partial "terms.html" (dict "page" . "tax" "games" "label" "Game" "filter" "game") }}
+      {{ partial "terms.html" (dict "page" . "tax" "equipment" "label" "Equipment" "filter" "equipment") }}
+      {{ partial "terms.html" (dict "page" . "tax" "makers" "label" "Maker" "filter" "maker") }}
+      {{ with $p.year }}<div class="terms"><span class="terms-label">Year</span> <span class="mono">{{ . }}</span></div>{{ end }}
+      {{ partial "terms.html" (dict "page" . "tax" "hardware" "label" "Hardware" "filter" "hardware") }}
+      {{ partial "terms.html" (dict "page" . "tax" "boards" "label" "Boards" "filter" "board") }}
+      {{ partial "terms.html" (dict "page" . "tax" "chips" "label" "Chips" "filter" "chip") }}
+      {{ with $p.tools }}<div class="terms"><span class="terms-label">Tools</span> {{ delimit . ", " }}</div>{{ end }}
+    </div>
+  </section>
+
+  {{/* Standard: how it was diagnosed, in order. */}}
+  {{ with .Content }}<section class="standard" aria-labelledby="h-how"><h2 id="h-how">How it was diagnosed</h2>{{ . }}</section>{{ end }}
+
+  {{/* Full: parts, sources, files, raw. */}}
+  <section class="full" aria-labelledby="h-full">
+    <h2 id="h-full">Parts, sources and files</h2>
+    {{ with $p.parts }}
+    <div class="table-wrap"><table>
+      <caption>Parts</caption>
+      <thead><tr><th scope="col">Ref</th><th scope="col">Part</th><th scope="col">Note</th></tr></thead>
+      <tbody>{{ range . }}<tr><td class="mono">{{ .ref }}</td><td class="mono">{{ .part }}</td><td>{{ .note }}</td></tr>{{ end }}</tbody>
+    </table></div>
+    {{ else }}<p class="empty">No parts listed.</p>{{ end }}
+    {{ with $p.sources }}
+    <h3>Sources</h3>
+    <ul class="sources">{{ range . }}<li>{{ with .url }}<a href="{{ . }}">{{ end }}{{ .title }}{{ if .url }}</a>{{ end }}</li>{{ end }}</ul>
+    {{ end }}
+    {{ partial "files.html" . }}
+    {{ with $p.related }}
+    <h3>Related</h3>
+    <ul>{{ range . }}{{ with site.GetPage . }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}{{ end }}</ul>
+    {{ end }}
+  </section>
+</article>
+{{ end }}

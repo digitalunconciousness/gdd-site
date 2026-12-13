@@ -1,0 +1,5 @@
+{{- with .GetTerms "modules" -}}
+<div class="terms"><span class="terms-label">Modules</span>
+{{- range . }} <a class="tag" href="{{ .RelPermalink }}" data-pagefind-filter="module">{{ with index hugo.Data.modules .Data.Term }}{{ .name }}{{ else }}{{ .LinkTitle }}{{ end }}</a>{{ end -}}
+</div>
+{{- end -}}

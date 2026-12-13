@@ -1,0 +1,72 @@
+baseURL = "https://gdd.greybardserver.com/"
+locale = "en"
+title = "Greybard Diagnostics and Design"
+enableRobotsTXT = true
+disableKinds = []
+# No front matter field picks the date but `date`; nothing reads a page's git history.
+enableGitInfo = false
+# Every page is a folder (/log/2026-12-08-logic/), so links never need .html.
+uglyURLs = false
+
+[taxonomies]
+game = "games"
+equipment = "equipment"
+maker = "makers"
+hardware = "hardware"
+board = "boards"
+chip = "chips"
+module = "modules"
+project = "projects"
+
+[outputs]
+home = ["html", "rss"]
+section = ["html", "rss"]
+taxonomy = ["html"]
+term = ["html", "rss"]
+page = ["html"]
+
+[pagination]
+pagerSize = 30
+
+[params]
+description = "Arcade board repair, written up for the next tech, and the build log of GATBOX and a cabinet fault simulator."
+# The Mastodon profile for About's rel="me" link: open (the plan's Open list). Empty: no link.
+mastodon = ""
+
+# Hugo's built-in embeds would load from other hosts; none are used, and all are off.
+[privacy]
+  [privacy.disqus]
+  disable = true
+  [privacy.googleAnalytics]
+  disable = true
+  [privacy.instagram]
+  disable = true
+  [privacy.vimeo]
+  disable = true
+  [privacy.x]
+  disable = true
+  [privacy.youTube]
+  disable = true
+
+[services.rss]
+limit = 50
+
+[markup.goldmark.renderer]
+# Raw HTML in an entry is not passed through: entries are Markdown only.
+unsafe = false
+
+[markup.highlight]
+noClasses = false
+
+[minify.tdewolff.html]
+keepQuotes = true
+
+[security]
+enableInlineShortcodes = false
+  [security.exec]
+  allow = []
+  [security.funcs]
+  getenv = []
+  [security.http]
+  methods = ["(?i)GET"]
+  urls = ["none"]

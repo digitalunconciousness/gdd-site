@@ -1,0 +1,8 @@
+{{ define "main" }}
+<header class="page-head">
+  <p class="kicker">{{ .Parent.Title }}</p>
+  <h1>{{ .Title }}</h1>
+  {{ with .OutputFormats.Get "rss" }}<p class="feed"><a href="{{ .RelPermalink }}">RSS feed for {{ $.Title }}</a></p>{{ end }}
+</header>
+{{ partial "entry-list.html" (dict "pages" .Pages "empty" "No entries yet.") }}
+{{ end }}

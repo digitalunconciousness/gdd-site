@@ -1,0 +1,7 @@
+{{ define "main" }}
+<header class="page-head"><h1>{{ .Title }}</h1></header>
+{{ .Content }}
+{{ with .Data.Terms.Alphabetical }}
+<ul class="term-list">{{ range . }}<li><a href="{{ .Page.RelPermalink }}">{{ .Page.LinkTitle }}</a> <span class="count">{{ .Count }}</span></li>{{ end }}</ul>
+{{ else }}<p class="empty">No entries use these yet.</p>{{ end }}
+{{ end }}

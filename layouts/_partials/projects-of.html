@@ -1,0 +1,3 @@
+{{- with .GetTerms "projects" -}}
+<p class="projects">{{ range $i, $t := . }}{{ if $i }} · {{ end }}<a href="{{ $t.RelPermalink }}" data-pagefind-filter="project">{{ with index hugo.Data.projects $t.Data.Term }}{{ .name }}{{ else }}{{ $t.LinkTitle }}{{ end }}</a>{{ end }}</p>
+{{- end -}}

@@ -1,0 +1,36 @@
+# The projects the site covers (docs/plans/2026-12-13-gdd-site-projects.md). An entry's
+# `projects` and a module's `project` take keys from this file. status: active, paused or done.
+
+[gatbox]
+name = "GATBOX"
+repo = "https://github.com/digitalunconciousness/Gatbox"
+docs = "https://github.com/digitalunconciousness/Gatbox/tree/main/docs"
+status = "active"
+license = "No license chosen yet."
+section = "/gatbox/"
+summary = "A Raspberry Pi 5 bench and diagnostic deck for arcade boards: a meter logger for the supply rails, EPROM dumps and burns on a T48, a logic analyzer, disk imaging, and a 7-inch touch screen to run it all at the cabinet."
+
+[simulator]
+name = "Arcade Cabinet Fault Simulator"
+repo = "https://github.com/digitalunconciousness/arcade-cabinet-simulator"
+docs = "https://github.com/digitalunconciousness/arcade-cabinet-simulator/tree/main/wiki"
+status = "active"
+license = "No license chosen yet."
+section = "/simulator/"
+summary = "A Centipede cabinet simulated inside MAME, with faults injected into the board logic, the power supply, the monitor and the controls, for training and for narrowing down a fault on a real cabinet."
+
+[cabcrawl]
+name = "Cabcrawl"
+repo = "https://github.com/digitalunconciousness/cabcrawl"
+docs = "https://github.com/digitalunconciousness/cabcrawl/tree/main/docs/wiki"
+status = "active"
+license = "AGPL-3.0."
+summary = "Software for running an arcade floor: machines, work orders, parts and coin meters."
+
+[tracker]
+name = "ArcadeTech Tracker"
+repo = "https://github.com/digitalunconciousness/ArcadeTech-Tracker"
+docs = "https://github.com/digitalunconciousness/ArcadeTech-Tracker/tree/main/docs/wiki"
+status = "active"
+license = "Source published for reference; all rights reserved."
+summary = "Software for a repair side business: customers, machines, jobs, parts and invoices."

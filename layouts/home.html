@@ -1,0 +1,16 @@
+{{ define "main" }}
+<section class="intro">
+  <h1>Greybard Diagnostics and Design</h1>
+  {{ .Content }}
+</section>
+<div class="home-cols">
+  <section aria-labelledby="h-repairs">
+    <h2 id="h-repairs"><a href="/repairs/">Repairs</a></h2>
+    {{ partial "entry-list.html" (dict "pages" (first 6 (where site.RegularPages "Section" "repairs")) "empty" "No repair entries are published yet.") }}
+  </section>
+  <section aria-labelledby="h-log">
+    <h2 id="h-log"><a href="/log/">Log</a></h2>
+    {{ partial "entry-list.html" (dict "pages" (first 6 (where site.RegularPages "Section" "log")) "empty" "No log entries are published yet.") }}
+  </section>
+</div>
+{{ end }}

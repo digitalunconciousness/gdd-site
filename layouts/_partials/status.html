@@ -1,0 +1,4 @@
+{{- /* A repair's status as a word; the colour class is decoration only. */ -}}
+{{- $words := dict "open" "Open" "diagnosed" "Diagnosed" "waiting-parts" "Waiting for parts" "partial" "Partly fixed" "fixed" "Fixed" -}}
+<span class="status st-{{ . }}" data-pagefind-filter="status">{{ index $words . | default . }}</span>
+{{- /**/ -}}

@@ -1,0 +1,21 @@
+{{ define "main" }}
+<article data-pagefind-body>
+<header class="page-head"><h1>{{ .Title }}</h1></header>
+<span hidden data-pagefind-filter="kind:page"></span>
+<span hidden data-pagefind-filter="project:GATBOX"></span>
+{{ .Content }}
+<h2>Modules</h2>
+<p>Build guides come one module at a time, once a module has run on real hardware and its record is kept. None is written yet; the log has the build as it happened.</p>
+<div class="table-wrap"><table>
+  <caption>GATBOX's modules and where each stands</caption>
+  <thead><tr><th scope="col">Module</th><th scope="col">Status</th></tr></thead>
+  <tbody>
+  {{ range $k, $m := hugo.Data.modules }}{{ if and (eq $m.project "gatbox") (not (strings.Contains $m.name "[fill")) }}
+  <tr><td>{{ with site.GetPage (printf "/modules/%s" $k) }}<a href="{{ .RelPermalink }}">{{ $m.name }}</a>{{ else }}{{ $m.name }}{{ end }}</td>
+      <td><span class="status mod-{{ $m.status }}">{{ index (dict "built" "Built" "partial" "Partly built" "planned" "Planned") $m.status }}</span></td></tr>
+  {{ end }}{{ end }}
+  </tbody>
+</table></div>
+{{ with site.GetPage "/projects/gatbox" }}<p><a href="{{ .RelPermalink }}">GATBOX's log</a></p>{{ end }}
+</article>
+{{ end }}

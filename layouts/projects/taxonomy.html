@@ -1,0 +1,18 @@
+{{ define "main" }}
+<header class="page-head"><h1>{{ .Title }}</h1></header>
+{{ .Content }}
+{{ $used := .Data.Terms }}
+{{ range $key, $p := hugo.Data.projects }}
+<section class="project" aria-labelledby="p-{{ $key }}">
+  <h2 id="p-{{ $key }}">{{ $p.name }}</h2>
+  <p>{{ $p.summary }}</p>
+  <p class="dim">Status: {{ index (dict "active" "active" "paused" "paused" "done" "done") $p.status }}. Licence: {{ $p.license }}</p>
+  <ul class="links">
+    {{ with $p.section }}<li><a href="{{ . }}">On this site</a></li>{{ end }}
+    {{ with index $used $key }}<li><a href="{{ .Page.RelPermalink }}">Its log</a> ({{ .Count }})</li>{{ end }}
+    <li><a href="{{ $p.repo }}">Repository</a></li>
+    <li><a href="{{ $p.docs }}">Its documentation</a></li>
+  </ul>
+</section>
+{{ end }}
+{{ end }}

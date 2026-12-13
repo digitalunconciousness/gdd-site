@@ -1,0 +1,20 @@
+{{ define "head" }}
+<link rel="stylesheet" href="/pagefind/pagefind-component-ui.css">
+<script src="/js/search.js" defer></script>
+<script src="/pagefind/pagefind-component-ui.js" defer></script>
+{{ end }}
+{{ define "main" }}
+<header class="page-head"><h1>Search</h1></header>
+<noscript><p class="note">Search needs JavaScript; it is the only page that does. Every entry is also listed under <a href="/log/">Log</a> and <a href="/repairs/">Repairs</a>, and by <a href="/games/">game</a>, <a href="/boards/">board</a> and <a href="/chips/">chip</a>.</p></noscript>
+<p id="search-status" class="dim" role="status">Loading search…</p>
+<div id="search" class="search" hidden>
+  <pagefind-config bundle-path="/pagefind/"></pagefind-config>
+  <p class="search-label" id="pf-q-label">Search the log and the repairs by game, board, chip or symptom.</p>
+  <pagefind-input id="pf-q" placeholder="ADC0844, no sound, Widget Wars…" debounce="200"></pagefind-input>
+  <pagefind-summary></pagefind-summary>
+  <div class="search-cols">
+    <pagefind-filter-pane></pagefind-filter-pane>
+    <pagefind-results max-results="50"></pagefind-results>
+  </div>
+</div>
+{{ end }}

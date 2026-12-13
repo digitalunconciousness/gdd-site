@@ -1,0 +1,17 @@
+{{ define "main" }}
+<article class="entry log" data-pagefind-body>
+  <header class="page-head">
+    <p class="kicker" data-pagefind-ignore>Log · <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>{{ if .Draft }} · <span class="draft">draft</span>{{ end }}</p>
+    <h1>{{ .Title }}</h1>
+    {{ partial "projects-of.html" . }}
+  </header>
+  <span hidden data-pagefind-filter="kind:log"></span>
+  {{ if .Params.imported }}<p class="note">Imported from the old GATBOX journal, as it was written on the day.</p>{{ end }}
+  {{ .Content }}
+  <footer class="entry-foot">
+    {{ partial "modules-of.html" . }}
+    {{ with .Params.repairs }}<div class="terms"><span class="terms-label">Repairs</span>{{ range . }}{{ with site.GetPage . }} <a class="tag" href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}{{ end }}</div>{{ end }}
+    {{ partial "files.html" . }}
+  </footer>
+</article>
+{{ end }}

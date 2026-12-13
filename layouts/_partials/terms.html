@@ -1,0 +1,6 @@
+{{- /* Taxonomy links for one page: (dict "page" . "tax" "chips" "label" "Chips" "filter" "chip") */ -}}
+{{- with .page.GetTerms .tax -}}
+<div class="terms"><span class="terms-label">{{ $.label }}</span>
+{{- range . }} <a class="tag" href="{{ .RelPermalink }}"{{ with $.filter }} data-pagefind-filter="{{ . }}"{{ end }}>{{ .LinkTitle }}</a>{{ end -}}
+</div>
+{{- end -}}

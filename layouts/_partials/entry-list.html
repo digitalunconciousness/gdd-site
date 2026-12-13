@@ -1,0 +1,6 @@
+{{- /* (dict "pages" P "empty" "text") */ -}}
+{{ with .pages }}
+<ul class="rows">{{ range . }}{{ partial "entry-row.html" . }}{{ end }}</ul>
+{{ else }}
+<p class="empty">{{ .empty }}</p>
+{{ end }}

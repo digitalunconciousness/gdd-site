@@ -1,0 +1,7 @@
+{{- /* One row in a list of entries, log or repair. */ -}}
+<li class="row row-{{ .Section }}">
+  <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+  <a class="row-title" href="{{ .RelPermalink }}">{{ .Title }}</a>
+  {{ if eq .Section "repairs" }}{{ with .Params.status }}{{ partial "status.html" . }}{{ end }}{{ end }}
+  {{ if .Draft }}<span class="draft">draft</span>{{ end }}
+</li>
