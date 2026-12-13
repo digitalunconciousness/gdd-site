@@ -1,0 +1,11 @@
+# Checks main every five minutes; a pass with nothing new does a git fetch and stops.
+[Unit]
+Description=GDD site: check main every five minutes
+
+[Timer]
+OnBootSec=2min
+OnUnitActiveSec=5min
+AccuracySec=30s
+
+[Install]
+WantedBy=timers.target

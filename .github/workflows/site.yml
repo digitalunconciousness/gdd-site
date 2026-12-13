@@ -1,0 +1,70 @@
+name: site
+
+# Every pull request and every push to main: the privacy check (CI mode: the owner's patterns
+# are local-only, so that section is skipped and says so), the tests, the content check, the
+# build (Hugo, Pagefind, the link check) with the synthetic fixtures added, and the comparison
+# of the vendored files with GATBOX's main. Nothing is published from here: the web container
+# builds main itself (deploy/README.md).
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: '17 11 * * 0'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: gdd-site
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: gdd-site
+          fetch-depth: 0
+      # GATBOX beside it, so tests/test_vendored.py compares RULES, the privacy check and
+      # antislop with the owner's copies. GATBOX owns them: a difference means this copy is behind.
+      - uses: actions/checkout@v7
+        with:
+          repository: digitalunconciousness/Gatbox
+          path: Gatbox
+          persist-credentials: false
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+
+      - name: The font converter (Debian's woff2, as on the web container)
+        run: sudo apt-get install -y -q --no-install-recommends woff2
+
+      - name: Privacy check over this change's commits
+        env:
+          PRIVACY_CI: '1'
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          if [ -n "$BASE" ] && [ "$BASE" != 0000000000000000000000000000000000000000 ]; then
+            scripts/privacy_check.sh "$BASE..HEAD"
+          else
+            scripts/privacy_check.sh HEAD
+          fi
+
+      - name: Tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Content check
+        run: python tools/check_content.py --ci
+
+      - name: Pinned binaries and fonts (sha256-checked)
+        run: python tools/fetch_pins.py
+
+      - name: Build with the fixtures (Hugo, Pagefind, link check)
+        run: python tools/build.py --ci --fixtures --out "$RUNNER_TEMP/site-fixtures"
+
+      - name: Build the real content
+        run: python tools/build.py --ci --out "$RUNNER_TEMP/site"

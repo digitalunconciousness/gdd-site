@@ -1,0 +1,222 @@
+#!/usr/bin/env python3
+"""Publish the site from main: the web container's pull deploy (docs/plans/2026-12-13-gdd-site.md,
+"Build and deploy"). Run by gdd-deploy.timer every five minutes as the gdd user.
+
+When main has moved, it exports that commit into a scratch folder (no checkout, no hooks), puts
+the pinned binaries in place, and runs the commit's own build: the content check with the owner's
+patterns, Hugo, Pagefind, the link check and the privacy scan of the built text. Only when every
+step passes does it copy the build to releases/<commit>/ and swap the `current` symlink, which is
+atomic (a new symlink renamed over the old one). The newest releases are kept, five by default.
+A commit that fails is logged and not tried again until main moves.
+
+    gdd-deploy                 # one pass
+    gdd-deploy --status        # what is published, what failed, the releases kept
+
+Settings come from the environment (the unit sets them), with these defaults:
+    GDD_REPO=https://github.com/digitalunconciousness/gdd-site.git
+    GDD_BRANCH=main
+    GDD_ROOT=/srv/gdd            releases/ and the current symlink (Caddy serves current/)
+    GDD_STATE=/var/lib/gdd       the bare mirror and the last failed commit
+    GDD_CACHE=/var/cache/gdd     downloads, kept by sha256
+    GDD_PATTERNS=/etc/gdd/patterns.local
+    GDD_KEEP=5
+
+Standard library only. Exit status 0 when there was nothing to do or the publish succeeded.
+"""
+from __future__ import annotations
+
+import fcntl
+import os
+import pathlib
+import re
+import shutil
+import subprocess
+import sys
+import tarfile
+import tempfile
+import time
+
+SHA = re.compile(r"^[0-9a-f]{40}$")
+
+
+def env(name: str, default: str) -> str:
+    return os.environ.get(name) or default
+
+
+class Config:
+    def __init__(self) -> None:
+        self.repo = env("GDD_REPO", "https://github.com/digitalunconciousness/gdd-site.git")
+        self.branch = env("GDD_BRANCH", "main")
+        self.root = pathlib.Path(env("GDD_ROOT", "/srv/gdd"))
+        self.state = pathlib.Path(env("GDD_STATE", "/var/lib/gdd"))
+        self.cache = pathlib.Path(env("GDD_CACHE", "/var/cache/gdd"))
+        self.patterns = pathlib.Path(env("GDD_PATTERNS", "/etc/gdd/patterns.local"))
+        self.keep = int(env("GDD_KEEP", "5"))
+
+    @property
+    def mirror(self) -> pathlib.Path:
+        return self.state / "mirror.git"
+
+    @property
+    def releases(self) -> pathlib.Path:
+        return self.root / "releases"
+
+    @property
+    def current(self) -> pathlib.Path:
+        return self.root / "current"
+
+    @property
+    def failed_file(self) -> pathlib.Path:
+        return self.state / "failed"
+
+
+def log(msg: str) -> None:
+    print(f"gdd-deploy: {msg}", flush=True)
+
+
+def git(*args: str, cwd: pathlib.Path | None = None) -> str:
+    r = subprocess.run(["git", *args], cwd=cwd, capture_output=True, text=True)
+    if r.returncode != 0:
+        raise RuntimeError(f"git {' '.join(args)}: {r.stderr.strip()}")
+    return r.stdout.strip()
+
+
+def current_release(cfg: Config) -> str | None:
+    try:
+        return pathlib.Path(os.readlink(cfg.current)).name
+    except OSError:
+        return None
+
+
+def fetch(cfg: Config) -> str:
+    if not (cfg.mirror / "HEAD").exists():
+        log(f"cloning a bare mirror of {cfg.repo}")
+        cfg.mirror.parent.mkdir(parents=True, exist_ok=True)
+        git("clone", "--bare", "--quiet", cfg.repo, str(cfg.mirror))
+    git("--git-dir", str(cfg.mirror), "fetch", "--quiet", "--prune", "origin",
+        f"+refs/heads/{cfg.branch}:refs/heads/{cfg.branch}")
+    sha = git("--git-dir", str(cfg.mirror), "rev-parse", f"refs/heads/{cfg.branch}")
+    if not SHA.match(sha):
+        raise RuntimeError(f"unexpected commit id {sha!r}")
+    return sha
+
+
+def export(cfg: Config, sha: str, dest: pathlib.Path) -> None:
+    """The commit's files, without .git: nothing in the commit runs as a git hook here."""
+    archive = dest.parent / "src.tar"
+    git("--git-dir", str(cfg.mirror), "archive", "--format=tar", "-o", str(archive), sha)
+    dest.mkdir()
+    with tarfile.open(archive) as tar:
+        tar.extractall(dest, filter="data")
+    archive.unlink()
+
+
+def run_step(name: str, cmd: list[str], cwd: pathlib.Path) -> bool:
+    log(f"step: {name}")
+    r = subprocess.run(cmd, cwd=cwd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+    for line in r.stdout.splitlines():
+        print(f"  {line}", flush=True)
+    if r.returncode != 0:
+        log(f"step failed: {name} (exit {r.returncode})")
+        return False
+    return True
+
+
+def swap(cfg: Config, release: pathlib.Path) -> None:
+    tmp = cfg.root / f".current.{os.getpid()}"
+    if tmp.is_symlink() or tmp.exists():
+        tmp.unlink()
+    os.symlink(os.path.relpath(release, cfg.root), tmp)
+    os.replace(tmp, cfg.current)  # rename(2) over the old symlink: atomic, like mv -T
+
+
+def prune(cfg: Config) -> None:
+    keep_name = current_release(cfg)
+    builds = [p for p in cfg.releases.iterdir() if p.is_dir() and SHA.match(p.name)]
+    builds.sort(key=lambda p: p.stat().st_mtime, reverse=True)
+    kept = 0
+    for p in builds:
+        if p.name == keep_name or kept < cfg.keep:
+            kept += 1
+            continue
+        log(f"removing old release {p.name[:12]}")
+        shutil.rmtree(p)
+
+
+def publish(cfg: Config) -> int:
+    sha = fetch(cfg)
+    if current_release(cfg) == sha:
+        log(f"{cfg.branch} is at {sha[:12]}, already published")
+        return 0
+    failed = cfg.failed_file.read_text().strip() if cfg.failed_file.exists() else ""
+    if failed == sha:
+        log(f"{cfg.branch} is at {sha[:12]}, which failed before; waiting for {cfg.branch} to move")
+        return 0
+    if not cfg.patterns.is_file():
+        log(f"no owner patterns at {cfg.patterns}: nothing is published unchecked")
+        return 1
+    log(f"{cfg.branch} moved to {sha[:12]}; building")
+    cfg.releases.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix="gdd-deploy-") as tmp:
+        work = pathlib.Path(tmp)
+        src, out = work / "src", work / "out"
+        export(cfg, sha, src)
+        py = sys.executable
+        ok = (run_step("pinned binaries", [py, "tools/fetch_pins.py", "--root", str(src),
+                                           "--cache", str(cfg.cache)], src)
+              and run_step("build and checks", [py, "tools/build.py", "--root", str(src),
+                                                "--out", str(out), "--patterns", str(cfg.patterns)], src))
+        if not ok or not (out / "index.html").is_file():
+            cfg.failed_file.write_text(sha + "\n")
+            log(f"{sha[:12]} not published; the site stays at {(current_release(cfg) or 'nothing')[:12]}")
+            return 1
+        release = cfg.releases / sha
+        staging = cfg.releases / f".{sha}.{os.getpid()}"
+        if release.exists():
+            shutil.rmtree(release)
+        shutil.copytree(out, staging)
+        os.chmod(staging, 0o755)
+        os.replace(staging, release)
+        now = time.time()
+        os.utime(release, (now, now))
+    swap(cfg, release)
+    if cfg.failed_file.exists():
+        cfg.failed_file.unlink()
+    log(f"published {sha[:12]}")
+    prune(cfg)
+    return 0
+
+
+def status(cfg: Config) -> int:
+    cur = current_release(cfg)
+    print(f"current:  {cur or '(none)'}")
+    if cfg.failed_file.exists():
+        print(f"failed:   {cfg.failed_file.read_text().strip()}")
+    if cfg.releases.is_dir():
+        for p in sorted(cfg.releases.iterdir(), key=lambda p: p.stat().st_mtime, reverse=True):
+            if p.is_dir() and not p.name.startswith("."):
+                stamp = time.strftime("%Y-%m-%d %H:%M:%SZ", time.gmtime(p.stat().st_mtime))
+                print(f"release:  {p.name}  {stamp}{'  (current)' if p.name == cur else ''}")
+    return 0
+
+
+def main(argv: list[str]) -> int:
+    cfg = Config()
+    if "--status" in argv:
+        return status(cfg)
+    cfg.state.mkdir(parents=True, exist_ok=True)
+    with open(cfg.state / "lock", "w") as lock:
+        try:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            log("another run is in progress")
+            return 0
+        try:
+            return publish(cfg)
+        except (RuntimeError, OSError) as e:
+            log(f"error: {e}")
+            return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
