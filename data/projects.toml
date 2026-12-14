@@ -25,7 +25,7 @@ repo = "https://github.com/digitalunconciousness/cabcrawl"
 docs = "https://github.com/digitalunconciousness/cabcrawl/tree/main/docs/wiki"
 status = "active"
 license = "AGPL-3.0."
-summary = "Software for running an arcade floor: machines, work orders, parts and coin meters."
+summary = "Cabcrawl runs an arcade floor from a phone at the cabinet or a desk: where every machine is, what's broken and who's fixing it, which parts are on the shelf, and what each cabinet earns. Staff open work orders, and anyone at the coin door can report a problem without signing in. Every cabinet has a QR label; coin-meter rounds and a rotation planner sit beside the machines. GATBOX sends its rail readings here. It began in October 2025 as Arcade Tracker and was rebuilt to GATBOX's standards in October 2026."
 
 [tracker]
 name = "ArcadeTech Tracker"
@@ -33,4 +33,38 @@ repo = "https://github.com/digitalunconciousness/ArcadeTech-Tracker"
 docs = "https://github.com/digitalunconciousness/ArcadeTech-Tracker/tree/main/docs/wiki"
 status = "active"
 license = "Source published for reference; all rights reserved."
-summary = "Software for a repair side business: customers, machines, jobs, parts and invoices."
+summary = "ArcadeTech Tracker is the system of record for a two-partner arcade repair business, on its own server: customers and their machines, estimates the customer signs on a phone, work orders in complaint, cause and correction form, invoices with sales tax by jurisdiction, payments, a stock ledger, purchasing, mileage and the year-end numbers. GATBOX's readings and ROM images arrive through the same contract Cabcrawl uses."
+
+# Featured from 2026-12-13 (the owner's decision, recorded in the journal backlog). A private
+# project has no repository link: repo and docs stay empty.
+[shiftledger]
+name = "ShiftLedger"
+repo = "https://github.com/digitalunconciousness/shiftledger"
+docs = "https://github.com/digitalunconciousness/shiftledger/wiki"
+status = "paused"
+license = "No license chosen yet."
+summary = "A self-hosted, multi-user tracker for shift pay and tips: shifts, jobs and employers, trend charts, goals, tax estimates and PDF/CSV export, with households and a first mobile app."
+
+[tapehouse]
+name = "TapeHouse"
+repo = ""
+docs = ""
+status = "paused"
+license = "Private."
+summary = "A self-hosted companion for a Jellyfin and ErsatzTV media server: library browsing, media and account requests with admin approval, and a queue for VHS digitization."
+
+[segasonic]
+name = "SegaSonic the Hedgehog: the desuicide crash fix"
+repo = ""
+docs = ""
+status = "active"
+license = "Nothing released yet."
+summary = "Desuicided SegaSonic (Sega System 32) freezes on a new game after the ending. Root cause traced to the conversion patch's IC17 reset fixup; capture run, patch, burn and release still to do."
+
+[multicade]
+name = "Barcade multicade"
+repo = ""
+docs = ""
+status = "active"
+license = "Private."
+summary = "A Batocera multicade cabinet for a barcade, kept as a config repo that restores the cab after a re-flash in one command."

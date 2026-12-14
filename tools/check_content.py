@@ -120,7 +120,7 @@ class Lists:
         for key, p in self.projects.items():
             if p.get("status") not in PROJECT_STATUSES:
                 rep.add("data/projects.toml", None, f"[{key}] status must be one of {', '.join(PROJECT_STATUSES)}")
-            for f in ("name", "repo", "summary", "license"):
+            for f in ("name", "summary", "license"):  # repo may be empty: a private project
                 if not p.get(f):
                     rep.add("data/projects.toml", None, f"[{key}] needs {f}")
         for key, m in self.modules.items():
