@@ -2,7 +2,7 @@
 
 **GDD · 2026-12-13 · amends `docs/plans/2026-12-13-gdd-site.md`**
 
-Written to be committed beside the plan in the public `gdd-site` repo. The plan covers GATBOX and the repair log. This adds the Arcade Cabinet Fault Simulator, the "Design" in Greybard Diagnostics and Design, as a second project with its own section and log, and decides where the other repositories go.
+Written to be committed beside the plan in the public `gdd-site` repo. The plan covers GATBOX and the repair log. This adds the Arcade Cabinet Fault Simulator, the "Design" in Greybard Diagnostic and Design, as a second project with its own section and log, and decides where the other repositories go.
 
 ## Which projects go on the site
 

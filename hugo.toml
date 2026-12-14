@@ -1,6 +1,6 @@
 baseURL = "https://gdd.greybardserver.com/"
 locale = "en"
-title = "Greybard Diagnostics and Design"
+title = "Greybard Diagnostic and Design"
 enableRobotsTXT = true
 disableKinds = []
 # No front matter field picks the date but `date`; nothing reads a page's git history.
