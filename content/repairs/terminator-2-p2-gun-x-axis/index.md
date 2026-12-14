@@ -22,8 +22,8 @@ tools = ["meter"]
 related = ["repairs/terminator-2-both-guns-dead", "repairs/terminator-2-u95-boot-check"]
 [[parts]]
 ref = "P2 X pot"
-part = "[fill: part number]"
-note = "Already replaced before this session; no change."
+part = "5K pot, long shaft"
+note = "Nothing special. Replaced before this session; it didn't change the fault, which was the ground."
 [[parts]]
 ref = "P1 bomb button"
 part = "[fill: part number]"
