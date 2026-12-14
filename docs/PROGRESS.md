@@ -8,7 +8,7 @@ a time, each with a design note and the owner's OK first.
 | S0 ⏸ | The GitHub repository; the web container (Caddy, the gdd user and folders, the patterns, the tunnel) | done 2026-12-14 (below) |
 | S1 | Skeleton: Hugo, the theme, the checks, the deploy, CI, the family's files | merged 2026-12-14 (#1) and live; one ⏸ left (Cloudflare's injected analytics, below) |
 | S2 | Journal import | built 2026-12-14 (146 entries, 88 of them drafts); PR open |
-| S3 | Repair seed, the simulator's overview and faults | not started |
+| S3 | Repair seed, the simulator's overview and faults | built 2026-12-14; PR open |
 | S4 | Hand-off: GATBOX's journal rule points here | not started |
 | S5 | Hand-off to the family-standards plan (F0) | not started |
 
@@ -79,3 +79,17 @@ Waiting on:
 - **Written:** 146 entries, committed by month. 22 privacy edits; all 16 patterns clean after them.
 - **Waiting on the owner:** names for the modules still marked `[fill]` (power, lights, probe, ask, supergun): 17
   entries are tagged once they have one. Reading the reconstructed drafts, a month at a time.
+
+## S3, 2026-12-14
+
+- **Repairs:** the owner's seven seed entries as written, then the owner's answers to their gaps as a second commit
+  (the token counter dropped at the owner's word). The side-job consult from the backlog is an eighth, Tumble Pop, with
+  `owner_ok = false` for the owner to set. All are drafts.
+- **Still open in them:** the T2 captures (the owner sends the `.sr` files), the K7600's three (the owner checks the
+  flyback), California Speed's IDE cable and its year (1996 in the entry; the game is from 1998), Killer Instinct's
+  date. And the four safety banners in `data/safety.toml`, which need the owner's review before any entry using one
+  publishes.
+- **The simulator:** the overview replaces the stub; the faults page (from `boards/centipede/fault_map.json`) is a
+  draft for review. No real repair matches a simulated fault yet.
+- **The theme:** Markdown tables get the scrolling wrapper (a table render hook), and a table of four or more
+  columns keeps a readable width; the repair page no longer adds a heading the entry already has.

@@ -1,0 +1,11 @@
+{{- /* Markdown tables scroll inside their own box on a phone, never the page (the theme's own tables do
+       the same). Column alignment becomes a class: an inline style would break the CSP. */ -}}
+<div class="table-wrap"><table>
+  <thead>
+    {{- range .THead }}<tr>{{ range . }}<th scope="col"{{ with .Alignment }} class="al-{{ . }}"{{ end }}>{{ .Text }}</th>{{ end }}</tr>{{ end }}
+  </thead>
+  <tbody>
+    {{- range .TBody }}<tr>{{ range . }}<td{{ with .Alignment }} class="al-{{ . }}"{{ end }}>{{ .Text }}</td>{{ end }}</tr>{{ end }}
+  </tbody>
+</table></div>
+{{- /**/ -}}

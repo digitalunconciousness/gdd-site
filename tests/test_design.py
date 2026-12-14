@@ -119,6 +119,11 @@ class Headers(unittest.TestCase):
         bare = [ln for ln in readme.splitlines() if re.match(r"^gdd-deploy\b", ln.strip())]
         self.assertEqual(bare, [])
 
+    def test_markdown_tables_scroll_in_their_own_box(self):
+        hook = (ROOT / "layouts" / "_markup" / "render-table.html").read_text()
+        self.assertIn('<div class="table-wrap">', hook)
+        self.assertNotIn("style=", hook)  # the CSP forbids inline styles
+
     def test_hugos_privacy_embeds_are_all_disabled(self):
         import tomllib
         cfg = tomllib.loads((ROOT / "hugo.toml").read_text())

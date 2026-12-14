@@ -33,7 +33,8 @@
   </section>
 
   {{/* Standard: how it was diagnosed, in order. */}}
-  {{ with .Content }}<section class="standard" aria-labelledby="h-how"><h2 id="h-how">How it was diagnosed</h2>{{ . }}</section>{{ end }}
+  {{/* The entry's own headings name its sections ("How it was diagnosed", "Fix", ...). */}}
+  {{ with .Content }}<section class="standard" aria-label="The diagnosis">{{ . }}</section>{{ end }}
 
   {{/* Full: parts, sources, files, raw. */}}
   <section class="full" aria-labelledby="h-full">
