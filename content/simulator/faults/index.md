@@ -1,10 +1,14 @@
 +++
-title = "Simulated faults"
+title = "Faults in the netlist test harness"
 draft = true
 +++
-Every fault the simulator can put on the Centipede board today, from its fault map
-(`boards/centipede/fault_map.json`). Ten so far, all on the timing chain and the address
-decoder. Each one is a stuck-high, stuck-low or open pin.
+The pin faults in the simulator's fault map (`boards/centipede/fault_map.json`): ten, all on the
+timing chain and the address decoder, each a stuck-high, stuck-low or open pin.
+
+**None of these reach the running game yet.** MAME's Centipede driver doesn't use the netlist
+solver, so these faults run only in the simulator's standalone netlist test harness. The symptoms
+below are what that harness models, not what a running Centipede shows. Plan v0.3 moves faults into
+the running game, each proven by a test; this page changes when that happens.
 
 The names here (CLK, H_LO, H_HI, V_LO, ADDR_CTR) are the simulator's names for the counters and
 signals, not the part numbers printed on a real Centipede board.

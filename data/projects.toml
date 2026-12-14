@@ -17,7 +17,7 @@ docs = "https://github.com/digitalunconciousness/arcade-cabinet-simulator/tree/m
 status = "active"
 license = "No license chosen yet."
 section = "/simulator/"
-summary = "A Centipede cabinet simulated inside MAME, with faults injected into the board logic, the power supply, the monitor and the controls, for training and for narrowing down a fault on a real cabinet."
+summary = "Runs Centipede in MAME with faults you can inject into the board and the cabinet, for training and for reproducing a real cabinet's fault. Plan v0.3 replaces the netlist fault path, which never reached the running game."
 
 [cabcrawl]
 name = "Cabcrawl"
