@@ -161,19 +161,24 @@ class Drafts(Base):
         self.repair("draft = false", "draft = true")
         self.assertClean(self.run_check())
 
+    def set_crt_review(self, value: str) -> None:
+        f = self.site.root / "data" / "safety.toml"
+        t = f.read_text()
+        crt = t.index("[crt-hv]")
+        start = t.index("owner_reviewed = ", crt)
+        end = t.index("\n", start)
+        f.write_text(t[:start] + f"owner_reviewed = {value}" + t[end:])
+
     def test_an_unreviewed_banner_keeps_an_entry_a_draft(self):
         self.repair("safety = []", 'safety = ["crt-hv"]')
+        self.set_crt_review("false")
         self.assertFinding(self.run_check(), "isn't reviewed by the owner")
         self.repair("draft = false", "draft = true")
         self.assertClean(self.run_check())
 
     def test_a_reviewed_banner_may_be_published(self):
         self.repair("safety = []", 'safety = ["crt-hv"]')
-        t = (self.site.root / "data" / "safety.toml").read_text()
-        crt = t.index("[crt-hv]")
-        end = t.index("owner_reviewed = false", crt)
-        (self.site.root / "data" / "safety.toml").write_text(
-            t[:end] + "owner_reviewed = true" + t[end + len("owner_reviewed = false"):])
+        self.set_crt_review("true")
         self.assertClean(self.run_check())
 
 
