@@ -31,7 +31,7 @@ note = "Nothing special. Replaced in the same session."
 [[parts]]
 ref = "F4"
 part = "7 A slow-blow"
-note = "Per a KLOV thread on T2 fuse ratings, not the manual [fill: confirm against the manual]. It feeds the +20 V recoil solenoids and flash lamps, not the pots."
+note = "7 A, confirmed by the owner (first from a KLOV thread on T2 fuse ratings). It feeds the +20 V recoil solenoids and flash lamps, not the pots."
 +++
 
 ## How it was diagnosed
