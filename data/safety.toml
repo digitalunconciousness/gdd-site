@@ -7,19 +7,19 @@
 [crt-hv]
 title = "CRT high voltage"
 text = "This work is inside a CRT monitor. The tube can hold a dangerous charge long after the power is off. Discharge it as the monitor's manual says before you touch the chassis, the flyback or the anode lead, and keep one hand out of the chassis."
-owner_reviewed = false
+owner_reviewed = true
 
 [mains]
 title = "Mains voltage"
 text = "This work is near mains wiring. A cabinet's power switch may not cut both lines, so unplug the cabinet at the wall before you open the power section, and check it's dead with a meter before you touch anything."
-owner_reviewed = false
+owner_reviewed = true
 
 [powered-board]
 title = "Measured on a powered board"
 text = "These readings were taken with the board powered. Use probes with insulated tips and keep them off neighbouring pins: one slip can short a supply rail and damage the chips it feeds."
-owner_reviewed = false
+owner_reviewed = true
 
 [lithium]
 title = "Lithium cell"
 text = "This work involves a lithium cell. A shorted, crushed or wrongly charged cell can leak, overheat or catch fire. Never charge a cell that isn't made to be recharged."
-owner_reviewed = false
+owner_reviewed = true
