@@ -49,9 +49,9 @@ summary = "A self-hosted, multi-user tracker for shift pay and tips: shifts, job
 name = "TapeHouse"
 repo = ""
 docs = ""
-status = "paused"
+status = "active"
 license = "Private."
-summary = "A self-hosted companion for a Jellyfin and ErsatzTV media server: library browsing, media and account requests with admin approval, and a queue for VHS digitization."
+summary = "Self-hosted Rust/Leptos dashboard over my Jellyfin, arr stack, ErsatzTV channels and VHS digitizing pipeline, backed by one Postgres catalog database."
 
 [segasonic]
 name = "SegaSonic the Hedgehog: the desuicide crash fix"
@@ -62,9 +62,17 @@ license = "Nothing released yet."
 summary = "Desuicided SegaSonic (Sega System 32) freezes on a new game after the ending. Root cause traced to the conversion patch's IC17 reset fixup; capture run, patch, burn and release still to do."
 
 [multicade]
-name = "Barcade multicade"
+name = "Barcade multicade cabinet"
 repo = ""
 docs = ""
 status = "active"
 license = "Private."
-summary = "A Batocera multicade cabinet for a barcade, kept as a config repo that restores the cab after a re-flash in one command."
+summary = "A donated JAMMA 1900-in-1 cab converted to a Batocera 44 mini PC with an I-PAC2 panel; the panel and exit combo work, while the ROM library, theme, rotation and leaderboard are still open."
+
+[raf]
+name = "Random Arcade Fixes"
+repo = ""
+docs = ""
+status = "active"
+license = "Nothing released yet."
+summary = "Smaller arcade repairs on barcade cabinets: T2 gun ADC diagnosed and waiting on parts, a Cal Speed texture fault and link mismatch open, a Space Invaders multigame menu fault open, and a DDR Extreme upgrade researched."

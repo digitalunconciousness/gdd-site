@@ -2,7 +2,7 @@
 """Import the GATBOX journal backlog into content/log/, once (S2 of docs/plans/2026-12-13-gdd-site.md).
 
     python3 tools/import_journal.py --backlog FILE [--journal-dir DIR] --root OUT
-        [--edits FILE] [--patterns FILE] [--write]
+        [--edits FILE] [--patterns FILE] [--all-drafts] [--write]
 
 - The backlog is one file of `## YYYY-MM-DD: title [tags]` entries after a `# Journal` heading. GATBOX's
   `docs/journal/journal-entry-*.md` (with `--journal-dir`) adds the entries whose dates the backlog lacks;
@@ -15,6 +15,7 @@
   (they name what they replace). A replacement that starts a sentence is capitalised.
 - `--patterns FILE`: the owner's patterns. With them, nothing is written while any line still matches; the
   report names the entry and the pattern's number only.
+- `--all-drafts`: every entry is a draft, reconstructed or not (a project journal pasted for review).
 - Without `--write` it is a dry run: it prints the report and writes nothing.
 
 Standard library only. The sources stay outside the repository (privacy.conf forbids `import/`).
@@ -40,6 +41,7 @@ TAG_PROJECTS: dict[str, list[str] | None] = {
     "gdd site": ["gatbox"], "ask-hub": ["gatbox"], "simulator": ["simulator"],
     "cabcrawl": ["cabcrawl"], "arcadetech tracker": ["tracker"], "shiftledger": ["shiftledger"],
     "tapehouse": ["tapehouse"], "segasonic": ["segasonic"], "multicade": ["multicade"],
+    "raf": ["raf"],
     "side job": None,
 }
 TAG_MODULES = {"ask-hub": ["ask"]}
@@ -76,6 +78,7 @@ class Entry:
     projects: list[str] = dataclasses.field(default_factory=list)
     modules: list[str] = dataclasses.field(default_factory=list)
     reconstructed: bool = False
+    draft: bool = False
     folder: str = ""
     left_out: str = ""
     held: list[str] = dataclasses.field(default_factory=list)
@@ -224,7 +227,7 @@ def render(e: Entry) -> str:
         "imported = true",
         f"reconstructed = {'true' if e.reconstructed else 'false'}",
     ]
-    if e.reconstructed:
+    if e.reconstructed or e.draft:
         fm.append("draft = true")
     fm.append("+++")
     return "\n".join(fm) + "\n" + e.body
@@ -274,10 +277,12 @@ def run(args) -> int:
         edited += n1 + n2
         escaped += n3
         map_projects(e, modules)
+        e.draft = getattr(args, "all_drafts", False)
     kept = [e for e in entries if not e.left_out]
     assign_folders(kept)
     report.append(f"edits applied: {edited}; angle brackets written as &lt; so they show: {escaped}")
-    report.append(f"written: {len(kept)} ({sum(e.reconstructed for e in kept)} reconstructed, as drafts); left out: "
+    report.append(f"written: {len(kept)} ({sum(e.reconstructed for e in kept)} reconstructed, "
+                  f"{sum(e.reconstructed or e.draft for e in kept)} drafts); left out: "
                   + "; ".join(f"{e.date} {e.left_out}" for e in entries if e.left_out))
 
     patterns = load_patterns(args.patterns)
@@ -331,6 +336,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--edits", type=pathlib.Path)
     ap.add_argument("--patterns", type=pathlib.Path)
     ap.add_argument("--table", action="store_true", help="print the project and module table")
+    ap.add_argument("--all-drafts", action="store_true", help="write every entry as a draft")
     ap.add_argument("--write", action="store_true")
     return run(ap.parse_args(argv))
 

@@ -121,6 +121,19 @@ class Importer(unittest.TestCase):
         third = self.entry("2026-03-02-the-probe-case")
         self.assertIn('projects = ["gatbox", "cabcrawl"]', third)
 
+    def test_all_drafts_makes_every_entry_a_draft(self):
+        rc, out = self.run_import("--write", "--all-drafts")
+        self.assertEqual(rc, 0, out)
+        first = self.entry("2026-03-01-widget-wars-bench-test")
+        self.assertIn("reconstructed = false", first)
+        self.assertIn("draft = true", first.split("+++")[1])
+        self.assertIn("5 drafts", out)
+
+    def test_the_raf_tag_maps_to_its_project(self):
+        e = ij.split_entries("# Journal\n## 2026-03-06: A gun fix [RAF, GATBOX]\n- x\n", "b")[0]
+        ij.map_projects(e, {})
+        self.assertEqual(e.projects, ["raf", "gatbox"])
+
     def test_the_privacy_edits_and_capitals(self):
         self.run_import("--write")
         first = self.entry("2026-03-01-widget-wars-bench-test")
