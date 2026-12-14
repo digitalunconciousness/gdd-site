@@ -43,7 +43,9 @@ scripts/privacy_check.sh origin/main..HEAD   # the family's privacy check, befor
   games or equipment; a full one also root_cause, fix and next_tech. A log entry needs title, date and
   projects; its folder starts with its date.
 - **`owner_ok = false` keeps `draft = true`. Never set `owner_ok` yourself:** it is the machine owner's OK,
-  given to the site's owner.
+  given to the site's owner. Two standing answers from the site's owner (2026-12-14): a machine the bar owns
+  has a blanket OK, so its repairs get `owner_ok = true`; every repair given up to 2026-12-14 has her OK. For
+  any other machine (a customer's, a side job), ask her and leave it `false` until she answers.
 - A published entry has no `[fill` marker anywhere in the file, uses no module whose name is still
   `[fill]`, and uses no safety banner with `owner_reviewed = false`.
 - **Banner text lives only in `data/safety.toml`.** Never invent a safety claim; drafts go to the owner.
