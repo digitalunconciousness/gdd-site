@@ -1,7 +1,7 @@
 +++
 title = "About"
 +++
-Greybard Diagnostics and Design is the name on one arcade tech's repair and design work: board
+Greybard Diagnostic and Design is the name on one arcade tech's repair and design work: board
 repair on the bench, and two projects built in public.
 
 Arcade repair knowledge is disappearing. The techs who fixed these boards when they were new are

@@ -133,5 +133,28 @@ class Headers(unittest.TestCase):
                 self.assertIs(section.get("disable"), True)
 
 
+class BusinessName(unittest.TestCase):
+    """The business is Greybard Diagnostic and Design, with no s on Diagnostic (the owner, 2026-12-14)."""
+    NAME = "Greybard Diagnostic and Design"
+    WRONG = "Greybard Diagnostic" + "s"
+    TEXT = {".md", ".html", ".toml", ".py", ".txt", ".json", ".xml", ".css", ".js", ".sh"}
+    SKIP = {".git", ".bin", "public", "resources", "node_modules"}
+
+    def test_the_site_title_is_the_business_name(self):
+        hugo = (ROOT / "hugo.toml").read_text()
+        self.assertRegex(hugo, rf'(?m)^title = "{self.NAME}"$')
+
+    def test_no_file_spells_it_diagnostics(self):
+        found = []
+        for path in ROOT.rglob("*"):
+            rel = path.relative_to(ROOT)
+            if rel.parts and rel.parts[0] in self.SKIP:
+                continue
+            if path.is_file() and path.suffix in self.TEXT:
+                if self.WRONG in path.read_text(errors="ignore"):
+                    found.append(str(rel))
+        self.assertEqual(found, [])
+
+
 if __name__ == "__main__":
     unittest.main()

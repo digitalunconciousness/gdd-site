@@ -11,7 +11,7 @@ it. Where the plan and what you find disagree, stop and tell the owner. Progress
 
 ## What this is
 
-The Greybard Diagnostics and Design website: the owner's arcade repair log, and the build journal of
+The Greybard Diagnostic and Design website: the owner's arcade repair log, and the build journal of
 GATBOX and the cabinet fault simulator (the journal lives here from S2 on). A static site built with
 Hugo and indexed by Pagefind. The address is the one in `hugo.toml`'s `baseURL`, and only there. The web
 container builds and publishes `main` itself (`deploy/`); GitHub never reaches the homelab.

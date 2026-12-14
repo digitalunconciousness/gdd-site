@@ -1,6 +1,6 @@
 # gdd-site
 
-The Greybard Diagnostics and Design website: an arcade repair log, written up for the next tech, and the
+The Greybard Diagnostic and Design website: an arcade repair log, written up for the next tech, and the
 build log of [GATBOX](https://github.com/digitalunconciousness/Gatbox) and the
 [cabinet fault simulator](https://github.com/digitalunconciousness/arcade-cabinet-simulator).
 

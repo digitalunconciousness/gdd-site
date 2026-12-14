@@ -6,7 +6,7 @@ was written from the owner's own sources, not invented: the house tokens in GATB
 
 ## Identity
 
-Greybard Diagnostics and Design is one arcade tech's bench, written up in public: repair entries a tech
+Greybard Diagnostic and Design is one arcade tech's bench, written up in public: repair entries a tech
 can search for a chip number, and the build logs of GATBOX and the cabinet fault simulator. It is a
 reference and a dev log, not a product page. The reader may be fixing a board tonight with nothing else
 to go on.

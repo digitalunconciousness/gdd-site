@@ -1,5 +1,5 @@
 +++
-title = "Greybard Diagnostics and Design"
+title = "Greybard Diagnostic and Design"
 +++
 GDD is one arcade tech's bench, written up in public. Each repair entry records a real fault on a
 real board: the symptom, what was measured, what fixed it, and what the next tech should check
