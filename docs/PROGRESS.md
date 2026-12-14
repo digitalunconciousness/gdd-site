@@ -59,8 +59,11 @@ Waiting on:
   Chromium at 390 and 1280: no overflow, no browser storage or cookies, and search finds the S1 entry.
 - **One fault: Cloudflare injects its Web Analytics beacon** (static.cloudflareinsights.com) into
   pages served to browsers. The CSP blocks it, so it never runs, but each page logs a CSP error and
-  the plan says no analytics. ⏸ The owner turns Web Analytics' automatic setup off for the hostname
-  in Cloudflare's dashboard; the browser check is then run again.
+  the plan says no analytics. Fixed in the repository (PR "no-transform"): every response says
+  `Cache-Control: ... no-transform`, which Cloudflare's docs say it won't modify. ⏸ Belt and braces in
+  the dashboard: Web Analytics' automatic setup off for this hostname, or a Configuration Rule that
+  disables RUM for it. The browser check is then run again.
+- The same PR sends the security headers on 404s too: Caddy's error route had dropped them.
 - **Before S2:** the owner's patterns files (the container's, the owner's machine's, and the cloud
   environment's) need their name, address, network, venue and customer lines filled in. The journal
   import's dry run waits for that.
