@@ -79,6 +79,22 @@ class Headers(unittest.TestCase):
         self.assertEqual(h["Referrer-Policy"], "no-referrer")
         self.assertEqual(h["Permissions-Policy"], "camera=(), microphone=(), geolocation=()")
 
+    def test_every_response_says_no_transform(self):
+        # Cloudflare leaves a no-transform response alone: no injected analytics beacon.
+        text = (ROOT / "deploy" / "Caddyfile").read_text()
+        lines = [ln for ln in text.splitlines() if "Cache-Control" in ln and not ln.strip().startswith("#")]
+        self.assertGreaterEqual(len(lines), 4)
+        for ln in lines:
+            with self.subTest(line=ln.strip()):
+                self.assertIn("no-transform", ln)
+        self.assertIn("@pages not path /pagefind/* /fonts/*", text)
+
+    def test_the_error_route_sends_the_security_headers(self):
+        text = (ROOT / "deploy" / "Caddyfile").read_text()
+        errors = text[text.index("handle_errors {"):]
+        self.assertIn("import security_headers", errors)
+        self.assertEqual(text.count("import security_headers"), 2)
+
     def test_caddy_serves_current_without_tls(self):
         text = (ROOT / "deploy" / "Caddyfile").read_text()
         self.assertIn("auto_https off", text)

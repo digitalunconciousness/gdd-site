@@ -6,10 +6,9 @@
 	admin off
 }
 
-:80 {
-	root * /srv/gdd/current
-	encode zstd gzip
-
+# The security headers, imported by the normal route and the error route: Caddy's error
+# route doesn't keep headers the normal route set, so a 404 would go out without them.
+(security_headers) {
 	header {
 		Content-Security-Policy "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
 		X-Content-Type-Options "nosniff"
@@ -17,13 +16,27 @@
 		Permissions-Policy "camera=(), microphone=(), geolocation=()"
 		-Server
 	}
+}
 
-	# Pagefind's index files are named by content hash; the pages are not, so they're revalidated.
-	@hashed path /pagefind/*
-	header @hashed Cache-Control "public, max-age=86400"
-	header /fonts/* Cache-Control "public, max-age=604800"
+:80 {
+	root * /srv/gdd/current
+	encode zstd gzip
+
+	import security_headers
+
+	# Every response says no-transform: Cloudflare then leaves the bytes alone, so it can't inject
+	# its Web Analytics beacon or rewrite anything else in a page (its docs: a response with
+	# no-transform is passed through unmodified). The three matchers don't overlap, so each
+	# response gets exactly one Cache-Control. Pages are revalidated every time; Pagefind's index
+	# files are named by content hash, and the fonts change only with tools/pins.toml.
+	@pages not path /pagefind/* /fonts/*
+	header @pages Cache-Control "public, no-cache, no-transform"
+	header /pagefind/* Cache-Control "public, max-age=86400, no-transform"
+	header /fonts/* Cache-Control "public, max-age=604800, no-transform"
 
 	handle_errors {
+		import security_headers
+		header Cache-Control "public, no-cache, no-transform"
 		@404 expression {err.status_code} == 404
 		rewrite @404 /404.html
 		file_server
