@@ -2,7 +2,7 @@
 title = "Probes for the California Speed hunt"
 date = 2026-11-25
 projects = ["gatbox"]
-modules = []
+modules = ["probe"]
 repairs = []
 imported = true
 reconstructed = true

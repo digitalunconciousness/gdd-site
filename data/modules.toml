@@ -1,6 +1,6 @@
 # Module keys, unique across projects. status: built, partial or planned, in words on every page
 # that shows it. A name still marked [fill] is the owner's to write; the content check refuses a
-# published entry that uses such a module.
+# published entry that uses such a module. The last five were named by the owner on 2026-12-14.
 
 # GATBOX (status from GATBOX's CLAUDE.md, 2026-12-13)
 [rail]
@@ -48,23 +48,23 @@ name = "Bus driver"
 project = "gatbox"
 status = "planned"
 [lights]
-name = "[fill] lights"
+name = "Status lights and the front readout"
 project = "gatbox"
-status = "planned"
+status = "partial"
 [probe]
-name = "[fill] probe"
+name = "Probe: leave-behind rail loggers"
 project = "gatbox"
-status = "planned"
+status = "partial"
 [power]
-name = "[fill] power"
+name = "Power: the Pi's supply, RTC cell and 12 V buck"
 project = "gatbox"
-status = "planned"
+status = "built"
 [ask]
-name = "[fill] ask"
+name = "ASK: an offline assistant on the Pi"
 project = "gatbox"
 status = "planned"
 [supergun]
-name = "[fill] supergun"
+name = "Supergun: a bench board on a TV"
 project = "gatbox"
 status = "planned"
 

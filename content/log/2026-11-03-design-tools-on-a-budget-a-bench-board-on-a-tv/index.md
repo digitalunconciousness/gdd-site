@@ -2,7 +2,7 @@
 title = "Design tools on a budget; a bench board on a TV"
 date = 2026-11-03
 projects = ["gatbox"]
-modules = []
+modules = ["supergun"]
 repairs = []
 imported = true
 reconstructed = true

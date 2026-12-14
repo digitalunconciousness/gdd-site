@@ -2,7 +2,7 @@
 title = "PHASE 1 DONE: Pi rail logger appliance (Mule pending)"
 date = 2026-09-23
 projects = ["gatbox"]
-modules = ["rail", "t48", "enclosure"]
+modules = ["rail", "t48", "enclosure", "power"]
 repairs = []
 imported = true
 reconstructed = false

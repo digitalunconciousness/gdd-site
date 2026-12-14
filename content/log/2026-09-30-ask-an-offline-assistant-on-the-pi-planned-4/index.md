@@ -2,7 +2,7 @@
 title = "ASK: an offline assistant on the Pi, planned"
 date = 2026-09-30
 projects = ["gatbox"]
-modules = ["manuals"]
+modules = ["manuals", "ask"]
 repairs = []
 imported = true
 reconstructed = true

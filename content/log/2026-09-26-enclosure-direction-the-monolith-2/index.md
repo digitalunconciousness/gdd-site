@@ -2,7 +2,7 @@
 title = "Enclosure direction: the Monolith"
 date = 2026-09-26
 projects = ["gatbox"]
-modules = ["scanner", "disk", "enclosure"]
+modules = ["scanner", "disk", "enclosure", "lights"]
 repairs = []
 imported = true
 reconstructed = false

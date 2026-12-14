@@ -2,7 +2,7 @@
 title = "MEGA4 ordered; one 5 V bus for the bench"
 date = 2026-10-09
 projects = ["gatbox"]
-modules = ["hub"]
+modules = ["hub", "power"]
 repairs = []
 imported = true
 reconstructed = true

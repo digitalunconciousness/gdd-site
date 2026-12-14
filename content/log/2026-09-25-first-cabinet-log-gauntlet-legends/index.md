@@ -2,7 +2,7 @@
 title = "First cabinet log: Gauntlet Legends"
 date = 2026-09-25
 projects = ["gatbox"]
-modules = ["rail", "disk", "enclosure"]
+modules = ["rail", "disk", "enclosure", "power"]
 repairs = []
 imported = true
 reconstructed = false

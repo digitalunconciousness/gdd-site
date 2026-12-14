@@ -2,7 +2,7 @@
 title = "Probe case v1.1"
 date = 2026-12-02
 projects = ["gatbox"]
-modules = ["enclosure"]
+modules = ["enclosure", "lights", "probe"]
 repairs = []
 imported = true
 reconstructed = true
