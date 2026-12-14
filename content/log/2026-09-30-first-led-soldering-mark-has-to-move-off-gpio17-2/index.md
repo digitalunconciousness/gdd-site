@@ -2,7 +2,7 @@
 title = "First LED soldering; MARK has to move off GPIO17"
 date = 2026-09-30
 projects = ["gatbox"]
-modules = ["enclosure"]
+modules = ["enclosure", "lights"]
 repairs = []
 imported = true
 reconstructed = true

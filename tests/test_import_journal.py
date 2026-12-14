@@ -146,6 +146,8 @@ class Importer(unittest.TestCase):
         self.assertIn("`code <kept>`", first)
 
     def test_a_module_without_a_name_is_held(self):
+        mods = self.root / "data" / "modules.toml"
+        mods.write_text(mods.read_text().replace('name = "Probe: leave-behind rail loggers"', 'name = "[fill] probe"'))
         rc, out = self.run_import("--write")
         self.assertIn("held: 2026-03-02-the-probe-case: probe", out)
         self.assertIn("modules = []", self.entry("2026-03-02-the-probe-case"))

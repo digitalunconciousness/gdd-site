@@ -2,7 +2,7 @@
 title = "RTC battery: primary-cell holder bought"
 date = 2026-09-26
 projects = ["gatbox"]
-modules = ["t48", "dash"]
+modules = ["t48", "dash", "power"]
 repairs = []
 imported = true
 reconstructed = false

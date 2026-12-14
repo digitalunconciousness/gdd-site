@@ -2,7 +2,7 @@
 title = "The front readout and a 12 V buck arrive"
 date = 2026-10-05
 projects = ["gatbox"]
-modules = []
+modules = ["power"]
 repairs = []
 imported = true
 reconstructed = true

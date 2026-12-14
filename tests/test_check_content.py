@@ -200,7 +200,9 @@ class ProjectsAndModules(Base):
         self.assertClean(self.run_check())
 
     def test_a_module_whose_name_is_still_fill(self):
-        self.log('modules = ["rail"]', 'modules = ["lights"]')
+        with open(self.site.root / "data" / "modules.toml", "a") as f:
+            f.write('\n[widget-lamp]\nname = "[fill] widget lamp"\nproject = "gatbox"\nstatus = "planned"\n')
+        self.log('modules = ["rail"]', 'modules = ["widget-lamp"]')
         self.assertFinding(self.run_check(), "[fill] name")
 
     def test_a_log_folder_starts_with_its_date(self):

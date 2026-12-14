@@ -2,7 +2,7 @@
 title = "gatbox-probe: two leave-behind rail loggers"
 date = 2026-11-11
 projects = ["gatbox"]
-modules = ["rail"]
+modules = ["rail", "probe"]
 repairs = []
 imported = true
 reconstructed = true

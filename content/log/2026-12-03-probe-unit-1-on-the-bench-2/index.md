@@ -2,7 +2,7 @@
 title = "Probe unit 1 on the bench"
 date = 2026-12-03
 projects = ["gatbox"]
-modules = []
+modules = ["probe"]
 repairs = []
 imported = true
 reconstructed = true

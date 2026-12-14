@@ -2,7 +2,7 @@
 title = "LED coupon tests, 7-segment readout, MEGA4 bay, box v1"
 date = 2026-10-17
 projects = ["gatbox"]
-modules = ["rail", "t48", "scanner", "enclosure"]
+modules = ["rail", "t48", "scanner", "enclosure", "lights"]
 repairs = []
 imported = true
 reconstructed = false

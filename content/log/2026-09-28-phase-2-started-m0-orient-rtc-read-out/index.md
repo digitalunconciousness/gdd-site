@@ -2,7 +2,7 @@
 title = "Phase 2 started: M0 orient + RTC read-out"
 date = 2026-09-28
 projects = ["gatbox"]
-modules = ["rail", "t48", "dash", "scanner", "logic"]
+modules = ["rail", "t48", "dash", "scanner", "logic", "power"]
 repairs = []
 imported = true
 reconstructed = false

@@ -2,7 +2,7 @@
 title = "Phase order, a dock idea, and the LED parts"
 date = 2026-10-24
 projects = ["gatbox"]
-modules = ["disk"]
+modules = ["disk", "lights"]
 repairs = []
 imported = true
 reconstructed = true
