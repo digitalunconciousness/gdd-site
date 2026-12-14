@@ -6,3 +6,7 @@
 # Canonical names with no aliases yet are listed with an empty list.
 ADC0844 = ["ADC0844CCN", "ADC0844BCN"]
 74HCT244 = ["SN74HCT244", "SN74HCT244N", "74HCT244N"]
+74HCT14 = []
+74ALS574 = []
+74HC541 = []
+EPM7032 = ["EPM7032LC44-10"]

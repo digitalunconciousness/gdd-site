@@ -1,7 +1,7 @@
 +++
 title = "Terminator 2: both guns dead"
 date = 2026-12-09
-lastmod = 2026-12-13
+lastmod = 2026-12-14
 status = "waiting-parts"
 depth = "full"
 from_memory = false
@@ -12,14 +12,14 @@ makers = ["Midway"]
 year = 1991
 hardware = ["Midway Y-Unit"]
 boards = ["Coil Lamp Driver A-14915"]
-chips = ["ADC0844"]
+chips = ["ADC0844", "74HCT244", "74HCT14", "74ALS574", "74HC541"]
 safety = ["powered-board"]
 symptom = "Both guns died at the same moment. Both read X = 255, Y = 0."
 root_cause = "U2, the ADC0844 that reads all four gun pots, returns 0x00 on every channel. Suspected drink spill."
 fix = "Spill cleaned. New ADC0844CCN on order; U2 is socketed."
 next_tech = "Probe ground on U2 pin 10 (DGND), not AGND, and clean any spill before fitting the new chip."
 tools = ["meter", "logic analyzer (gatbox-logic, 24 MHz)"]
-related = []
+related = ["repairs/terminator-2-p2-gun-x-axis", "repairs/terminator-2-u95-boot-check"]
 [[parts]]
 ref = "U2"
 part = "ADC0844CCN"
@@ -46,6 +46,16 @@ MAME's T2 driver reverses both guns' X axes and leaves Y alone. A raw 0 on every
 4. Every data bit, D0 to D7, was 0 in every reading: more than 650 readings across all four channels, with the guns held still and swept.
 5. Verdict: U2's converter is dead. U1, the command path and the data path are fine.
 
+### The readings along the way
+
+- Dec 2, meter: U2 pin 19 (/WR) and pin 1 (/RD) about 0.1 V; P3-2 (-ADWR) 4.9 V; continuity from P3 to U64 pins 16 to 19 good on all four. Read that day as the CPU not pulling the lines low; withdrawn on Dec 4.
+- Dec 4, Calibrate Guns screen: U64 (74ALS574, CPU board) pin 20 5.18 V, pin 10 about 40 mV, pin 1 (output enable) 0.01 V, pins 18 and 19 5.06 V. With P3 unplugged, pins 18 and 19 settled at 3.7 V, a normal 74ALS high. The lines rest high by design, and U64 and the P3 cable are good.
+- Dec 4: U2 VCC (20) to DGND (10) 5.13 V; pins 3 to 6 sweep with the guns. Data pins 9, 11, 12 and 13 don't change on the meter.
+- Dec 7: U2's pinout confirmed from MAME's adc0844.h, and later from Figure 2 of the TI datasheet.
+- Dec 9, one pin at a time: /WR and /RD each show a burst of 4 pulses every 18.3 ms, once per video frame.
+- Dec 9, five-pin capture: handshake timing normal; D7 = 0 in all 56 readings with one gun hard left and one hard right.
+- Dec 9, four-pin captures: MA3 = 0, MA2 = 1, MA1/MA0 step through CH1 to CH4; every data bit 0 in every reading, guns still or swept.
+
 ## Fix
 
 - Done: the spill cleaned.
@@ -56,6 +66,14 @@ MAME's T2 driver reverses both guns' X axes and leaves Y alone. A raw 0 on every
 - Probe ground: U2 pin 10 (DGND), or U1 pin 10 / U5 pin 7. Not AGND (pin 7) and not a coil or lamp ground.
 - On this board /CS is tied to ground, INTR goes nowhere, and /WR and /RD rest low.
 - Label clips as you hook them. One capture here had every clip one pin off from its label.
+- /WR and /RD are latch bits 14 and 15 on U64, inverted by U5 (74HCT14). Channel select is latch bits 12 and 13 through U1; MA2 and MA3 are strapped with 10K resistors.
+- P3 (CPU J9 to the driver board): pin 4 ADA0 Brn-Gry (U64 16), pin 3 ADA1 Brn-Wht (U64 17), pin 2 -ADWR Vio-Wht (U64 18), pin 6 -ADRD Vio-Gry (U64 19).
+- Data path, bit: U2 pin / P4-J12 pin / U103 (74HC541, CPU board) pin: D7 9/10/2, D6 11/9/3, D5 12/8/4, D4 13/7/5, D3 14/6/6, D2 15/5/7, D1 16/4/8, D0 17/2/9.
+- Never bridge U2 pins 7 and 8: that shorts the pot supply and can blow F3.
+- Pot harness check: P5 unplugged, harness pins 10/11 to 1/2 should read about 1.25 kohm (four 5K pots in parallel). Near 0 means a shorted wire.
+- Capture at 24 MHz for 250 to 500 ms for handshake timing, and 2 to 4 MHz for long gun sweeps. 2 s at 24 MHz overran the host.
+- gatbox-logic's ADC0844 preset assumes /CS on CH0, /WR on CH1 and lines that rest high. On this board, read the waveform, not the verdict.
+- The T2 probe checklist doc still says U2 isn't socketed. It is.
 - This board also carries lamp and coil voltages, so a liquid bridge near U2 can put more than 5 V on its pins. Clean a spill before the new chip goes in.
 
 ## Files
