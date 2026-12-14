@@ -7,7 +7,7 @@ a time, each with a design note and the owner's OK first.
 |---|---|---|
 | S0 ⏸ | The GitHub repository; the web container (Caddy, the gdd user and folders, the patterns, the tunnel) | done 2026-12-14 (below) |
 | S1 | Skeleton: Hugo, the theme, the checks, the deploy, CI, the family's files | merged 2026-12-14 (#1) and live; one ⏸ left (Cloudflare's injected analytics, below) |
-| S2 | Journal import | not started |
+| S2 | Journal import | built 2026-12-14 (146 entries, 88 of them drafts); PR open |
 | S3 | Repair seed, the simulator's overview and faults | not started |
 | S4 | Hand-off: GATBOX's journal rule points here | not started |
 | S5 | Hand-off to the family-standards plan (F0) | not started |
@@ -67,3 +67,15 @@ Waiting on:
 - **Before S2:** the owner's patterns files (the container's, the owner's machine's, and the cloud
   environment's) need their name, address, network, venue and customer lines filled in. The journal
   import's dry run waits for that.
+
+## S2, 2026-12-14
+
+- **Sources:** the owner's combined backlog (127 entries, 2025-10-26 to 2026-12-13, eight projects) and GATBOX's
+  `docs/journal/` (20 entries the backlog lacked, 8 duplicates skipped). Both kept outside the repository.
+- **Decided (the owner, 2026-12-14):** ShiftLedger, TapeHouse, SegaSonic and the multicade are featured projects
+  (`data/projects.toml`; the private ones have no repository link). `[Ender 3]`, `[GDD site]` and `[ask-hub]` file
+  under GATBOX; the side job becomes a repair draft in S3. The 88 reconstructed entries are drafts until the owner
+  reads them. The owner's name becomes "the owner".
+- **Written:** 146 entries, committed by month. 22 privacy edits; all 16 patterns clean after them.
+- **Waiting on the owner:** names for the modules still marked `[fill]` (power, lights, probe, ask, supergun): 17
+  entries are tagged once they have one. Reading the reconstructed drafts, a month at a time.

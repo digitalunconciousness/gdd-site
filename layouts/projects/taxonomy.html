@@ -10,8 +10,8 @@
   <ul class="links">
     {{ with $p.section }}<li><a href="{{ . }}">On this site</a></li>{{ end }}
     {{ with index $used $key }}<li><a href="{{ .Page.RelPermalink }}">Its log</a> ({{ .Count }})</li>{{ end }}
-    <li><a href="{{ $p.repo }}">Repository</a></li>
-    <li><a href="{{ $p.docs }}">Its documentation</a></li>
+    {{ with $p.repo }}<li><a href="{{ . }}">Repository</a></li>{{ else }}<li class="dim">Private repository</li>{{ end }}
+    {{ with $p.docs }}<li><a href="{{ . }}">Its documentation</a></li>{{ end }}
   </ul>
 </section>
 {{ end }}
