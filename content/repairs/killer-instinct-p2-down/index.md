@@ -15,10 +15,10 @@ boards = []
 chips = []
 safety = []
 symptom = "Player 2 down didn't register."
-root_cause = "A loose wire at the connector."
-fix = "[fill: which connector, and how it was fixed]"
+root_cause = "A broken wire in one of the connectors the control-panel switches run through on their way to the JAMMA harness (a 9-pin, from memory)."
+fix = "Repaired the broken wire in that connector."
 next_tech = "Before going into the board for a dead input, meter the harness wire and work the connector."
-tools = ["[fill]"]
+tools = []
 related = []
 +++
 

@@ -14,7 +14,7 @@ hardware = ["Midway Vegas"]
 boards = []
 chips = []
 safety = []
-symptom = "The game froze. [fill: during play or at boot, and how often]"
+symptom = "The game froze during attract mode, always at the same spot. Never at boot or during play."
 root_cause = "The CF card. The freezes stopped once it was replaced."
 fix = "Imaged the original card, wrote the image to a new card and verified it. Weekend freeze test, then back on the floor, running clean since."
 next_tech = "Use conv=nocreat on every dd write: a mistyped device name otherwise becomes a regular file in /dev and dd reports success."

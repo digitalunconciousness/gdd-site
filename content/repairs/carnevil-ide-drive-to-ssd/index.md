@@ -1,5 +1,5 @@
 +++
-title = "CarnEvil: failing hard drive moved to an SSD"
+title = "CarnEvil: an old hard drive moved to an SSD"
 date = 2026-11-02
 lastmod = 2026-11-02
 status = "fixed"
@@ -14,8 +14,8 @@ hardware = ["Midway Seattle"]
 boards = []
 chips = []
 safety = []
-symptom = "The original IDE drive (Quantum Fireball) was failing. [fill: what the game did]"
-root_cause = "Failing IDE hard drive."
+symptom = "None yet: the game ran fine. The original IDE drive is an old Quantum Fireball, a model known for failing."
+root_cause = "Preventive: replaced before the drive could fail."
 fix = "Imaged the drive, wrote the image to a SATA SSD behind an IDE-to-SATA bridge, verified by SHA-256. The game boots."
 next_tech = "The dock gave source and target the same /dev/disk/by-id name. Tell drives apart by size before every write."
 tools = ["IDE/SATA USB dock (XinTop XT-U33502)", "IDE-to-SATA bridge (StarTech IDE2SAT2)", "ddrescue", "dd", "sha256sum"]
@@ -24,7 +24,7 @@ related = ["repairs/carnevil-k7600-weak-picture"]
 
 ## Fix
 
-On site at the customer's: imaged the failing drive on a laptop through the dock, wrote the image to a SATA SSD fitted behind the IDE2SAT2 bridge, and checked the SSD against the image by SHA-256. The cabinet booted and ran. [fill: MAME CHD check result, if you ran it]
+On site at the customer's: imaged the failing drive on a laptop through the dock, wrote the image to a SATA SSD fitted behind the IDE2SAT2 bridge, and checked the SSD against the image by SHA-256. The cabinet booted and ran.
 
 ## For the next tech
 

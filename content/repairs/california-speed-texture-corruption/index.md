@@ -18,7 +18,7 @@ symptom = "Random texture corruption on the cars, license plate and HUD bar; tra
 root_cause = "Not found yet. CF card and power supply ruled out."
 fix = "None yet. DRAM and the graphics side are next."
 next_tech = "A working twin cabinet is the best test fixture: swap one part at a time and see whether the fault follows the part or stays with the machine."
-tools = ["[fill]"]
+tools = ["GATBOX rail logger"]
 related = []
 +++
 
@@ -29,9 +29,9 @@ Two California Speed cabinets side by side. Cab A has the fault; cab B is a work
 ## Ruled out
 
 - The CF card: swapped cards between the two cabinets. The glitches stayed with cab A.
-- The power supply: it reads steady. [fill: how it was checked: meter, GATBOX rail log or probe, and the readings]
+- The power supply: GATBOX's rail logger showed solid readings, with no droop.
 
 ## Still on the list
 
-- DRAM and the graphics side (3dfx Voodoo). [fill]
-- From earlier: the cab-side Molex for the CF adapter (that adapter's pins had been bent) and the IDE cable. [fill: checked?]
+- DRAM and the graphics side (3dfx Voodoo).
+- From earlier: the cab-side Molex for the CF adapter (that adapter's pins had been bent) was checked and looks fine. [fill: the IDE cable, checked?]
