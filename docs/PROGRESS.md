@@ -29,11 +29,13 @@ Waiting on:
 
 - **The repository** (S0 step 1). Then: push, open the PR, and the RULES PRs in GATBOX, cabcrawl and the
   tracker (GATBOX's CI checks out gdd-site, so they wait for it).
-- **The allow= setting** in the family's privacy check (GATBOX `docs/plans/2026-12-13-privacy-allow.md`,
-  waiting for the owner's OK). Until it lands, the push check refuses this repository's own hostname.
-  `tools/check_content.py` already reads the `allow=` line.
-- **The fonts' licence text** carries an email address the family check refuses, so the fonts are fetched at
-  build time (pinned by sha256) instead of committed. The owner's call.
+- **The allow= setting** in the family's privacy check: OK'd and built 2026-12-14 (GATBOX
+  `docs/plans/2026-12-13-privacy-allow.md`), the same script in all four repositories. It lands with
+  the GATBOX, cabcrawl and tracker PRs.
+- **The fonts** are fetched at build time from one google/fonts commit, sha256-checked, and converted
+  to woff2 with Debian's `woff2` (the owner's choice, 2026-12-14): Share Tech Mono's licence text
+  carries an email address the family check refuses, so neither the fonts nor their licences are
+  committed. The web container and CI install `woff2`.
 - **The owner's review:** the four safety banner drafts in `data/safety.toml`, the `[fill]` module names
   in `data/modules.toml`, and the Mastodon handle for About.
 - **After the merge:** the ⏸ install on the web container, the first publish, curl -sI, journalctl.
