@@ -5,8 +5,8 @@ a time, each with a design note and the owner's OK first.
 
 | Phase | What | State |
 |---|---|---|
-| S0 ⏸ | The GitHub repository; the web container (Caddy, the gdd user and folders, the patterns, the tunnel) | done 2026-12-14 (below); Check 2 not pasted yet |
-| S1 | Skeleton: Hugo, the theme, the checks, the deploy, CI, the family's files | merged 2026-12-14 (#1); installed on the web container; the first publish not confirmed yet |
+| S0 ⏸ | The GitHub repository; the web container (Caddy, the gdd user and folders, the patterns, the tunnel) | done 2026-12-14 (below) |
+| S1 | Skeleton: Hugo, the theme, the checks, the deploy, CI, the family's files | merged 2026-12-14 (#1) and live; one ⏸ left (Cloudflare's injected analytics, below) |
 | S2 | Journal import | not started |
 | S3 | Repair seed, the simulator's overview and faults | not started |
 | S4 | Hand-off: GATBOX's journal rule points here | not started |
@@ -50,8 +50,17 @@ Waiting on:
   ingress rule, so the site has its own locally managed tunnel inside the web container
   (`deploy/README.md`, "The tunnel"). The deploy unit can't read its credentials.
 - **Caddy is restarted, not reloaded:** with `admin off`, Debian's reload fails.
-- The first deploy pass exited 0: the mirror cloned, main at `1b7559c`, the pinned binaries checked.
-  The rest of its journal, `gdd-deploy --status`, the timer and Check 2 are still to be pasted.
+- **The first publish, 03:51 UTC:** the mirror cloned, main at `1b7559c`, the pinned binaries and fonts
+  checked, the content check clean with 7 patterns and the allow= setting, Hugo (26 pages), Pagefind
+  (3 pages indexed), the link check (18 pages) and the built site's privacy scan clean, then
+  "published 1b7559cce093". The timer's later passes say "already published".
+- **The live check, 2026-12-14:** the public hostname sends the plan's five headers (CSP, nosniff,
+  Referrer-Policy, Permissions-Policy). Every route answers 200 and a missing page the 404 page. In
+  Chromium at 390 and 1280: no overflow, no browser storage or cookies, and search finds the S1 entry.
+- **One fault: Cloudflare injects its Web Analytics beacon** (static.cloudflareinsights.com) into
+  pages served to browsers. The CSP blocks it, so it never runs, but each page logs a CSP error and
+  the plan says no analytics. ⏸ The owner turns Web Analytics' automatic setup off for the hostname
+  in Cloudflare's dashboard; the browser check is then run again.
 - **Before S2:** the owner's patterns files (the container's, the owner's machine's, and the cloud
   environment's) need their name, address, network, venue and customer lines filled in. The journal
   import's dry run waits for that.
