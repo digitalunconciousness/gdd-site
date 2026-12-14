@@ -6,7 +6,7 @@ modules = []
 repairs = []
 imported = true
 reconstructed = true
-draft = true
+draft = false
 +++
 *Reconstructed 2026-12-13 from the project notes for that date.*
 - DECIDED: the two illuminated metal IP65 pushbuttons just bought (pre-wired) are **MARK** and the T48's **ARM**. Their

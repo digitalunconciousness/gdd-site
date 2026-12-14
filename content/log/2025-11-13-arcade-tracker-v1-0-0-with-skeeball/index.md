@@ -6,7 +6,7 @@ modules = []
 repairs = []
 imported = true
 reconstructed = true
-draft = true
+draft = false
 +++
 *Reconstructed 2026-12-13 from the cabcrawl repository's commit history.*
 - 11-11: emojis out, multi-photo uploads fixed, monthly Top 5 rankings; skeeball integration added (GPIO control and

@@ -6,7 +6,7 @@ modules = ["rail"]
 repairs = []
 imported = true
 reconstructed = true
-draft = true
+draft = false
 +++
 *Reconstructed 2026-12-13 from the "Building custom oscilloscope and DMM" chat and `claude/gatbox-dmm-pod-plan.md`.*
 - Wanted: a full multimeter of her own design to replace the UT61E, good beyond arcade work.

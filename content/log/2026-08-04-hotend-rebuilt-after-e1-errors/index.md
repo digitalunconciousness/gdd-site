@@ -6,7 +6,7 @@ modules = []
 repairs = []
 imported = true
 reconstructed = true
-draft = true
+draft = false
 +++
 *Reconstructed 2026-12-13 from the "Getting started with DMM and Raspberry Pi projects" chat. Dated by the chat's last
 update; it ran from mid-July.*

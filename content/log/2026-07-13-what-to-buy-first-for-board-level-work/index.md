@@ -6,7 +6,7 @@ modules = ["rail", "t48", "logic", "scope"]
 repairs = []
 imported = true
 reconstructed = true
-draft = true
+draft = false
 +++
 *Reconstructed 2026-12-13 from the "DIY oscilloscope for arcade machine diagnostics", "Affordable CRT rejuvenator
 options" and "ADALM2000 capabilities and features" chats. Dated by the chats' last update; the first may have started

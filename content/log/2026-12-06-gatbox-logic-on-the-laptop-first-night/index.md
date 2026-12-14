@@ -6,7 +6,7 @@ modules = ["logic"]
 repairs = []
 imported = true
 reconstructed = true
-draft = true
+draft = false
 +++
 *Reconstructed 2026-12-13 from the "Sunday purchase hooks" chat.*
 - No time to fold it into GATBOX before its first job, so a stand-alone stdlib laptop tool in GATBOX's style:

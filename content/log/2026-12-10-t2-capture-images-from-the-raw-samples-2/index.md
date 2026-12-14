@@ -6,7 +6,7 @@ modules = []
 repairs = []
 imported = true
 reconstructed = true
-draft = true
+draft = false
 +++
 *Reconstructed 2026-12-13 from the "T2 logic upload screenshots" chat.*
 - Six images drawn from the Dec 9 `.sr` samples themselves: the whole capture, one burst of four readings, one reading

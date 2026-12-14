@@ -6,7 +6,7 @@ modules = ["rail", "scanner", "enclosure"]
 repairs = []
 imported = true
 reconstructed = true
-draft = true
+draft = false
 +++
 *Reconstructed 2026-12-13 from the "Phase 2 printed enclosure" chat. Its staged journal file isn't in the project any more.*
 - Layout A2: the meter upright with its jacks at the front; the Pi in a right-hand strip, cornered back-right (USB and

@@ -6,7 +6,7 @@ modules = ["power"]
 repairs = []
 imported = true
 reconstructed = true
-draft = true
+draft = false
 +++
 *Reconstructed 2026-12-13 from the "LED display and buck converter setup" chat.*
 - Received: the Adafruit #878 (unassembled kit) and a YRDZXG 12/24 V → 5 V 5 A USB-C buck, for running the Pi off a game's

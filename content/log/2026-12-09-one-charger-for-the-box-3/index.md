@@ -6,7 +6,7 @@ modules = []
 repairs = []
 imported = true
 reconstructed = true
-draft = true
+draft = false
 +++
 *Reconstructed 2026-12-13 from the "USB-C power cord compatibility" chat.*
 - A multi-port USB charger (60 W total) to cut the cords. It works, within limits: the Pi gets 5 V 3 A (there's no 5 V 5 A

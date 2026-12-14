@@ -6,7 +6,7 @@ modules = ["enclosure"]
 repairs = []
 imported = true
 reconstructed = true
-draft = true
+draft = false
 +++
 *Reconstructed 2026-12-13 from the "Best e-ink display" chat.*
 - Lid status panel: **Waveshare 4.26" e-Paper HAT** (800×480, SSD1677). E-ink can't do live readings (partial-refresh

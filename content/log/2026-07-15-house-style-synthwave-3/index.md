@@ -6,7 +6,7 @@ modules = []
 repairs = []
 imported = true
 reconstructed = true
-draft = true
+draft = false
 +++
 *Reconstructed 2026-12-13 from the "Neon cyberpunk house style" chat.*
 - Three palettes compared (Electric Cyber, Synthwave, Muted Cyber). DECIDED: **Synthwave**.

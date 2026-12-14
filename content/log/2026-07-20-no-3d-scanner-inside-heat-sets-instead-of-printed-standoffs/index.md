@@ -6,7 +6,7 @@ modules = ["scanner"]
 repairs = []
 imported = true
 reconstructed = true
-draft = true
+draft = false
 +++
 *Reconstructed 2026-12-13 from the "3D scanner integration feasibility" chat.*
 - A 3D scanner in the box is out: none of the consumer scanners' fusion software runs on ARM64 Linux, so the Pi can't

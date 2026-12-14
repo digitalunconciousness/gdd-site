@@ -6,7 +6,7 @@ modules = []
 repairs = []
 imported = true
 reconstructed = true
-draft = true
+draft = false
 +++
 *Reconstructed 2026-12-13 from chat "Segasonic arcade cabinet EEPROM identification" (2026-07-02).*
 - Board boots and plays, then freezes or resets after a player beats the game. Settings EEPROM is a 93C46; IC8, IC9, IC17, IC18 and IC36 are socketed 27C-series UV EPROMs, the rest are MPR mask ROMs.

@@ -6,7 +6,7 @@ modules = ["disk", "lights"]
 repairs = []
 imported = true
 reconstructed = true
-draft = true
+draft = false
 +++
 *Reconstructed 2026-12-13 from the "Build phases and LED hardware" chat.*
 - Her order: LEDs → power → M2K → supergun. Added: a rails/dock phase before pod LEDs can work over I2C; a video-path phase

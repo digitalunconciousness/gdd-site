@@ -6,7 +6,7 @@ modules = []
 repairs = []
 imported = true
 reconstructed = true
-draft = true
+draft = false
 +++
 *Reconstructed 2026-12-13 from the ArcadeTech-Tracker repository's commit history.*
 - 10-12: Phase 4a, invoices with tax jurisdictions and fixed-price lines; 4b, payments, credit memos, receipts and

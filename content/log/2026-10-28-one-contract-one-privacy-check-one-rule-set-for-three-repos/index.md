@@ -6,7 +6,7 @@ modules = ["hub"]
 repairs = []
 imported = true
 reconstructed = true
-draft = true
+draft = false
 +++
 *Reconstructed 2026-12-13 from the cabcrawl and ArcadeTech-Tracker commit histories.*
 - **Contract v1 now belongs to GATBOX.** Cabcrawl and the shop hub each vendor its edition; Cabcrawl's roster now sends

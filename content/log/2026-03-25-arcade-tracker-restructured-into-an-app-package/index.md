@@ -6,7 +6,7 @@ modules = []
 repairs = []
 imported = true
 reconstructed = true
-draft = true
+draft = false
 +++
 *Reconstructed 2026-12-13 from the cabcrawl repository's commit history.*
 - Security helpers hardened (paths, IPs, redirects) with regression tests.

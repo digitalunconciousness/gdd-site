@@ -6,7 +6,7 @@ modules = []
 repairs = []
 imported = true
 reconstructed = true
-draft = true
+draft = false
 +++
 *Reconstructed 2026-12-13 from the "Gatbox design philosophy and online presence" chat,
 `claude/gatbox-design-philosophy.md` and `claude/gdd-presence-playbook.md`.*

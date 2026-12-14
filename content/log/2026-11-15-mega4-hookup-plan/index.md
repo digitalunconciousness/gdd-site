@@ -6,7 +6,7 @@ modules = ["rail", "t48", "hub"]
 repairs = []
 imported = true
 reconstructed = true
-draft = true
+draft = false
 +++
 *Reconstructed 2026-12-13 from the "Mega4 hookup and integration" chat.*
 - Port plan: the dock and the 4 TB store on the Pi's USB 3 ports; the MEGA4 upstream on a USB 2 port through a USB 3

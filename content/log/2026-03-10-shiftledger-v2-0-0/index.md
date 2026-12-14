@@ -6,7 +6,7 @@ modules = []
 repairs = []
 imported = true
 reconstructed = true
-draft = true
+draft = false
 +++
 *Reconstructed 2026-12-13 from the shiftledger repository's commit history and README.*
 - **ShiftLedger** is a self-hosted, multi-user shift earnings tracker: shifts (hourly rate × hours plus tips), jobs and

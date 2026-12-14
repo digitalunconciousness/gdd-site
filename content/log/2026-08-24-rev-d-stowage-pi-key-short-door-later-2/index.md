@@ -6,7 +6,7 @@ modules = ["rail", "enclosure"]
 repairs = []
 imported = true
 reconstructed = true
-draft = true
+draft = false
 +++
 - FINDINGS from the assembled c5 prototype: (1) under-shelf storage can't take the full
   D02 run + the PL-2303 brick; (2) the Pi went in 180° backwards (the 58×49 hole pattern is

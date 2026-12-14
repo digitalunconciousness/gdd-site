@@ -6,7 +6,7 @@ modules = []
 repairs = []
 imported = true
 reconstructed = true
-draft = true
+draft = false
 +++
 *Reconstructed 2026-12-13 from the cabcrawl repository's commit history and README.*
 - Personal details removed from the current files; old root documents and scripts moved to `docs/history/`.

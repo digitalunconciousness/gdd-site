@@ -6,7 +6,7 @@ modules = ["enclosure", "lights"]
 repairs = []
 imported = true
 reconstructed = true
-draft = true
+draft = false
 +++
 *Reconstructed 2026-12-13 from the "LED soldering and repo merge plan" and "Perf board circuit assembly" chats.*
 - 09-29: LED wiring for the Monolith tests: red and yellow straight from GPIO through 330 Ω; blue, white and green through

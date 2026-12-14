@@ -6,7 +6,7 @@ modules = ["hub"]
 repairs = []
 imported = true
 reconstructed = true
-draft = true
+draft = false
 +++
 *Reconstructed 2026-12-13 from `claude/gatbox-lighthub-concept.md`.*
 - Concept only: the perfboard hub is the build. KiCad 7 format, 55 parts, A3 sheet in six blocks.

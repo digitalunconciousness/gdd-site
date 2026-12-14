@@ -6,7 +6,7 @@ modules = []
 repairs = []
 imported = true
 reconstructed = true
-draft = true
+draft = false
 +++
 *Reconstructed 2026-12-13 from `CATBOX_PROJECT_CONTEXT.md` (2026-07-16).*
 - The printer: Ender 3 Pro, Creality 4.2.7 board, self-compiled Marlin 2.1.x (2.1.2.5 config), CR Touch with a 5×5

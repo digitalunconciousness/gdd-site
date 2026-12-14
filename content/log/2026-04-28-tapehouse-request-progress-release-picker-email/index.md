@@ -6,7 +6,7 @@ modules = []
 repairs = []
 imported = true
 reconstructed = true
-draft = true
+draft = false
 +++
 *Reconstructed 2026-12-13 from the TapeHouse repository's commit history.*
 - 04-27: Jellyfin user import and a sync button.

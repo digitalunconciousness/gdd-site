@@ -6,7 +6,7 @@ modules = ["hub"]
 repairs = []
 imported = true
 reconstructed = true
-draft = true
+draft = false
 +++
 *Reconstructed 2026-12-13 from the "LED soldering and repo merge plan" chat and
 `claude/gatbox-tracker-integration-plan.md`.*

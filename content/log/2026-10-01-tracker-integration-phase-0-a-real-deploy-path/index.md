@@ -6,7 +6,7 @@ modules = []
 repairs = []
 imported = true
 reconstructed = true
-draft = true
+draft = false
 +++
 *Reconstructed 2026-12-13 from the cabcrawl repository's commit history.*
 - 07-09 (earlier): roster JSON import and QR-label / USB-scanner support (PR #5); 07-13: a one-way Postgres sync to

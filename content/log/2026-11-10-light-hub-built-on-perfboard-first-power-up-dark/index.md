@@ -6,7 +6,7 @@ modules = ["hub"]
 repairs = []
 imported = true
 reconstructed = true
-draft = true
+draft = false
 +++
 *Reconstructed 2026-12-13 from the "PCA9685 lighting and arming system" chat and
 `claude/gatbox-lighthub-perfboard-asbuilt.md`. The bring-up result isn't recorded.*

@@ -6,7 +6,7 @@ modules = []
 repairs = []
 imported = true
 reconstructed = true
-draft = true
+draft = false
 +++
 *Reconstructed 2026-12-13 from the multicade repository's commit history and CLAUDE.md. The repository is private.*
 - The barcade's multicade cabinet (a small HP mini PC, the cab's own 4:3 monitor at 1600×1200 over VGA, an Ultimarc I-PAC2)

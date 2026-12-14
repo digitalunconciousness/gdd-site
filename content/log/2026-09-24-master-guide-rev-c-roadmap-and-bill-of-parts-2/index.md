@@ -6,7 +6,7 @@ modules = []
 repairs = []
 imported = true
 reconstructed = true
-draft = true
+draft = false
 +++
 *Reconstructed 2026-12-13 from the "Roadmap and bill of parts" chat and `claude/gatbox-master-guide.html`.*
 - Rebuilt the master guide from the journal, the Phase 2 plan, the Mule CAD and the project rules: Phases 0-1 done,

@@ -6,7 +6,7 @@ modules = []
 repairs = []
 imported = true
 reconstructed = true
-draft = true
+draft = false
 +++
 *Reconstructed 2026-12-13 from the "Side hustle shop management system" chat, `claude/shop-hub-plan.md` and the
 ArcadeTech-Tracker repository's first commits.*

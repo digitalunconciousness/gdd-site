@@ -6,7 +6,7 @@ modules = ["dash", "enclosure"]
 repairs = []
 imported = true
 reconstructed = true
-draft = true
+draft = false
 +++
 *Reconstructed 2026-12-13 from the "Professional sizzle reel production" chat and `claude/render/README-reel.md`.*
 - A promo reel for GATBOX with no one on camera: hardware shot on the Canon XL1 for its DV look, screen capture of the

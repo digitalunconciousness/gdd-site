@@ -6,7 +6,7 @@ modules = ["dash"]
 repairs = []
 imported = true
 reconstructed = true
-draft = true
+draft = false
 +++
 *Reconstructed 2026-12-13 from the "Best gatbox screen on Amazon" chat.*
 - Requirements already fixed: 7", HDMI, IPS, capacitive, 1024×600, USB touch with no driver. DSI and SPI panels are out

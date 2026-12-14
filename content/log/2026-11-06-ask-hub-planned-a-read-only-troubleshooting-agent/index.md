@@ -6,7 +6,7 @@ modules = ["ask", "hub"]
 repairs = []
 imported = true
 reconstructed = true
-draft = true
+draft = false
 +++
 *Reconstructed 2026-12-13 from the "RAG agent for machine maintenance" chat, `claude/ask-hub-plan.md` and
 its Claude Code prompt.*

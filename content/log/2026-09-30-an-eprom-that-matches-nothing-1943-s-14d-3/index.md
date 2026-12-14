@@ -6,7 +6,7 @@ modules = ["t48"]
 repairs = []
 imported = true
 reconstructed = true
-draft = true
+draft = false
 +++
 *Reconstructed 2026-12-13 from the "NEC D27C512D chip dump" chat.*
 - A 1943 board's BMU03C chip is the main CPU ROM at 14D of the US Rev C set (`1943u`), on an NEC µPD27C512D-15. In minipro

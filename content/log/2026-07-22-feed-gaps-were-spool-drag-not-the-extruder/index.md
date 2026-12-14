@@ -6,7 +6,7 @@ modules = []
 repairs = []
 imported = true
 reconstructed = true
-draft = true
+draft = false
 +++
 *Reconstructed 2026-12-13 from the "Fixing filament feed issues with Bowden tube" chat.*
 - SYMPTOM: random extrusion gaps mid-print, no gear slip, cleared by pushing the filament by hand.

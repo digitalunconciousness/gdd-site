@@ -6,7 +6,7 @@ modules = ["disk"]
 repairs = []
 imported = true
 reconstructed = true
-draft = true
+draft = false
 +++
 *Reconstructed 2026-12-13 from the "Barcade game maintenance priorities" chat. Prices are as checked that day.*
 - Every critical item in the roster JSON now carries a `sources` array (`meta.critical_actions.*.sources`), so it doubles

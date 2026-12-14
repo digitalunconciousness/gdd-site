@@ -6,7 +6,7 @@ modules = ["enclosure"]
 repairs = []
 imported = true
 reconstructed = true
-draft = true
+draft = false
 +++
 *Reconstructed 2026-12-13 from the "GATBOX design concepts" chat and the `claude/render/` files.*
 - Built a Blender EEVEE render pipeline for social posts: `render-parts.scad` exports per-material meshes from the

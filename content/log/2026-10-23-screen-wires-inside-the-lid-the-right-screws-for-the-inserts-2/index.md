@@ -6,7 +6,7 @@ modules = ["enclosure"]
 repairs = []
 imported = true
 reconstructed = true
-draft = true
+draft = false
 +++
 *Reconstructed 2026-12-13 from the "Internalizing wires on prototype" and "Screws for heat inserts" chats.*
 - The working box's screen cables loop outside the lid round the hinge, a pinch and snag risk. Plan: a pass-through near

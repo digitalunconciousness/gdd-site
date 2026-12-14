@@ -6,7 +6,7 @@ modules = ["enclosure", "lights", "probe"]
 repairs = []
 imported = true
 reconstructed = true
-draft = true
+draft = false
 +++
 *Reconstructed 2026-12-13 from `claude/gatbox-probe-case-v1-notes.md` and `claude/gatbox-probe-case-v1.scad`.*
 - Unit 1 built 2026-11-30 and measured: board underside to DS3231 top 47.16 mm, to USB-C centre 7.46 mm; buck 4.26 mm

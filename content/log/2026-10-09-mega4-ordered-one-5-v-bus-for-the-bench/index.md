@@ -6,7 +6,7 @@ modules = ["hub", "power"]
 repairs = []
 imported = true
 reconstructed = true
-draft = true
+draft = false
 +++
 *Reconstructed 2026-12-13 from the "MEGA4 ordered" and "Arcade power supply selection" chats.*
 - MEGA4: the bundled U-adapter is for the Pi 4 and misses the Pi 5 by about 2 mm, so a USB 3 extension. Its USB-C input is

@@ -6,7 +6,7 @@ modules = []
 repairs = []
 imported = true
 reconstructed = true
-draft = true
+draft = false
 +++
 *Reconstructed 2026-12-13 from chat "Search functionality clarification" (2026-07-12/13).*
 - Pulled a fresh copy of Guru's SegaSonic decrypted archive. All five program-side images CRC-match the board dumps: IC17 `ca8a12cf`, IC8 `fc4b7a25`, IC9 `2db66fd2`, IC18 `65b06c25`, IC36 `0fe7422e`. The board runs the canonical public patch, so a fixed IC17 applies 1:1 to the public set, and IC8's 2-byte change at 0x1F08C (CPU 0x9F08C) is Apocalypse's own. No readme in the archive.

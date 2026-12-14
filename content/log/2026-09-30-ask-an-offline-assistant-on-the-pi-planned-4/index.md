@@ -6,7 +6,7 @@ modules = ["manuals", "ask"]
 repairs = []
 imported = true
 reconstructed = true
-draft = true
+draft = false
 +++
 *Reconstructed 2026-12-13 from the "Local chatbot for machine troubleshooting" chat and `claude/gatbox-ask-plan.md`.*
 - Wanted: an assistant on GATBOX that answers from the machines' manuals with no network, e.g. "R34 reads 10 V instead

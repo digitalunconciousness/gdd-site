@@ -6,7 +6,7 @@ modules = []
 repairs = []
 imported = true
 reconstructed = true
-draft = true
+draft = false
 +++
 *Reconstructed 2026-12-13 from the TapeHouse repository's commit history and README. The repository is private.*
 - **TapeHouse** is a self-hosted media companion for Jellyfin and ErsatzTV: browse what's new and the full library,

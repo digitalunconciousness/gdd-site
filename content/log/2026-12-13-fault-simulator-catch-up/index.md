@@ -6,7 +6,7 @@ modules = []
 repairs = []
 imported = true
 reconstructed = true
-draft = true
+draft = false
 +++
 *Reconstructed 2026-12-13 from the arcade-cabinet-simulator repository (README, wiki, commit history). Per the site's
 projects plan, one catch-up entry with the phase table, no backdated entry per phase: the wiki's phase pages were all

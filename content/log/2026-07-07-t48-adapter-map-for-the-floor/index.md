@@ -6,7 +6,7 @@ modules = ["t48"]
 repairs = []
 imported = true
 reconstructed = true
-draft = true
+draft = false
 +++
 *Reconstructed 2026-12-13 from the "T48 accessories and uses" chat.*
 - The T48 arrived with three SOIC clamshell sockets (150, 200-208 and 300 mil), PLCC32 and PLCC44 to DIP boards, and an

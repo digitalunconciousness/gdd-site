@@ -6,7 +6,7 @@ modules = []
 repairs = []
 imported = true
 reconstructed = true
-draft = true
+draft = false
 +++
 *Reconstructed 2026-12-13 from the multicade repository's commit history.*
 - Wiring notes confirmed. A placeholder background added until new art is chosen.

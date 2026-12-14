@@ -6,7 +6,7 @@ modules = ["rail", "scanner"]
 repairs = []
 imported = true
 reconstructed = true
-draft = true
+draft = false
 +++
 *Reconstructed 2026-12-13 from the "Getting started with Raspberry Pi 5 project" chat.*
 - Arrived: Raspberry Pi 5 4GB, UNI-T UT61E, USB barcode/QR scanner.

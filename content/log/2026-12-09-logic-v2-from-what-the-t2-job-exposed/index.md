@@ -6,7 +6,7 @@ modules = ["logic"]
 repairs = []
 imported = true
 reconstructed = true
-draft = true
+draft = false
 +++
 *Reconstructed 2026-12-13 from the "Sunday purchase hooks" chat and `claude/gatbox-logic-v2-claude-code-prompt.md`.*
 - The T2 captures showed what the tool lacked: checks tied to channel numbers instead of signals, no READINGS view, no T2

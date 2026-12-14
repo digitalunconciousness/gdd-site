@@ -6,7 +6,7 @@ modules = []
 repairs = []
 imported = true
 reconstructed = true
-draft = true
+draft = false
 +++
 *Reconstructed 2026-12-13 from the ArcadeTech-Tracker repository's commit history.*
 - Phase 0, foundation: deployed. Role SQL committed, databases created as UTF8, 2FA enrollment, the tunnel's runbook.

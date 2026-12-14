@@ -6,7 +6,7 @@ modules = []
 repairs = []
 imported = true
 reconstructed = true
-draft = true
+draft = false
 +++
 *Reconstructed 2026-12-13 from the cabcrawl repository's commit history.*
 - Anyone at the coin door can report a problem with no login, through a coin-door token that isn't the machine's

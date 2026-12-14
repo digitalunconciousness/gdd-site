@@ -6,7 +6,7 @@ modules = []
 repairs = []
 imported = true
 reconstructed = true
-draft = true
+draft = false
 +++
 *Reconstructed 2026-12-13 from the cabcrawl and ArcadeTech-Tracker commit histories.*
 - 11-03: antislop, a pinned copy of the shared agent skills, and a DESIGN.md in both. Contract C1 adds a `roms`

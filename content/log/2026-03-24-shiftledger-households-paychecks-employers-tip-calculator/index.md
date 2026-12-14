@@ -6,7 +6,7 @@ modules = []
 repairs = []
 imported = true
 reconstructed = true
-draft = true
+draft = false
 +++
 *Reconstructed 2026-12-13 from the shiftledger repository's commit history.*
 - 03-23/24: password change and admin reset with an audit log; user profiles; **households** (shared views, with an

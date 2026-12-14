@@ -6,7 +6,7 @@ modules = []
 repairs = []
 imported = true
 reconstructed = true
-draft = true
+draft = false
 +++
 *Reconstructed 2026-12-13 from the "Microscope and thermal camera feasibility" chat. No decision recorded.*
 - Wanted: her own, not an off-the-shelf unit. Feasible: a bare FLIR Lepton 3.5 (160 × 120) on SPI1 for thermal, and a

@@ -6,7 +6,7 @@ modules = ["t48"]
 repairs = []
 imported = true
 reconstructed = true
-draft = true
+draft = false
 +++
 *Reconstructed 2026-12-13 from the "Custom OS for gatbox" chat. No decision recorded.*
 - Writing an OS would mean rewriting Linux's drivers, and bus timing already lives in bare-metal firmware where it belongs.

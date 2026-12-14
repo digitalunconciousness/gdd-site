@@ -6,7 +6,7 @@ modules = []
 repairs = []
 imported = true
 reconstructed = true
-draft = true
+draft = false
 +++
 *Reconstructed 2026-12-13 from the "Local network setup for multicade" chat.*
 - A TP-Link Archer AX21 works with no WAN: set it up and update it at home first, then take it to the warehouse.

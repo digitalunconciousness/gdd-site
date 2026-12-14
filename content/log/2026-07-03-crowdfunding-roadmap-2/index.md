@@ -6,7 +6,7 @@ modules = []
 repairs = []
 imported = true
 reconstructed = true
-draft = true
+draft = false
 +++
 *Reconstructed 2026-12-13 from the "Kickstarter campaign planning" chat and `catbox-crowdfunding-roadmap.md`.*
 - Asked how to get from a personal build to a crowdfunded product, starting from zero on campaigns, manufacturers and

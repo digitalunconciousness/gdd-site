@@ -6,7 +6,7 @@ modules = []
 repairs = []
 imported = true
 reconstructed = true
-draft = true
+draft = false
 +++
 *Reconstructed 2026-12-13 from the "3D print issues and dehydrator problems" chat.*
 - SYMPTOM at 66% of a GATBOX enclosure print on a "push" preset (low infill, the head visibly rocking): thin LED fence

@@ -6,7 +6,7 @@ modules = []
 repairs = []
 imported = true
 reconstructed = true
-draft = true
+draft = false
 +++
 *Reconstructed 2026-12-13 from the "Ffmpeg-skill repo for video editing" chat. Whether it was installed isn't recorded.*
 - Reviewed `kajisho5/ffmpeg-skill` for editing the no-face Reels (hands, boards, analyzer and 7" screen footage,

@@ -6,7 +6,7 @@ modules = []
 repairs = []
 imported = true
 reconstructed = true
-draft = true
+draft = false
 +++
 *Reconstructed 2026-12-13 from chat "Current status and next steps" (2026-09-21).*
 - Picked the project back up after a gap since 2026-07-13. Community check: still no public corrected set; the newest report is still December 2024.

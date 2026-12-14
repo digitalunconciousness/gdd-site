@@ -6,7 +6,7 @@ modules = ["probe"]
 repairs = []
 imported = true
 reconstructed = true
-draft = true
+draft = false
 +++
 *Reconstructed 2026-12-13 from the "ESP32 uses for Gatbox" chat.*
 - She caught that the INA226 boards have an 8-pad header (IN+ IN− VBS ALE SCL SDA GND VCC), which swaps the I2C order:

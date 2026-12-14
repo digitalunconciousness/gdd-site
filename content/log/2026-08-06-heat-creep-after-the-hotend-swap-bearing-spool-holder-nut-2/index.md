@@ -6,7 +6,7 @@ modules = ["enclosure"]
 repairs = []
 imported = true
 reconstructed = true
-draft = true
+draft = false
 +++
 *Reconstructed 2026-12-13 from the "Filament feeder troubleshooting" chat.*
 - The hotend had been replaced the day before. A filament pull-out came out as a classic heat-creep plug (tapered, long

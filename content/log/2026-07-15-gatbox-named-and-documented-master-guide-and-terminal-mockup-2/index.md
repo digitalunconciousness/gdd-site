@@ -6,7 +6,7 @@ modules = ["rail"]
 repairs = []
 imported = true
 reconstructed = true
-draft = true
+draft = false
 +++
 *Reconstructed 2026-12-13 from the "Kat Box CyberDeck" chat. The journal dates the rename decision to June; this is when
 the files were rebranded.*

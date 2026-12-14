@@ -6,7 +6,7 @@ modules = []
 repairs = []
 imported = true
 reconstructed = true
-draft = true
+draft = false
 +++
 *Reconstructed 2026-12-13 from the "Rotating bezel dial integration" chat.*
 - Wanted: a round dial like a camcorder remote's. Jog (a free-spinning encoder, step by step) and shuttle (a spring-return

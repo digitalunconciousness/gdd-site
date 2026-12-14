@@ -6,7 +6,7 @@ modules = ["supergun"]
 repairs = []
 imported = true
 reconstructed = true
-draft = true
+draft = false
 +++
 *Reconstructed 2026-12-13 from the "AI design tools for hardware" and "Running a bench board on TV" chats.*
 - An ad for a design tool checked out thin. For one $20 subscription: AdamCAD Pro (text-to-CAD for brackets and

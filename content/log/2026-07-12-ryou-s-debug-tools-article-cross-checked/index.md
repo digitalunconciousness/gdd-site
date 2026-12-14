@@ -6,7 +6,7 @@ modules = []
 repairs = []
 imported = true
 reconstructed = true
-draft = true
+draft = false
 +++
 *Reconstructed 2026-12-13 from chat "Search functionality clarification" (2026-07-12/13) and the saved sudden-desu.net article.*
 - Read Ryou's 2020-11-06 sudden-desu.net article on SegaSonic's debug tools, written against Rev. C (the final).

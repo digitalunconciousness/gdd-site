@@ -6,7 +6,7 @@ modules = []
 repairs = []
 imported = true
 reconstructed = true
-draft = true
+draft = false
 +++
 *Reconstructed 2026-12-13 from the "LED controller and 3D printer hot ends" chat and
 `claude/ender-push-claude-code-prompt.md`. Whether the cartridge was bought isn't recorded.*

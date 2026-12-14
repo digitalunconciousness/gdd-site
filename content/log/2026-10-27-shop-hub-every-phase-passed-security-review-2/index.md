@@ -6,7 +6,7 @@ modules = []
 repairs = []
 imported = true
 reconstructed = true
-draft = true
+draft = false
 +++
 *Reconstructed 2026-12-13 from the ArcadeTech-Tracker repository's commit history.*
 - Every phase exit test passed; deploys through PR #24 confirmed.

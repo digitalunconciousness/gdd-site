@@ -6,7 +6,7 @@ modules = []
 repairs = []
 imported = true
 reconstructed = true
-draft = true
+draft = false
 +++
 *Reconstructed 2026-12-13 from the shiftledger repository's commit history.*
 - 03-15/16: goal history (a full year of weeks or months), preset tax profiles for common filing statuses (2025 IRS

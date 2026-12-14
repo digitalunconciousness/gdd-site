@@ -6,7 +6,7 @@ modules = []
 repairs = []
 imported = true
 reconstructed = true
-draft = true
+draft = false
 +++
 *Reconstructed 2026-12-13 from `claude/ender-push-claude-code-prompt.md`. The result isn't recorded in the project.*
 - The owner thought the heating problem was fixed and wanted the printer and OrcaSlicer set up to print fast. Wrote a Claude

@@ -6,7 +6,7 @@ modules = ["probe"]
 repairs = []
 imported = true
 reconstructed = true
-draft = true
+draft = false
 +++
 *Reconstructed 2026-12-13 from the "Cali Speed glitches and bootloops" chat.*
 - A field trial added to the probe plan: one probe in each California Speed cab, the working twin as the control.

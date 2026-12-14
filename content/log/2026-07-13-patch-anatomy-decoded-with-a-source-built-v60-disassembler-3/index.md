@@ -6,7 +6,7 @@ modules = []
 repairs = []
 imported = true
 reconstructed = true
-draft = true
+draft = false
 +++
 *Reconstructed 2026-12-13 from chat "Search functionality clarification" (2026-07-12/13).*
 - Built a standalone V60 disassembler from MAME's own v60d.cpp, disasmintf.cpp and strformat.cpp, so the decode uses MAME's opcode tables.

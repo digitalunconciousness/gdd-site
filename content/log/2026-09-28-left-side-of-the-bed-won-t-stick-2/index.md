@@ -6,7 +6,7 @@ modules = []
 repairs = []
 imported = true
 reconstructed = true
-draft = true
+draft = false
 +++
 *Reconstructed 2026-12-13 from the "LED ladder adhesion issue" chat. The outcome wasn't recorded.*
 - SYMPTOM: an LED ladder print fails in the top-left corner of the plate; centred prints lift in the bottom-left for a

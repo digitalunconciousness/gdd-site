@@ -6,7 +6,7 @@ modules = []
 repairs = []
 imported = true
 reconstructed = true
-draft = true
+draft = false
 +++
 *Reconstructed 2026-12-13 from `claude/gatbox-test-prints-2026-10-13.md`.*
 - A 14-part pack with a print order, since some parts wait on the hole-ladder results. The 3 mm ladder v2 has 3.3-3.6 mm

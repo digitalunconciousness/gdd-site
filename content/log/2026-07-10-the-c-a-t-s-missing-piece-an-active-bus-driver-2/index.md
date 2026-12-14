@@ -6,7 +6,7 @@ modules = ["bus-driver"]
 repairs = []
 imported = true
 reconstructed = true
-draft = true
+draft = false
 +++
 *Reconstructed 2026-12-13 from the "Building a CPU-socket diagnostic pod" chat.*
 - The Atari C.A.T. replaced the board's CPU through a socket pod and drove the bus itself: bus integrity, RAM march
