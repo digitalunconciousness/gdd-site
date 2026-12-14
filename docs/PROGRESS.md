@@ -5,8 +5,8 @@ a time, each with a design note and the owner's OK first.
 
 | Phase | What | State |
 |---|---|---|
-| S0 ⏸ | The GitHub repository; the web container (Caddy, the gdd user and folders, the patterns, the tunnel's ingress rule) | the owner's; Check 1 and Check 2 not pasted yet |
-| S1 | Skeleton: Hugo, the theme, the checks, the deploy, CI, the family's files | built locally 2026-12-13; not pushed (the repository doesn't exist yet) |
+| S0 ⏸ | The GitHub repository; the web container (Caddy, the gdd user and folders, the patterns, the tunnel) | done 2026-12-14 (below); Check 2 not pasted yet |
+| S1 | Skeleton: Hugo, the theme, the checks, the deploy, CI, the family's files | merged 2026-12-14 (#1); installed on the web container; the first publish not confirmed yet |
 | S2 | Journal import | not started |
 | S3 | Repair seed, the simulator's overview and faults | not started |
 | S4 | Hand-off: GATBOX's journal rule points here | not started |
@@ -40,3 +40,18 @@ Waiting on:
   in `data/modules.toml`, and the Mastodon handle for About.
 - **After the merge:** the ⏸ install on the web container, the first publish, curl -sI, journalctl.
 - **Not checked yet:** CI on GitHub; the unit on the real container.
+
+## S0 and the install, 2026-12-14 (the owner's run, relayed by the planning session)
+
+- An unprivileged Debian 13 LXC with nesting on. Caddy was trixie's own 2.6.2 at first; the README now
+  installs it from trixie-backports. The gdd user, `/srv/gdd/releases/placeholder` with `current` on
+  it, and `/etc/gdd/patterns.local` (root:gdd 0640, 7 patterns; the dry run's content check was clean).
+- **The tunnel changed from the plan:** the existing tunnel is dashboard-managed and ignores a local
+  ingress rule, so the site has its own locally managed tunnel inside the web container
+  (`deploy/README.md`, "The tunnel"). The deploy unit can't read its credentials.
+- **Caddy is restarted, not reloaded:** with `admin off`, Debian's reload fails.
+- The first deploy pass exited 0: the mirror cloned, main at `1b7559c`, the pinned binaries checked.
+  The rest of its journal, `gdd-deploy --status`, the timer and Check 2 are still to be pasted.
+- **Before S2:** the owner's patterns files (the container's, the owner's machine's, and the cloud
+  environment's) need their name, address, network, venue and customer lines filled in. The journal
+  import's dry run waits for that.

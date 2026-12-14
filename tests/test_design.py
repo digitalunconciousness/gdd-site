@@ -85,6 +85,24 @@ class Headers(unittest.TestCase):
         self.assertIn("root * /srv/gdd/current", text)
         self.assertIn(":80 {", text)
 
+    def test_the_deploy_cannot_read_the_tunnels_credentials(self):
+        unit = (ROOT / "deploy" / "gdd-deploy.service").read_text()
+        self.assertIn("InaccessiblePaths=-/etc/cloudflared", unit)
+        self.assertIn("ProtectHome=yes", unit)
+
+    def test_caddy_is_restarted_not_reloaded(self):
+        # admin off in the Caddyfile: Debian's reload goes through the admin API and fails.
+        self.assertIn("admin off", (ROOT / "deploy" / "Caddyfile").read_text())
+        readme = (ROOT / "deploy" / "README.md").read_text()
+        self.assertNotIn("systemctl reload caddy\n", readme.replace("`systemctl reload caddy` fails", ""))
+        self.assertIn("systemctl restart caddy", readme)
+
+    def test_readme_commands_name_the_full_path(self):
+        readme = (ROOT / "deploy" / "README.md").read_text()
+        import re
+        bare = [ln for ln in readme.splitlines() if re.match(r"^gdd-deploy\b", ln.strip())]
+        self.assertEqual(bare, [])
+
     def test_hugos_privacy_embeds_are_all_disabled(self):
         import tomllib
         cfg = tomllib.loads((ROOT / "hugo.toml").read_text())

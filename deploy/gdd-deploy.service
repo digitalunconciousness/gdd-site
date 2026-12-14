@@ -27,6 +27,9 @@ Nice=10
 StateDirectory=gdd
 CacheDirectory=gdd
 ReadWritePaths=/srv/gdd
+# The site's tunnel runs in this container; its credentials are no business of the deploy's.
+# The leading - lets the unit start where the path doesn't exist.
+InaccessiblePaths=-/etc/cloudflared
 ProtectSystem=strict
 ProtectHome=yes
 PrivateTmp=yes
