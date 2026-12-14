@@ -2,7 +2,7 @@
 title = "Terminator 2: P2 gun X axis dead"
 date = 2026-09-22
 lastmod = 2026-12-14
-status = "open"
+status = "fixed"
 depth = "note"
 from_memory = false
 owner_ok = false
@@ -15,15 +15,19 @@ boards = ["Coil Lamp Driver A-14915"]
 chips = ["ADC0844"]
 safety = ["powered-board"]
 symptom = "The P2 gun aims up and down only. Test menu P2 X sits at 255 (254 for a moment while the pot wires were being soldered)."
-root_cause = "[fill: not found; an open X-pot ground or a bridge to +5 V were the leading suspects]"
-fix = "[fill: none recorded]"
-next_tech = "Clean the drink residue off the driver board before anything else, then take powered voltages at the pot."
+root_cause = "A bad ground in the P2 gun, near the barrel."
+fix = "Soldered the ground to the pot. The P1 bomb button was replaced in the same session, getting the cab ready for the floor."
+next_tech = "A gun axis stuck at one value with a good pot: check the ground inside the gun first, near the barrel, before going into the board."
 tools = ["meter"]
 related = ["repairs/terminator-2-both-guns-dead", "repairs/terminator-2-u95-boot-check"]
 [[parts]]
 ref = "P2 X pot"
 part = "[fill: part number]"
 note = "Already replaced before this session; no change."
+[[parts]]
+ref = "P1 bomb button"
+part = "[fill: part number]"
+note = "Replaced in the same session."
 [[parts]]
 ref = "F4"
 part = "7 A slow-blow"
@@ -36,12 +40,13 @@ note = "Per a KLOV thread on T2 fuse ratings, not the manual [fill: confirm agai
 2. Test menu: P2 X frozen at 255. It dropped to 254 for a moment while wires were being soldered to the pot, so the pot wire does reach the ADC.
 3. Resistance from the board to the pot looked fine. Powered voltages not taken yet.
 
-## Next
+## Fix
 
-With the game on, meter the X pot: outer lugs about 5 V, X ground lug to Y ground lug 0 V, and the wiper should swing. Then the P2 +5 V pin at the driver board header, to split the connector from the board. A 1k-to-ground injection test at the pot, then the header pin, then the U2 pin. Swap the P1 and P2 gun plugs. Pull the board and clean it (distilled water, then 99% IPA, dry overnight).
+The fault was a bad ground in the P2 gun, near the barrel. We soldered the ground to the pot, and X read again. In the same session the P1 bomb button was replaced. This was the work that got the cab ready to go out to the floor. (The fix is from the owner's account, 2026-12-14.)
+
+The December fault, where both guns read X = 255, Y = 0, is a different one with the same look: it came after the cab was on the floor, and after customer contact. See the related page.
 
 ## For the next tech
 
 - Lots of gunk (probably booze or soda) on the driver board with the fuses. Clean it before chasing the fault.
 - The September notes put the ADC inputs on U2 pins 4 to 7. The confirmed pinout is pins 3 to 6, with pin 7 analog ground.
-- [fill: whether this fault was fixed before both guns failed in December]

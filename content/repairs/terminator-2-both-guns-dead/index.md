@@ -65,6 +65,7 @@ MAME's T2 driver reverses both guns' X axes and leaves Y alone. A raw 0 on every
 
 - Probe ground: U2 pin 10 (DGND), or U1 pin 10 / U5 pin 7. Not AGND (pin 7) and not a coil or lamp ground.
 - On this board /CS is tied to ground, INTR goes nowhere, and /WR and /RD rest low.
+- Same look, different fault: in September the P2 gun's X axis was stuck at 255 from a bad ground inside the gun, fixed before the cab went to the floor. This one came after it was on the floor.
 - Label clips as you hook them. One capture here had every clip one pin off from its label.
 - /WR and /RD are latch bits 14 and 15 on U64, inverted by U5 (74HCT14). Channel select is latch bits 12 and 13 through U1; MA2 and MA3 are strapped with 10K resistors.
 - P3 (CPU J9 to the driver board): pin 4 ADA0 Brn-Gry (U64 16), pin 3 ADA1 Brn-Wht (U64 17), pin 2 -ADWR Vio-Wht (U64 18), pin 6 -ADRD Vio-Gry (U64 19).
