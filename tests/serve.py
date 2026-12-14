@@ -16,9 +16,9 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 
 
 def caddy_headers() -> dict[str, str]:
-    """The header block of deploy/Caddyfile, read from the file so the two can't drift."""
+    """The security_headers snippet of deploy/Caddyfile, read from the file so the two can't drift."""
     text = (ROOT / "deploy" / "Caddyfile").read_text(encoding="utf-8")
-    block = re.search(r"\n\theader \{\n(.*?)\n\t\}", text, re.S).group(1)
+    block = re.search(r"\(security_headers\) \{\n\theader \{\n(.*?)\n\t\}", text, re.S).group(1)
     out = {}
     for ln in block.splitlines():
         m = re.match(r'\s*([A-Za-z-]+) "(.*)"\s*$', ln)
