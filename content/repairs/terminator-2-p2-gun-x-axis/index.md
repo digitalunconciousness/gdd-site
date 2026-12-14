@@ -26,8 +26,8 @@ part = "5K pot, long shaft"
 note = "Nothing special. Replaced before this session; it didn't change the fault, which was the ground."
 [[parts]]
 ref = "P1 bomb button"
-part = "[fill: part number]"
-note = "Replaced in the same session."
+part = "Standard pushbutton"
+note = "Nothing special. Replaced in the same session."
 [[parts]]
 ref = "F4"
 part = "7 A slow-blow"
