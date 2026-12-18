@@ -31,7 +31,7 @@ note = "Stays original."
 +++
 
 **Part 1. Status: diagnosed, repair built, verified in emulation. Not yet tested on the board.**
-Part 2 covers reading the original chips and programming the new ones. Part 3 goes up after the board has been through acceptance.
+Part 2 is the chip burning. Part 3 goes up after the board has been through acceptance.
 
 ## Why I'm writing this up before it works
 
