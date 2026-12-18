@@ -1,12 +1,12 @@
 +++
 title = "Killer Instinct: player 2 down dead"
-date = 2026-01-01  # [fill: real date]
-lastmod = 2026-12-13
+date = 2026-04-06
+lastmod = 2026-12-18
 status = "fixed"
 depth = "note"
 from_memory = true
 owner_ok = true
-draft = true
+draft = false
 games = ["Killer Instinct"]
 makers = ["Midway"]
 year = 1994

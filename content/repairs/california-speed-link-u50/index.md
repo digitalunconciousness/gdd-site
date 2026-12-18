@@ -1,12 +1,12 @@
 +++
 title = "California Speed: the pair won't link (Board B U50)"
 date = 2026-12-04
-lastmod = 2026-12-14
+lastmod = 2026-12-18
 status = "diagnosed"
 depth = "full"
 from_memory = false
 owner_ok = true
-draft = true
+draft = false
 games = ["California Speed"]
 makers = ["Atari Games"]
 year = 1998
@@ -14,9 +14,9 @@ hardware = ["Midway Seattle"]
 boards = []
 chips = ["EPM7032"]
 safety = []
-symptom = "The two California Speed cabinets won't link. [fill: what happens when they're linked]"
+symptom = "The two California Speed cabinets won't link; they just can't connect."
 root_cause = "Mismatched U50 speed PLDs. California Speed needs 150 MHz; Board B's U50 runs it at 200."
-fix = "Put an A-21859 in Board B's U50 socket with a PLCC extractor. [fill: not done]"
+fix = "Put an A-21859 in Board B's U50 socket with a PLCC extractor. Not done yet."
 next_tech = "U50 sets a Seattle board's CPU speed, not DIPs or jumpers. Read the label on U50 before linking two boards."
 tools = ["PLCC extractor (planned)"]
 related = ["repairs/california-speed-texture-corruption"]
@@ -50,7 +50,7 @@ Swap an A-21859 into Board B. A dead board is a fine donor, since the chip is so
 
 - A blank ATF1502AS-10JU44 (about $3.36): right package and voltage, but someone has to read the logic out of a good A-21859 with a programmer that supports the EPM7032 (Midway may have read-protected it), convert the .pof with Microchip's POF2JED, and program it over JTAG (Microchip's ATDH1150USB cable, $92.89 at DigiKey). That means pulling the only good 150 chip and hoping it reads.
 - No A-21859 for sale on its own. Working Seattle boards seen: Blitz 2000 Gold with CF at $300, then $250 before it sold; Blitz with SSD $449.95 on eBay; Blitz 99 with its drive $275.
-- Trade the spare A-22139 for an A-21859 first; then a dead Blitz or CarnEvil board if nobody bites in a week or two. [fill: result]
+- Trade the spare A-22139 for an A-21859 first; then a dead Blitz or CarnEvil board if nobody bites in a week or two. No result yet.
 
 ## For the next tech
 

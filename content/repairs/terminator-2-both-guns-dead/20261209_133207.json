@@ -1,0 +1,68 @@
+{
+  "id": "20261209_133207",
+  "tool": "gatbox-logic 0.1.0",
+  "created": "2026-12-09T13:32:10-0600",
+  "clock": "host",
+  "label": "",
+  "machine": "",
+  "notes": "",
+  "preset": "adc0844",
+  "samplerate": 24000000,
+  "samples_requested": 48000000,
+  "duration_ms": 2000,
+  "driver": "fx2lafw",
+  "device": "fx2lafw - Saleae Logic with 8 channels: D0 D1 D2 D3 D4 D5 D6 D7",
+  "channels": {
+    "D0": "D5 12",
+    "D1": "D3/MA3 14",
+    "D2": "D1/MA1 16",
+    "D3": "D0/MA0 17",
+    "D4": "",
+    "D5": "",
+    "D6": "",
+    "D7": ""
+  },
+  "checks": [
+    {
+      "name": "Conversion done: /WR ↑ → /INTR ↓",
+      "a": "D1",
+      "a_edge": "rise",
+      "b": "D3",
+      "b_edge": "fall",
+      "gate": {
+        "ch": "D0",
+        "level": 0
+      },
+      "gate_on": "a",
+      "warn_us": 40,
+      "max_us": 60,
+      "why": "Datasheet conversion time: 30 µs typical, 40 µs tested limit, 60 µs design limit. Counts only /WR strobes with /CS low, so a shared bus strobe doesn't flood it.",
+      "fail_hint": "/WR strobes arrive but /INTR doesn't fall in time: suspect the ADC itself, its +5 V or VREF, or the /INTR hook. Reseat the /INTR hook and recapture before blaming the chip.",
+      "none_hint": "No /WR strobes with /CS low: the CPU isn't asking for readings (look upstream: decoder, CPU side), or the /CS or /WR hook is off its leg."
+    },
+    {
+      "name": "Result read: /INTR ↓ → /RD ↓",
+      "a": "D3",
+      "a_edge": "fall",
+      "b": "D2",
+      "b_edge": "fall",
+      "gate": {
+        "ch": "D0",
+        "level": 0
+      },
+      "gate_on": "b",
+      "warn_us": null,
+      "max_us": null,
+      "why": "Each finished conversion should be read (/RD with /CS low) before the next one finishes.",
+      "fail_hint": "Conversions finish but aren't read: look at the /RD decode and the CPU side.",
+      "none_hint": "/INTR never falls, so there is nothing to read. See the check above."
+    }
+  ],
+  "decoder": "",
+  "command": "/usr/bin/sigrok-cli -d fx2lafw --config samplerate=24000000 --samples 48000000 -o 20261209_133207.sr",
+  "took_s": 3.33,
+  "sigrok_stderr": "Device only sent 45384192 samples.",
+  "sigrok_cli": "sigrok-cli 0.7.2",
+  "samples": 45384192,
+  "short": "got 45384192 of 48000000 samples: the host fell behind the analyzer. Lower the rate or shorten the capture."
+}

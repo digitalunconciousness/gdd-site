@@ -1,7 +1,7 @@
 +++
 title = "California Speed: brake pedal pot"
 date = 2026-12-04
-lastmod = 2026-12-14
+lastmod = 2026-12-18
 status = "open"
 depth = "note"
 from_memory = false
@@ -14,12 +14,12 @@ hardware = []
 boards = []
 chips = []
 safety = []
-symptom = "[fill: the brake symptom isn't recorded, nor which cabinet]"
-root_cause = "[fill]"
-fix = "[fill]"
+symptom = "The brake pot stopped working. It's on the cabinet with the texture corruption."
+root_cause = "Not found yet."
+fix = "None yet. The pot was disconnected and hasn't been replaced."
 next_tech = "Check the raw brake range on the test menu's input screen before calibrating, and make sure the pot doesn't hit its stop before the pedal does."
 tools = ["meter", "small file for the shaft notch, if needed"]
-related = []
+related = ["repairs/california-speed-texture-corruption"]
 [[parts]]
 ref = "Brake pot"
 part = "Suzo-Happ 96-4916-00"
@@ -30,7 +30,7 @@ part = "5K linear (B502)"
 note = "Any 5K linear pot with the same shaft, not audio taper. The OEM part lasts longer under pedal wear."
 +++
 
-A parts note so far: the symptom that started it isn't recorded.
+The brake pot on the cabinet with the texture corruption stopped working. It was disconnected and hasn't been replaced yet, so this is a parts note for when it is.
 
 ## Before ordering
 

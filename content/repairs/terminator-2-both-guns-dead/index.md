@@ -1,12 +1,12 @@
 +++
 title = "Terminator 2: both guns dead"
 date = 2026-12-09
-lastmod = 2026-12-14
+lastmod = 2026-12-18
 status = "waiting-parts"
 depth = "full"
 from_memory = false
 owner_ok = true
-draft = true
+draft = false
 games = ["Terminator 2"]
 makers = ["Midway"]
 year = 1991
@@ -77,6 +77,12 @@ MAME's T2 driver reverses both guns' X axes and leaves Y alone. A raw 0 on every
 - The T2 probe checklist doc still says U2 isn't socketed. It is.
 - This board also carries lamp and coil voltages, so a liquid bridge near U2 can put more than 5 V on its pins. Clean a spill before the new chip goes in.
 
-## Files
+## The Dec 9 captures
 
-- [fill: Dec 9 captures (.sr) and board photos]
+Seven captures from gatbox-logic at 24 MHz, attached below as sigrok `.sr` files. Each one's `.json` file names the U2 pin on each channel. Trust the waveform over the labels: one capture had every clip one pin off.
+
+- 12:22 and 12:24 (250 ms each): only one channel moved. /WR, /RD and /INTR never changed, so those clips likely weren't on yet.
+- 12:33 (250 ms; /WR, /CS, /RD, /INTR and D7): 56 conversions, four per frame. Each finished 28 to 31 µs after /WR (datasheet: 30 µs typical, 40 µs max) and was read 45 to 50 µs after /INTR fell, so the CPU reads the ADC normally. /CS stayed low the whole time. D7 read 0 in all 56 readings.
+- 13:28 and 13:29 (/WR, D6, D4 and D2/MA2): the guns still, then swept. The 13:29 capture asked for 2 s and got 0.82 s, because the host fell behind.
+- 13:31 (2 s; D5, D3/MA3, D1/MA1 and D0/MA0): nothing moved, and D1 (pin 16) sat low the whole time. Either the reads paused or a clip slipped; which isn't known.
+- 13:32, 45 s later (the same four pins): all four were moving again. It got 1.89 s of the 2 s asked for.

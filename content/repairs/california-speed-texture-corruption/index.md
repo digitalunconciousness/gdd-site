@@ -1,12 +1,12 @@
 +++
 title = "California Speed: texture corruption and boot loops"
 date = 2026-11-25
-lastmod = 2026-12-14
+lastmod = 2026-12-18
 status = "open"
 depth = "note"
 from_memory = false
 owner_ok = true
-draft = true
+draft = false
 games = ["California Speed"]
 makers = ["Atari Games"]
 year = 1998
@@ -31,11 +31,12 @@ Two California Speed cabinets side by side. Cab A has the fault; cab B is a work
 - The CF card: swapped cards between the two cabinets. The glitches stayed with cab A.
 - The power supply: GATBOX's rail logger showed solid readings, with no droop.
 - Power, by meter (2026-12-04): +5 V read high, not low: 5.20 V at the card and 5.14 V at the Vcc test point near C58, both over the manual's 4.90 to 5.10 V (p. 3-2). The supply was trimmed so C58 reads 5.00 V, and the texture RAM supply then read 5.00 V too.
+- The cab-side Molex for the CF adapter (that adapter's pins had been bent): checked, looks fine. The IDE cable is fine too.
 - Heat: clean cold boots and garbling once warm made a heat fault in the TMU or texture RAM the suspect on 2026-12-04. That was wrong (the owner's correction, 2026-12-14). What the fault is isn't found yet.
 
 ## The board
 
-Seattle CPU board: R5000 CPU, Galileo GT64010, 3dfx FBI with 2 MB frame buffer, one 3dfx TMU with 4 MB texture memory, DCS sound, Midway I/O ASIC. [fill: Board A or Board B]
+Seattle CPU board: R5000 CPU, Galileo GT64010, 3dfx FBI with 2 MB frame buffer, one 3dfx TMU with 4 MB texture memory, DCS sound, Midway I/O ASIC.
 
 ## What the manual gives (no text layer, read by OCR)
 
@@ -48,4 +49,3 @@ Seattle CPU board: R5000 CPU, Galileo GT64010, 3dfx FBI with 2 MB frame buffer, 
 - DRAM and the graphics side (3dfx Voodoo).
 - Watch the LEDs through a reset; swap CPU boards between the cabinets.
 - Don't pry a well-bonded heatsink: it can tear pins. The Galileo has to make solid contact or the board won't boot. A donor board must match the original's CPU speed (see the link fault).
-- From earlier: the cab-side Molex for the CF adapter (that adapter's pins had been bent) was checked and looks fine. [fill: the IDE cable, checked?]
