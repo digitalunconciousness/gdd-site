@@ -1,5 +1,5 @@
 +++
-title = "California Speed: the pair won't link (Board B U50)"
+title = "California Speed: the pair won't link (a 200 MHz U50)"
 date = 2026-12-04
 lastmod = 2026-12-18
 status = "diagnosed"
@@ -14,18 +14,18 @@ hardware = ["Midway Seattle"]
 boards = []
 chips = ["EPM7032"]
 safety = []
-symptom = "The two California Speed cabinets won't link; they just can't connect."
-root_cause = "Mismatched U50 speed PLDs. California Speed needs 150 MHz; Board B's U50 runs it at 200."
-fix = "Put an A-21859 in Board B's U50 socket with a PLCC extractor. Not done yet."
+symptom = "The two California Speed cabinets have never linked."
+root_cause = "Mismatched U50 speed PLDs. California Speed needs 150 MHz; one board's U50 runs it at 200."
+fix = "Put an A-21859 in the 200 MHz board's U50 socket with a PLCC extractor. Not done yet."
 next_tech = "U50 sets a Seattle board's CPU speed, not DIPs or jumpers. Read the label on U50 before linking two boards."
 tools = ["PLCC extractor (planned)"]
 related = ["repairs/california-speed-texture-corruption"]
 [[parts]]
-ref = "U50 (Board A)"
+ref = "U50 (150 MHz board)"
 part = "A-21859"
 note = "Label \"Seattle A-21859 U50 (c)1997 Midway\", no speed marked: 150 MHz. Altera EPM7032 (EPM7032LC44-10 per a collector), PLCC44, socketed."
 [[parts]]
-ref = "U50 (Board B)"
+ref = "U50 (200 MHz board)"
 part = "A-22139"
 note = "Label \"SEATTLE 200 U50 A-22139 (c)1998 MIDWAY\": 200 MHz. Wanted by Vapor TRX, Hyperdrive and Mace owners, so it's trade bait."
 [[parts]]
@@ -39,12 +39,12 @@ title = "KLOV California Speed linking thread (an owner who tried 200 MHz got th
 ## How it was diagnosed
 
 1. Found that U50, the socketed Altera EPM7032 PLD (PLCC44) near the middle of the board, sets the Seattle board's CPU speed.
-2. Read both U50 labels from photos: Board A is an A-21859 (150 MHz), Board B an A-22139 marked "SEATTLE 200" (200 MHz).
+2. Read both U50 labels from photos: one board has an A-21859 (150 MHz), the other an A-22139 marked "SEATTLE 200" (200 MHz). Which board is in which cabinet isn't recorded.
 3. California Speed needs 150 MHz. Seattle boards exist at 144, 150, 192 and 200 MHz. Per collectors, Blitz, Blitz 99, Blitz 2000, CarnEvil and California Speed are 150 MHz games; Hyperdrive, Mace and Vapor TRX are 200.
 
 ## Fix
 
-Swap an A-21859 into Board B. A dead board is a fine donor, since the chip is socketed. The 200-rated CPU runs fine at 150.
+Swap an A-21859 into the 200 MHz board. A dead board is a fine donor, since the chip is socketed. The 200-rated CPU runs fine at 150.
 
 ## Options looked at (2026-12-04)
 

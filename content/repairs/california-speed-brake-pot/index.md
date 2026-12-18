@@ -14,7 +14,7 @@ hardware = []
 boards = []
 chips = []
 safety = []
-symptom = "The brake pot stopped working. It's on the cabinet with the texture corruption."
+symptom = "The brake pot stopped working. It's on cabinet 1, the one with the texture corruption."
 root_cause = "Not found yet."
 fix = "None yet. The pot was disconnected and hasn't been replaced."
 next_tech = "Check the raw brake range on the test menu's input screen before calibrating, and make sure the pot doesn't hit its stop before the pedal does."
@@ -30,7 +30,7 @@ part = "5K linear (B502)"
 note = "Any 5K linear pot with the same shaft, not audio taper. The OEM part lasts longer under pedal wear."
 +++
 
-The brake pot on the cabinet with the texture corruption stopped working. It was disconnected and hasn't been replaced yet, so this is a parts note for when it is.
+The brake pot on cabinet 1, the one with the texture corruption, stopped working. It was disconnected and hasn't been replaced yet, so this is a parts note for when it is.
 
 ## Before ordering
 

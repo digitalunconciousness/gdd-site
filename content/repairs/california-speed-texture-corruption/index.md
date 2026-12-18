@@ -24,11 +24,11 @@ related = ["repairs/california-speed-link-u50"]
 
 ## The setup
 
-Two California Speed cabinets side by side. Cab A has the fault; cab B is a working twin.
+Two California Speed cabinets side by side. Cabinet 1 has the fault; cabinet 2 is a working twin.
 
 ## Ruled out
 
-- The CF card: swapped cards between the two cabinets. The glitches stayed with cab A.
+- The CF card: swapped cards between the two cabinets. The glitches stayed with cabinet 1.
 - The power supply: GATBOX's rail logger showed solid readings, with no droop.
 - Power, by meter (2026-12-04): +5 V read high, not low: 5.20 V at the card and 5.14 V at the Vcc test point near C58, both over the manual's 4.90 to 5.10 V (p. 3-2). The supply was trimmed so C58 reads 5.00 V, and the texture RAM supply then read 5.00 V too.
 - The cab-side Molex for the CF adapter (that adapter's pins had been bent): checked, looks fine. The IDE cable is fine too.
