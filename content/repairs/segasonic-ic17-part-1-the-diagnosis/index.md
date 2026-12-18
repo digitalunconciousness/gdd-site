@@ -30,8 +30,8 @@ part = "786C"
 note = "Stays original."
 +++
 
-**Part 1 of 2. Status: diagnosed, repair built, verified in emulation. Not yet tested on the board.**
-Part 2 goes up after the chips are programmed and the board has been through acceptance.
+**Part 1. Status: diagnosed, repair built, verified in emulation. Not yet tested on the board.**
+Part 2 covers reading the original chips and programming the new ones. Part 3 goes up after the board has been through acceptance.
 
 ## Why I'm writing this up before it works
 
@@ -66,7 +66,7 @@ What that does, as observed in emulation:
 
 A failed escape does the same thing with a smaller number, because whatever count you reached is still there when the next game begins.
 
-On the real machine the symptom is a freeze: the picture stops on whatever frame it was drawing when the game failed. The emulator's failure chain is consistent with that, but I haven't instrumented the board's RAM to watch the counter, so I'm calling it consistent, not proven. Part 2 will say whether the freeze is gone.
+On the real machine the symptom is a freeze: the picture stops on whatever frame it was drawing when the game failed. The emulator's failure chain is consistent with that, but I haven't instrumented the board's RAM to watch the counter, so I'm calling it consistent, not proven. Part 3 will say whether the freeze is gone.
 
 ## How I found it, including the wrong turns
 
@@ -156,7 +156,7 @@ The dump of the original IC17 and the burn of the spare will both be done on GAT
 - Whether the board reproduces the bug the way the emulator does.
 - Whether my spare chips are the part I think they are. Earlier spare stock was AM27C1024-150DC, and I'm not assuming the new ones match until I've read the markings.
 - Whether IC8 on the board is the original conversion chip I expect.
-- Anything about the board's behaviour after programming. That's part 2.
+- Anything about the board's behaviour after programming. That's part 3.
 
 ## For the next tech
 
