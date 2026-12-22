@@ -3,8 +3,8 @@
 **Read `docs/agents/RULES.md` first.** It is the one set of agent rules for GATBOX, cabcrawl, the tech
 tracker and this repository. GATBOX owns it and this copy is vendored byte-identical. It wins where this
 file disagrees, except on this repository's own facts and the hard rules below. Then read `DESIGN.md`
-(the look) and, for any UI, copy or code-comment work, the antislop skills in `.claude/skills/`
-(RULES §5: the mode is during).
+(the look), `docs/VOICE.md` (how the owner writes, for the site and PRs) and, for any UI, copy or
+code-comment work, the antislop skills in `.claude/skills/` (RULES §5: the mode is during).
 
 The plan is `docs/plans/2026-12-13-gdd-site.md`, with `docs/plans/2026-12-13-gdd-site-projects.md` beside
 it. Where the plan and what you find disagree, stop and tell the owner. Progress: `docs/PROGRESS.md`.

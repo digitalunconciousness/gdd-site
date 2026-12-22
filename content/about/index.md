@@ -1,17 +1,17 @@
 +++
 title = "About"
 +++
-Greybard Diagnostic and Design is the name on one arcade tech's repair and design work: board
-repair on the bench, and two projects built in public.
+Greybard Diagnostic and Design is the name I put on my arcade work: board repair at the bench, and
+two projects I build in public.
 
-Arcade repair knowledge is disappearing. The techs who fixed these boards when they were new are
-retiring, parts get harder to find every year, and most of what they knew was never written down.
-This site writes it down: each repair as a record someone else can search, and each project's
-build as it happened.
+The people who know how to fix these boards are getting harder to find. The techs who fixed them
+when they were new are retiring, parts get scarcer every year, and most of what those techs knew
+never got written down anywhere. So I write it down. Every repair goes in as a record somebody else
+can search, and every project's build goes in as it happened, wrong turns included.
 
-Machines and customers are never named without their owner's OK. Nothing here is a ROM, a dump,
-a disk image or a scanned manual, and none of it ever will be.
+I don't name a machine or a customer without the owner's OK. You won't find a ROM, a dump, a disk
+image or a scanned manual here, now or later.
 
-The site is plain HTML built with Hugo from [its public repository](https://github.com/digitalunconciousness/gdd-site).
-It sets no cookies, runs no analytics and loads nothing from another site. Every page works
-without JavaScript except search.
+The site is plain HTML, built with Hugo from [its public repository](https://github.com/digitalunconciousness/gdd-site).
+No cookies, no analytics, and nothing loaded from anyone else's server. Every page works with
+JavaScript off, except search, which needs it.

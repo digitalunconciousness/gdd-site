@@ -6,7 +6,7 @@ name = "GATBOX"
 repo = "https://github.com/digitalunconciousness/Gatbox"
 docs = "https://github.com/digitalunconciousness/Gatbox/tree/main/docs"
 status = "active"
-license = "No license chosen yet."
+license = "AGPL-3.0, version 3 or any later version, with a credit term."
 section = "/gatbox/"
 summary = "A Raspberry Pi 5 bench and diagnostic deck for arcade boards: a meter logger for the supply rails, EPROM dumps and burns on a T48, a logic analyzer, disk imaging, and a 7-inch touch screen to run it all at the cabinet."
 
@@ -24,7 +24,7 @@ name = "Cabcrawl"
 repo = "https://github.com/digitalunconciousness/cabcrawl"
 docs = "https://github.com/digitalunconciousness/cabcrawl/tree/main/docs/wiki"
 status = "active"
-license = "AGPL-3.0."
+license = "AGPL-3.0, version 3 or any later version, with a credit term."
 summary = "Cabcrawl runs an arcade floor from a phone at the cabinet or a desk: where every machine is, what's broken and who's fixing it, which parts are on the shelf, and what each cabinet earns. Staff open work orders, and anyone at the coin door can report a problem without signing in. Every cabinet has a QR label; coin-meter rounds and a rotation planner sit beside the machines. GATBOX sends its rail readings here. It began in October 2025 as Arcade Tracker and was rebuilt to GATBOX's standards in October 2026."
 
 [tracker]
@@ -32,7 +32,7 @@ name = "ArcadeTech Tracker"
 repo = "https://github.com/digitalunconciousness/ArcadeTech-Tracker"
 docs = "https://github.com/digitalunconciousness/ArcadeTech-Tracker/tree/main/docs/wiki"
 status = "active"
-license = "Source published for reference; all rights reserved."
+license = "AGPL-3.0, version 3 or any later version, with a credit term."
 summary = "ArcadeTech Tracker is the system of record for a two-partner arcade repair business, on its own server: customers and their machines, estimates the customer signs on a phone, work orders in complaint, cause and correction form, invoices with sales tax by jurisdiction, payments, a stock ledger, purchasing, mileage and the year-end numbers. GATBOX's readings and ROM images arrive through the same contract Cabcrawl uses."
 
 # Featured from 2026-12-13 (the owner's decision, recorded in the journal backlog). A private
