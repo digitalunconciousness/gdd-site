@@ -13,5 +13,5 @@ draft = true
 - After sitting powered off it boots straight up with clean textures. The graphics go bad fairly quickly once it's warm; the failures show up at the end of the day.
 - Ripple check: the manual says to read the DC rail on the 2 V AC range and that any reading means the supply is unstable. A multimeter undercounts switching ripple at tens of kHz, so a low reading doesn't fully clear the supply; a scope or the twin is the better comparison. No ripple reading recorded.
 - This corrects the 2026-12-02 entry: the textures aren't garbled every boot (the Dec 2 photos were taken while it was failing, so warm), and a sagging 5 V doesn't fit a rail that reads high.
-- DECIDED: turn the supply down.
-- NEXT: trim C58 to about 5.00-5.05 V and measure across a bypass cap next to a texture RAM chip.
+- Decided: turn the supply down.
+- Next: trim C58 to about 5.00-5.05 V and measure across a bypass cap next to a texture RAM chip.

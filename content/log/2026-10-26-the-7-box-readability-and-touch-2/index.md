@@ -12,14 +12,14 @@ reconstructed = false
   data should probably be behind a hide button. [...] some times the buttons seem to click in an
   area upward from the rendered button. Keep important things a little bit away from the bezzel,
   since the scrren is going in a 3d printed box and the bezzle is large."
-- FOUND: the crushed keyboard was PICK MACHINE's own second keyboard, squeezed under the machine
+- Found: the crushed keyboard was PICK MACHINE's own second keyboard, squeezed under the machine
   list, and this morning's fix (#15) had let key rows shrink, which made it worse.
 - FOUND, the touch: the panel is fine. It reports exactly the screen (0–1024 × 0–600, no
   calibration). What the code did wrong: toasts lay over the bottom of the page and swallowed
   taps (one sat on NEW JOB), and MACHINE emptied itself on every redraw and jumped back to the
   top while a finger was on its way to a button. Both fixed. What's left, if anything, is the
   fingertip and the glass: SYSTEM → TOUCH TEST measures it.
-- DECIDED: only the 7" changes. The kiosk's page knows it's the kiosk by its address
+- Decided: only the 7" changes. The kiosk's page knows it's the kiosk by its address
   (127.0.0.1); a phone gets the old layout, untouched.
 - The 7" now: nothing within 20 px of the sides or 16 px of the top and bottom; no text smaller
   than 14 px, and the dim text brighter; toasts at the top, never in the way of a tap.
@@ -37,5 +37,5 @@ reconstructed = false
   on the edges: moved in.
 - TOUCH TEST: nine crosses, tap each centre; it says whether there's a steady offset and by how
   much, and keeps the run so a calibration can be made from the numbers.
-- NEXT: install (program files only); use the 7" a while; run TOUCH TEST. A steady offset → a
+- Next: install (program files only); use the 7" a while; run TOUCH TEST. A steady offset → a
   calibration (a system setting, shown first); scatter only → done.

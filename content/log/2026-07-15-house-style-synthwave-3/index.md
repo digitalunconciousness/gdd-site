@@ -15,4 +15,4 @@ draft = false
   display, Share Tech Mono body.
 - Updated: the terminal mockup, the pitch page, the style spec in CLAUDE.md, and the rail report's plots (still on the
   old amber CRT palette).
-- DECIDED: design records keep their blueprint look (dark green, IBM Plex Mono), on purpose.
+- Decided: design records keep their blueprint look (dark green, IBM Plex Mono), on purpose.

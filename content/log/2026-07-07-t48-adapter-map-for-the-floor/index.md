@@ -15,5 +15,5 @@ draft = false
   EEPROMs and SPI flash (24/25/93/95 series); PLCC boards reach parallel EPROM/flash and 8051-family MCUs.
 - Suicide boards aren't a T48 job: CPS-2 needs OpenKey or Darksoft; FD1094 boards usually get decrypted no-MCU ROMs on
   the ZIF with a stock 68000 (watch the 27C1000/27C301 pinout).
-- DO NOW: back up the Daytona USA 2 (Model 3) security EEPROM through the SOIC adapter. Easy win: a Neo Geo UniBIOS burn.
+- To do now: back up the Daytona USA 2 (Model 3) security EEPROM through the SOIC adapter. Easy win: a Neo Geo UniBIOS burn.
 - Record: `catbox-record-t48-adapter-map.html`.

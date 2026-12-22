@@ -14,5 +14,4 @@ draft = true
 - Braze's product page: P1 START and P2 START pressed together bring up the game selection menu. The kit also has free play, high score save, power-up diagnostics, on-screen configuration settings and a test mode.
 - Likely cause, not confirmed: someone opened the menu from the control panel and picked Balloon Bomber, and the kit kept it across power cycles.
 - Deluxe's title screen reads "Space Invaders Part II". That's normal for Deluxe.
-- DECIDED: none recorded.
-- NEXT: open the menu and pick Deluxe. Look in the kit's settings for a menu lock or default game (not confirmed to exist).
+- Next: open the menu and pick Deluxe. Look in the kit's settings for a menu lock or default game (not confirmed to exist).

@@ -14,5 +14,4 @@ draft = true
 - Compared against Batocera's disk layout configs: x86_64 images from v40 to v44 use GPT with the boot partition flagged bootable (and a 10 GB BATOCERA partition in v44); Pi 4/5 images use MBR, FAT32 type 0xC, no boot flag and a 6 GB BATOCERA partition. The drive matched the Pi layout. SHARE was still 512 MB, so the image had never booted and nothing was lost.
 - The v44 x86_64 download was still running: Firefox had left a 0-byte file with the final name next to the .part file. An older "v42 image" from KGet turned out to be a folder of torrent metadata. Waited for the download, at about 65 MB a minute over the hotspot.
 - Flashed batocera-x86_64-44-20261116.img.gz with `gzip -t <img> && zcat <img> | sudo dd of=/dev/sdb bs=4M status=progress conv=fsync`. It booted.
-- DECIDED: none recorded.
-- NEXT: network and SSH.
+- Next: network and SSH.

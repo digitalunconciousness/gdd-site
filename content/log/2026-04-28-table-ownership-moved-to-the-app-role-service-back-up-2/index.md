@@ -15,5 +15,5 @@ draft = true
 - Ran `ALTER TABLE <table> OWNER TO <app_role>;` for the other 17 `postgres`-owned tables, one statement each. The psql output for those isn't in the chat.
 - `systemctl restart tapehouse`, then `journalctl -u tapehouse -f`. Started 03:01:35 UTC. In order: sqlx notice `relation "_sqlx_migrations" already exists, skipping`, then `Listening on http://0.0.0.0:3000`, then `vhs_scanner complete`, `arr_poller complete`, `jellyfin_sync complete`, three ErsatzTV warnings (next entry), `ersatztv_sync complete`. No migration error.
 - I didn't record loading the page in a browser afterward. The listener line is the last evidence in the chat.
-- DECIDED: one `ALTER TABLE ... OWNER TO` per table, since `REASSIGN OWNED BY postgres` can't be used.
-- NEXT: look at the ErsatzTV guide warnings later.
+- Decided: one `ALTER TABLE ... OWNER TO` per table, since `REASSIGN OWNED BY postgres` can't be used.
+- Next: look at the ErsatzTV guide warnings later.

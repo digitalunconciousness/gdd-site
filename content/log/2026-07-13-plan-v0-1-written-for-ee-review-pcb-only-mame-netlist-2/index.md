@@ -18,5 +18,5 @@ draft = true
 - Phases 0-5, about 6-9 months of evenings. Tests: the instrumented build must play the same as upstream with every fault at NORMAL; golden screenshots in attract mode; 5-10 cataloged symptoms per target.
 - Biggest risk named: whether the solver tolerates thousands of inserted buffers. Fallback: hand-instrument only the pins that matter.
 - Five review questions for the EE: fault primitives, realism of clean digital faults, the real fault distribution (caps and RAM vs pin faults), the custom-chip strategy, and what's missing.
-- DECIDED (from the project doc): build on MAME's netlist library rather than write a simulator. v1 goals: sync generator, address decoder and main RAM; stuck-at-0, stuck-at-1, pin-open and pin-to-pin short; click a chip or pin to fault it, live probe on any net. v1 non-goals: any-board support, analog fault realism, gate-level 6502 or POKEY. v0.1 sent to my EE collaborator.
-- NEXT: Phase 0 (build MAME from source, run Centipede, read the netlist code) and the EE review. No result recorded.
+- Decided (from the project doc): build on MAME's netlist library rather than write a simulator. v1 goals: sync generator, address decoder and main RAM; stuck-at-0, stuck-at-1, pin-open and pin-to-pin short; click a chip or pin to fault it, live probe on any net. v1 non-goals: any-board support, analog fault realism, gate-level 6502 or POKEY. v0.1 sent to my EE collaborator.
+- Next: Phase 0 (build MAME from source, run Centipede, read the netlist code) and the EE review. No result recorded.

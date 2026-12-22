@@ -10,9 +10,9 @@ draft = false
 +++
 *Reconstructed 2026-12-13 from the "Side hustle shop management system" chat, `claude/shop-hub-plan.md` and the
 ArcadeTech-Tracker repository's first commits.*
-- Her game-tech partner landed outside repair work that could become a side business. Asked whether to build it into
+- My game-tech partner landed outside repair work that could become a side business. Asked whether to build it into
   GATBOX.
-- DECIDED: a third system, the **shop hub**: its own app and LXC on the homelab, PostgreSQL (its own database and role
+- Decided: a third system, the **shop hub**: its own app and LXC on the homelab, PostgreSQL (its own database and role
   beside the tracker's), logins for both partners, Oklahoma, no card payments for now (payments recorded by hand). The
   tracker stays the barcade's alone.
 - GATBOX gains generic multi-hub support (`hubs.d`, no hub names in code), so readings go to whichever hub owns the

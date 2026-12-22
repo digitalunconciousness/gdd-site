@@ -7,7 +7,7 @@ repairs = []
 imported = true
 reconstructed = false
 +++
-- The owner asked for a privacy filter in the settings, to turn on while recording the screen. Her answers: the barcade's
+- I asked for a privacy filter in the settings, to turn on while recording the screen. My answers: the barcade's
   name and the roster are fine to show, a phone may switch it as well as the Pi, and a small PRIVACY ON mark is fine.
 - Built on `privacy-mode`: SYSTEM → Privacy, OFF / ON. While it is on, every open page shows ••• in place of IP and MAC
   addresses, web and email addresses, host names, Wi-Fi network names, drive serials, and the names, folders and text inside a

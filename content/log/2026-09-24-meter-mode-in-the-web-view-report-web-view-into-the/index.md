@@ -20,5 +20,5 @@ reconstructed = false
   Pi, since the hotspot is offline) and now bootstrap payload (+ unit, + pinned/sha256-checked font fetch, + curl).
 - Hotspot SSID back to GATBOX (was hand-renamed ‹ssid› on 09-23).
 - Pi's BRINGUP.md "Phase 1/2" renamed "Bring-up 1/2" so they don't clash with project Phase 2 (software).
-- DECIDED: fold-back done by uploading the Pi's gatbox-bootstrap.sh + logger/report/web copies to the project.
-- NEXT: meter back to V⎓ + Start new session, first overnight cabinet log; confirm diode/continuity on real data.
+- Decided: fold-back done by uploading the Pi's gatbox-bootstrap.sh + logger/report/web copies to the project.
+- Next: meter back to V⎓ + Start new session, first overnight cabinet log; confirm diode/continuity on real data.

@@ -6,11 +6,22 @@ modules = []
 repairs = []
 imported = false
 +++
+I planned this site today. It holds the GATBOX build log and the repair log, and the build guides
+later on. From now on it's the journal too: gatbox-journal.md gets imported once, then frozen with a
+pointer to here.
 
-- Planned the GDD site at gdd.greybardserver.com. It holds the GATBOX build log, the repair log and, later, the build guides. From now on it is the journal: gatbox-journal.md gets imported once, then frozen with a pointer.
-- Self-hosted: a small LXC on the homelab serves the built files through the existing tunnel. Hugo builds it and Pagefind adds search with filters by game, maker, hardware, board and chip. Both are pinned single binaries; no npm.
-- Repair entries carry structured fields (symptom, cause, fix, parts, a tip for the next tech) and a status: open, diagnosed, waiting on parts, partial or fixed. Every chip, board and game gets an index page.
-- Repairs stay drafts until the machine's owner OKs publishing.
-- Went through the repair backlog: eight entries drafted, from T2's dead gun ADC to a seized token counter motor. Gauntlet Legends' new CF card is on the floor and running clean. California Speed is still open: CF card and power supply ruled out, DRAM and graphics next.
-- The site covers the cabinet fault simulator too: an overview, its faults beside the real repairs, and its own log.
-- Next: the homelab LXC, the site skeleton, then the journal import.
+- It's self-hosted. A small LXC on my homelab serves the built files through the tunnel I already
+  run. Hugo builds it and Pagefind adds search, with filters by game, maker, hardware, board and
+  chip. Both are single pinned binaries. No npm.
+- A repair entry gets fields of its own: the symptom, the cause, the fix, the parts and a tip for
+  the next tech. It also gets a status: open, diagnosed, waiting on parts, partial or fixed. Every
+  chip, board and game gets an index page.
+- A repair stays a draft until the machine's owner OKs it.
+- I went through the repair backlog and drafted eight entries, from T2's dead gun ADC to a seized
+  token counter motor. Gauntlet Legends' new CF card is on the floor and running clean. California
+  Speed is still open: we've ruled out the CF card and the power supply, so DRAM and graphics are
+  next.
+- The cabinet fault simulator gets pages here too: an overview, its faults beside the real
+  repairs, and its own log.
+
+Next: the LXC, the site's skeleton, then the journal import.

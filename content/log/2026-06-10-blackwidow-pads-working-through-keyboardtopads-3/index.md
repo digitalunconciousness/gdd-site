@@ -14,5 +14,4 @@ draft = true
 - The daemon died on start with `cannot interpret  1 as an integer` on the line `"abs:hat0x: 1"`. The space before the 1 broke it. A Python YAML check had passed because YAML reads the value as a string. Removed the space and the daemon created js0 and js1 ("BlackWidow P1" and "BlackWidow P2").
 - Other bumps: the custom config belongs in /userdata/system/configs/keyboardToPads/inputs/, not one folder up. `batocera-save-overlay` failed with getcwd() errors because my shell was sitting in the Ventoy stick's mount (/media/VTOYEFI); running it from /userdata fixed that.
 - The pads came back after a reboot. P1 select = key 5, P2 select = key 6.
-- DECIDED: none recorded.
-- NEXT: ES controller wizard for both pads, then a 2-player MAME test.
+- Next: ES controller wizard for both pads, then a 2-player MAME test.

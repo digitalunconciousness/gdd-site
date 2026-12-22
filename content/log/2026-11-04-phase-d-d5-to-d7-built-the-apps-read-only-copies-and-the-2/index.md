@@ -23,7 +23,7 @@ reconstructed = false
   page for any signed-in role, and GATBOX's roster now carries each machine's key. Tech Tracker: the same on PostgreSQL (migration
   0027, `grant_app()` and the expected grants, a CHECK that holds `library_state` to one row), PDFs in its file store, the asset page's
   section with "Edit it in the library" for owners and techs, pointing at the archive's own page.
-- Things I decided that she may want otherwise: who wrote or confirmed a record (`by`) is stored and never shown, because the archive
+- Things Claude decided that I may want otherwise: who wrote or confirmed a record (`by`) is stored and never shown, because the archive
   fills it from the signed-in person's address; a limit with no confirmation shows as "Unconfirmed" with a note not to judge a board by
   it; the library list is for every signed-in role in cabcrawl, and the Tech Tracker has no list page, only the section on an asset.
 - A browser's own PDF viewer can be stopped by the pages' `object-src 'none'`; the PDF route sends its own `frame-ancestors` only.
@@ -42,7 +42,7 @@ reconstructed = false
   because one app context stayed open (the tests sign in once per test).
 - Screenshots of the new pages at 390 and 1280 (`take.py --library`, `csp_check.py --library`); the machine page at 390 showed "1 pages" and
   "0.0 MB" for the tiny example file, now "1 page" and "1 KB".
-- Not done: nothing is merged, deployed or installed. Her steps are in each app's RUNBOOK (cabcrawl: the library section; Tech Tracker: §12):
+- Not done: nothing is merged, deployed or installed. My steps are in each app's RUNBOOK (cabcrawl: the library section; Tech Tracker: §12):
   mint a reader token at the archive, put the address and token in the app's environment, read the two unit files, install the timer,
   and link the machines. The apps' own dashboards do not show the pull's state beyond the page text and `pull_library.py --status`.
 - Owner, next: the D3 and D4 install diffs and `archive/RUNBOOK.md` are still the gate; the apps' steps follow the archive being up.

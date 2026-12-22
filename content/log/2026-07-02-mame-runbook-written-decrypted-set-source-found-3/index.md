@@ -14,5 +14,5 @@ draft = false
 - Guru's System 32 page is live with SegaSonic-only and all-games decrypted archives, credited to Apocalypse and last updated January 2018 (pre-fix). The page lists the ROM-board PAL as 315-5552 at IC23, with a JED.
 - Apocalypse's October 2017 arcadefixer blog post on the System 32 conversions has been removed by its author. Only Wayback captures remain, and the exact capture URL wasn't recovered.
 - Community check: no corrected set published; the newest thread activity was the December 2024 request for this fix.
-- DECIDED: diff first. Build the clone only if the diff comes back as noise, or later for final validation.
-- NEXT: dump the board's chips on the T48 and run the diff.
+- Decided: diff first. Build the clone only if the diff comes back as noise, or later for final validation.
+- Next: dump the board's chips on the T48 and run the diff.

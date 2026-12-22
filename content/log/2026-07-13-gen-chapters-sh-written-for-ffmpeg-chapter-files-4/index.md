@@ -15,6 +15,6 @@ draft = true
 - Mux, stream copy so no re-encode: `ffmpeg -i input.mkv -i chapters.txt -map_metadata 1 -codec copy output.mkv`. Check with `ffprobe output.mkv`.
 - Example from the chat: `./gen-chapters.sh chapters.txt 15:00 30:00 45:00` gives breaks at 900000, 1800000 and 2700000 ms, 4 chapters.
 - The chat says FFmpeg clamps the `99999999` end to the file's real duration. Not tested. For an exact end it suggested reading the duration with `ffprobe -show_entries format=duration`.
-- DECIDED: use the script (I asked for it).
-- NEXT: run it on a real tape and check where the breaks land in ErsatzTV.
+- Decided: use the script (I asked for it).
+- Next: run it on a real tape and check where the breaks land in ErsatzTV.
 - No result recorded.

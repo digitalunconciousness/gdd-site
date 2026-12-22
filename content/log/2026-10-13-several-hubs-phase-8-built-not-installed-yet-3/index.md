@@ -21,7 +21,7 @@ reconstructed = false
   proof of that. With two or more hubs, each item goes to the one hub whose roster has the
   machine. A machine on no roster is held and goes out by itself once a roster lists it. A
   machine on two is a conflict: it goes to neither and shows in red on SYSTEM.
-- CHANGED FROM THE NOTE WHILE BUILDING: the note moved the original hub's state into
+- Changed from the note while building: the note moved the original hub's state into
   `hubs/default/`. Leaving it at the top level instead means nothing moves, the old tests hold
   as written, and a downgrade still finds its ledger. Only the new hubs get `hubs/<name>/`.
 - Credentials stay as held as before: `hubs.d` is a directory credential. Found in the man
@@ -33,7 +33,7 @@ reconstructed = false
   limits, the MAME list), but **never the model's actuals**. Those were measured on one
   particular board, so a barcade cabinet's measured window must not become a customer
   board's. A customer board's own actuals stay on its own tag.
-- DECIDED (owner): AS-FOUND / AS-LEFT on SAVE READING sets the session's phase, which is a
+- Decided (owner): AS-FOUND / AS-LEFT on SAVE READING sets the session's phase, which is a
   `# phase=` header line and a new file when it changes. A trace is then one phase from end
   to end, and the job receives it marked. The captures CSV keeps its columns. `during` isn't
   offered on the 7″. THIS PI heads the machines no hub has.
@@ -59,4 +59,4 @@ reconstructed = false
   had no matplotlib, so the dashboard suite ran against a copy in the session's scratch
   directory, not the system Python and not the Pi.
 - Still to do: install on the Pi (the bootstrap shows the unit and tmpfiles diff first), then
-  the owner's exit on hardware.
+  my exit check on hardware.

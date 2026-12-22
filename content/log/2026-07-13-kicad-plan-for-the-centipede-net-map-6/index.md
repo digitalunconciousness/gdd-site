@@ -18,6 +18,6 @@ draft = true
 - Alternative for my exact board revision: dev-lab `pcb-retrace`, which traces nets from top and bottom photos and exports `.net`, `.cir` and `.kicad_sch`.
 - Fault-library seeds from the Lakeside Arcade Centipede repair logs: 32V line stuck high in the vertical sync circuit slices the screen horizontally; bad ROM, no boot; failing POKEY, mushrooms come down on one side only. `historicalsource/centipede` (the original game source) for modeling ROM-bit faults down to the routine.
 - Got the clone command for `cbm-kicad-lib` (HTTPS and SSH).
-- DECIDED: KiCad is the net map only and MAME is the functional engine (the pipeline in the project doc).
-- NEXT: capture the sheets, build the POKEY symbol (Claude offered a pin map), export the netlist. No result recorded.
+- Decided: KiCad is the net map only and MAME is the functional engine (the pipeline in the project doc).
+- Next: capture the sheets, build the POKEY symbol (Claude offered a pin map), export the netlist. No result recorded.
 - Checked 2026-12-14: latest KiCad stable is 10.0.8 (released 2026-10-30) and 10.0.9 RC1 is out. Couldn't re-read the Alarm-Siren README, so its KiCad 10 support is unchecked.

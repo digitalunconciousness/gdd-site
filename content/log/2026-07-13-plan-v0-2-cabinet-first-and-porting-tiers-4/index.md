@@ -16,5 +16,5 @@ draft = true
 - Porting tiers, evening time per title: Tier 1 same-era Atari (Asteroids, Tempest, Missile Command and similar) 2-4 months; Tier 2 other 8-bit 3-6 months; Tier 3 JAMMA-era 4-8 months; Tier 4 mid-90s 32-bit (Area 51) 6-12 months on top of Centipede; Tier 5 late-90s 3D out of scope.
 - Area 51 / CoJag as the plan states it: 68EC020 (or a 33 MHz R3000 on later boards) plus the Jaguar Tom and Jerry ASICs, 4 MB RAM, 64-bit ROM bus. Gate-level netlisting isn't realistic, so faults go at the CPU, custom-chip, RAM, HDD and lightgun interfaces. The built-in self-test reports DRAM failures by bank and bit. A documented case had a bad solder joint on a GAL dropping /UCAS to one DRAM bank (Raymond Jett's CoJag troubleshooting guide). Lightgun timing is coupled to the monitor. These hardware details came from a web search in the chat, not a manual.
 - Seven review questions, adding PSU modeling depth, CRT fault categories and lightgun honesty.
-- DECIDED: Centipede first. No decision recorded on a second cabinet; Area 51 was a question, not a choice.
-- NEXT: EE review of the seven questions. No result recorded.
+- Decided: Centipede first. No decision recorded on a second cabinet; Area 51 was a question, not a choice.
+- Next: EE review of the seven questions. No result recorded.

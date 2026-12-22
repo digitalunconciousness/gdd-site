@@ -15,5 +15,5 @@ draft = true
 - Peripheral fault lists: Wells-Gardner 19K6100 CRT with 8-10 named categories done as BGFX shaders; PSU chain (transformer, bridge, filter caps, regulators); the 4.5 in. Atari trackball as two optical encoders (dead opto, dirty roller, seized bearing, failed quadrature phase, encoder cap); coin mech state machine; Fire, Start1 and Start2; marquee fluorescent and ballast; audio amp and speaker; harness opens, shorts and high-resistance pins.
 - Training mode: JSON scenarios with backstory and diagnosis path, realism weighting, scoring by probe order, hints, multi-fault cases.
 - Estimate: add 6-9 months, about 12-18 months total.
-- DECIDED: go cabinet-first (I asked for the plan rewritten that way). Centipede stays first because we just did a major refit of its board and have data from it.
-- NEXT: the cabinet-first plan, plus a read on porting other machines such as Area 51.
+- Decided: go cabinet-first (I asked for the plan rewritten that way). Centipede stays first because we just did a major refit of its board and have data from it.
+- Next: the cabinet-first plan, plus a read on porting other machines such as Area 51.

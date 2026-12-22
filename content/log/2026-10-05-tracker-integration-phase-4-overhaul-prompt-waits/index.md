@@ -13,6 +13,6 @@ draft = false
 - Wrote a Claude Code prompt to overhaul the tracker (built on older models, "barely hanging on") to GATBOX's look and
   standards: GATBOX's real CSS tokens, characterization tests and baseline screenshots first, then page by page, CSRF
   everywhere, N+1 fixes, Flask-Migrate.
-- DECIDED: the overhaul waits for Phase 4's exit test (an order opened on the 7" shows up in the tracker with its
+- Decided: the overhaul waits for Phase 4's exit test (an order opened on the 7" shows up in the tracker with its
   trace). The integration surfaces don't change: `/api/v1`, the contract schemas, and the Device / RailSession /
   Reading models.

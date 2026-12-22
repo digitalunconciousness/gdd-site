@@ -18,5 +18,5 @@ draft = true
 - gatbox-logic's verdict for this file is invalid: /WR and /CS were clipped opposite to its preset.
 - Corrects 2026-12-04: U2 is converting; its results just don't change. Corrects 2026-12-07: /RD goes high before each /WR rise, so /INTR drops normally.
 - Two suspects: U2's converter, or U1 and its two 10K strap resistors setting the wrong mode. Datasheet Table 1 (p. 10): the game's single-ended mode needs MA3 low and MA2 high. Per p. 9, in other modes a "+" input below the "-" input reads all zeros, so a bad U1 can look like a dead U2.
-- DECIDED: one more capture on U2 pins 11-19 to split U1 from U2.
-- NEXT: that capture, guns at opposite corners (Gun 1 up-left, Gun 2 down-right) so both X and Y readings should differ.
+- Decided: one more capture on U2 pins 11-19 to split U1 from U2.
+- Next: that capture, guns at opposite corners (Gun 1 up-left, Gun 2 down-right) so both X and Y readings should differ.

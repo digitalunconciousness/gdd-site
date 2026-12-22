@@ -16,4 +16,4 @@ draft = false
   erratum), 74LVC4245A transceivers for 3.3V ↔ 5V, 33-47 Ω series arrays, a DIP-40 plug on a short ribbon. Per-CPU pods
   become passive ~$10 adapter cards.
 - Scope v1: DIP-40 6502 and Z80. 68000 needs an FPGA (iCE40UP5K) v2.
-- NEXT: an itemized BOM with part numbers (still on the engineering queue).
+- Next: an itemized BOM with part numbers (still on the engineering queue).

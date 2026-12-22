@@ -13,6 +13,6 @@ draft = true
 - The job still logged `ersatztv_sync complete`, so only program guide data for those three channels is skipped. Nothing else was blocked.
 - Causes raised in the chat, not tested: an ErsatzTV API change, or no guide data set up on those channels.
 - Web check 2026-12-14: ErsatzTV has put out many releases since April (v26.5.1 through v26.11.4 seen), and its notes warn the legacy streaming engine will be removed in 26.12. I didn't find a release note that matches this warning.
-- DECIDED: none recorded. Treated as non-blocking.
-- NEXT: investigate later.
+- Nothing decided on record. Treated as non-blocking.
+- Next: investigate later.
 - No result recorded.

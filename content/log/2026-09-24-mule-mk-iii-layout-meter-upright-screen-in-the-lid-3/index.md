@@ -17,4 +17,4 @@ draft = false
   glass A = 164.28, B = 99.26, G = 157.16 (tape; the first 155.65 put the rev a coupon's right posts too close).
 - Built: a blockout with concept sheets, a caliper card, `gatbox-mule-3.scad` starting with the screen carrier, a
   26-point ray-cast check, rev a and rev b carrier coupons, and a 1024×600 edge-ruler test pattern. Rev b fitted.
-- DECIDED: the Mk II rev d hull reprint is retired; its hinge, snaps and key tabs get tested as coupons instead.
+- Decided: the Mk II rev d hull reprint is retired; its hinge, snaps and key tabs get tested as coupons instead.
