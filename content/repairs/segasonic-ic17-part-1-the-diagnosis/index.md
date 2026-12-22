@@ -1,8 +1,8 @@
 +++
 title = "SegaSonic the Hedgehog, IC17: a missing store instruction, a ROM checksum, and a repair I haven't burned yet"
 date = 2026-12-16
-lastmod = 2026-12-16
-status = "diagnosed"
+lastmod = 2026-12-22
+status = "partial"
 depth = "full"
 from_memory = false
 owner_ok = true
@@ -16,7 +16,7 @@ chips = ["27C1024"]
 safety = []
 symptom = "On the machine, the game freezes on the frame it was rendering when it failed. In emulation of the conversion, the cause shows up after the ending or a failed escape: the next game does not start normally, it enters the ending-level state and the game script goes off the rails."
 root_cause = "The conversion's replacement code never clears the cleared-levels counter at new game. The original code did."
-fix = "One instruction restored in IC17. 20 bytes change in total: 18 inside a 20 byte code window, plus 2 checksum compensation bytes at the end of the chip so the game's own ROM self-test still passes. Status: **built and emulation-verified; waiting on programming and board tests.**"
+fix = "One instruction restored in IC17. 20 bytes change in total: 18 inside a 20 byte code window, plus 2 checksum compensation bytes at the end of the chip so the game's own ROM self-test still passes. Status: **programmed on Dec 17; on Dec 21 the board ran a normal new game after an ending. Full acceptance still to do.**"
 next_tech = "If you are working on a protection-removed conversion, check that every piece of original startup code the protection chip used to cover still exists. Then check the ROM self-test checksum before you burn anything."
 tools = ["MAME 0.289 (locally built variant)", "MAME debugger", "Python", "minipro", "XGecu T48", "GATBOX"]
 related = ["repairs/segasonic-ic17-part-2-the-burn"]
@@ -32,6 +32,8 @@ note = "Stays original."
 
 **Part 1. Status: diagnosed, repair built, verified in emulation. Not yet tested on the board.**
 Part 2 is the chip burning. Part 3 goes up after the board has been through acceptance.
+
+*Update, Dec 21: the board runs with the repaired IC17, and the new game after an ending started normally on the first try. The full acceptance tests are still to do. [Part 2](/repairs/segasonic-ic17-part-2-the-burn/) has the details. The rest of this page is as written on Dec 16.*
 
 ## Why I'm writing this up before it works
 
