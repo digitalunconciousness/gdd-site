@@ -7,17 +7,17 @@ repairs = []
 imported = true
 reconstructed = false
 +++
-- LOGGED: `rail_20260925_021402.csv`, V DC, 1h25m25s, 10,251 samples at 2 S/s. First real
+- Logged: `rail_20260925_021402.csv`, V DC, 1h25m25s, 10,251 samples at 2 S/s. First real
   cabinet run of the Phase 1 logger. Clock **unverified** (no NTP at the bar): durations are
   right, wall-clock times are not.
-- CRASH: the game crashed during the run. From power-up (~02:15) to the power-off at 03:22:48
+- Crash: the game crashed during the run. From power-up (~02:15) to the power-off at 03:22:48
   (~67 min) the +5V rail never left 4.75–5.25 V. The crash moment itself isn't in the log
   (no marker, clock unverified).
-- CORRECTION: the window was too wide for this game. The Gauntlet Legends manual's DC limits
+- Correction: the window was too wide for this game. The Gauntlet Legends manual's DC limits
   are **+5V 4.90–5.10 V** and **+12V 11.5–12.5 V**. The session mean (4.936 V) is dragged
   around by the 0 V and 20 V stretches; steady-state is somewhere around 4.93–4.98, which
   is the bottom of spec. Re-run the gameplay slice (02:16 → 03:22) at 4.90–5.10 in gatbox-web.
-- LIMIT: a DMM at 2 S/s can't see millisecond dropouts. A flat log rules out slow sag at this
+- Limit: a DMM at 2 S/s can't see millisecond dropouts. A flat log rules out slow sag at this
   point, not fast glitches (M2K, Phase 3).
 - EVENT 03:22:48: tried to power off; the mains switch didn't go fully off. The meter read
   **~20.28 V** for about 25 s in two bursts (11 + 39 samples, back inside the window in
@@ -27,19 +27,19 @@ reconstructed = false
   a different node) or a backfeed into the unpowered 5V net from something that stayed live
   through the half-thrown switch.
   PENDING: CSV slice 03:22:40–03:23:30, where the clips were, GL boot + self-test result.
-- SAFETY: the mains switch can rest half-off, so its contacts are worn/arcing. Replace it
+- Safety: the mains switch can rest half-off, so its contacts are worn/arcing. Replace it
   before the cab goes back to customers.
-- SYMPTOM: GL on-screen text switched itself to **Spanish** (Game Options → "Texts In",
+- Symptom: GL on-screen text switched itself to **Spanish** (Game Options → "Texts In",
   on-screen text only). Settings memory got scrambled. Suspects: the dirty power-off, and/or
   the **timekeeper SNAPHAT battery** (MP1037 / M4T28-BR12SH1, ~$14; same part on NFL Blitz
   2000 and the other Midway Vegas-era boards). Test mode reports battery failure.
 - Logger moved to NFL Blitz for the day as a comparison (same Atari/Midway 3D + HDD family).
-- NEXT (GL): replace the switch → boot + self-test (battery status) → check ALL adjustments,
+- Next (GL): replace the switch → boot + self-test (battery status) → check ALL adjustments,
   restore factory settings, Texts In = English → re-run the report slice at 4.90–5.10 →
   trim +5V to 5.00–5.05 at the board if it's sitting low (GL max is 5.10, overriding our
   usual 5.0–5.2) → image the HDD → next session: log **+12V at the drive connector**
   (11.5–12.5) with a MARK the moment it crashes.
-- LATER SAME DAY: GL runs from a CF card, not the original HDD. The owner suspects the card.
+- Later the same day: GL runs from a CF card, not the original HDD. I suspect the card.
   Worked separately. Quick check: image it twice and compare hashes; a card that returns
   different data on two reads is dying.
 - MULE Mk III, screen carrier rev b coupon printed + fitted: glass drops in the ridge,
@@ -75,7 +75,7 @@ reconstructed = false
     y 24.5–39.5, 2.4 deep, rim..rim−11.2, nub 1.8 off the floor at rim−5.5.
   - Hardware: 8 heat-sets, 4× M2.5×8 (ears → carrier), **4× M2.5×8 countersunk**
     (carrier → tub, bezel face), 3 pins.
-- DMM POWER: checked whether the UT61E's 9V limits long logs. **It doesn't.**
+- DMM power: checked whether the UT61E's 9V limits long logs. **It doesn't.**
   - Draw is ~1.3–2.5 mA from the PP3; the high end is the UT-D02 LED pulsing on each reading.
     An alkaline PP3 (~550 mAh) is roughly 200–400 h of continuous logging. LO BAT comes on at
     5.4 V, but the meter reads true down to ~1.65 V, so it uses nearly the whole cell.
@@ -90,6 +90,6 @@ reconstructed = false
     Mornsun B0509S-1WR3 (5V → 9V, 1500 VDC isolated, 12 mA minimum load) + 680 Ω ¼ W preload
     (~13 mA), ~40–50 mA off the 5V rail, 9V snap → JST-PH pigtail out of a hole in the rear case.
   - NEXT: none needed. Fresh PP3 before any multi-day log.
-- NEXT (tooling, into the Phase 2 plan): per-machine rail specs from the roster, over-voltage
+- Next (tooling, into the Phase 2 plan): per-machine rail specs from the roster, over-voltage
   alarm on the live view, steady-state stats that skip power-off/on stretches, MARK
   scans; RTC battery moves up to "buy now".

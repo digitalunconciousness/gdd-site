@@ -15,5 +15,4 @@ draft = true
 - Meter: U2 pin 19 (WR) about 0.1 V, U2 pin 1 (RD) about 0.1 V, P3-2 (-ADWR) 4.9 V. Continuity P3 to U64 pins 16-19 good on all four.
 - Theory that day: the CPU side wasn't pulling -ADWR/-ADRD low, so the driver board pull-ups held them high and U2 never got told to convert. It came from a low-resolution schematic scan. Withdrawn 2026-12-04.
 - The manual's troubleshooting table ties F3 to the lamps, coils and LEDs, but the schematic puts the 1 A fuse on +5P. The two disagree; left as found.
-- DECIDED: none recorded.
-- NEXT (Friday): U64 power, output enable and pins 18/19 on the Calibrate Guns screen.
+- Next (Friday): U64 power, output enable and pins 18/19 on the Calibrate Guns screen.

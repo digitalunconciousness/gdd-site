@@ -12,8 +12,8 @@ reconstructed = false
   Chakra Petch is wide as well, so the container's run had passed by luck. CURRENT now uses FOR's 15 px text and padding,
   which leaves the name two full lines. Checked in the runner's fallback font (the old CSS failed the same check, the new
   one passed) and in the Pi's pinned fonts before the push. CI then passed.
-- The owner OK'd the system-config diff (the firmware package, the `gatbox-logic` user and group, the capture folder and
-  spool, the path and service units, gatbox-web and the owner joining the group), merged the pull request and installed it
+- I OK'd the system-config diff (the firmware package, the `gatbox-logic` user and group, the capture folder and
+  spool, the path and service units, gatbox-web and me joining the group), merged the pull request and installed it
   on the Pi.
 - The bench's USB layout was read off the Pi the same day: the analyzer now sits behind the MEGA4 with the store and the
   T48, not straight on the Pi as in Task 0, and the MEGA4 has its own supply. Task 0b's capture rates were read with the

@@ -17,5 +17,5 @@ draft = true
 - Why it exists: I'm the tech for about 80 machines at the barcade, with no diagnostic budget. It complements my MAME-as-known-good signature-analysis workflow (dump, verify against the MAME hash, probe the delta) and the CATBOX repair cyberdeck.
 - Working preferences: Arch Linux, KiCad 10, MAME built from source, C++ for the MAME patch set, git. Keep the simulator core, IPC bridge and UI decoupled.
 - Contradiction: the doc says to treat plan v0.1 as the baseline, but the same chat produced v0.2 to replace it, and v0.2 is the plan in the repo (per the 2026-11-09 review).
-- DECIDED: MiSTer path not chosen; the three components stay decoupled; v0.1 sent to the EE collaborator for review.
-- NEXT: none recorded beyond the open work above.
+- Decided: MiSTer path not chosen; the three components stay decoupled; v0.1 sent to the EE collaborator for review.
+- Next: the open work above.

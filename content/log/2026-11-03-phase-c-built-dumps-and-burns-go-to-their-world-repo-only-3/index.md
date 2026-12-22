@@ -14,7 +14,7 @@ reconstructed = false
   (32 invented bytes as hex); each repo's contract test reproduces the uids and hashes. I broke each new check on
   purpose, six ways here and every hub guard in both apps: each one fails a test (the survivors were reasoned through:
   two are covered by the app's global login gate and default-deny test, one is a header the app sets everywhere, and
-  one was dead code, which I removed).
+  one was dead code, which Claude removed).
 - Both apps store the images by hash outside any URL, verify size, SHA-1 and CRC32 against the stored bytes, take
   `order` only for that machine's own order, and list dumps and burns on the machine or asset page and on the order or
   job page; downloads are behind the login (cabcrawl: operator and up). Real PostgreSQL for the Tech Tracker, SQLite

@@ -17,5 +17,5 @@ draft = true
 - The app has its own email alias (address left out of this journal).
 - Open item: `base_url` in config.toml once pointed at a different address than the one the container actually answered on. Marked in the doc to confirm and fix.
 - Contradiction: the doc says the April ownership fix was `REASSIGN OWNED BY postgres TO <app_role>;`. The 2026-04-28 chat shows that command failing, with per-table `ALTER TABLE` doing the work. I've kept both as recorded; the chat has the actual psql output.
-- DECIDED: anything created in `media_catalog` outside the app must be owned by the app role. Migrations are the source of truth for schema. Ask before dropping or altering tables in `media_catalog`, since other services sync into it. Secrets stay in config.toml and never get pasted into docs or chats. First debugging step is `journalctl -u tapehouse -f`.
-- NEXT: confirm the container's current address and fix `base_url` if it's still wrong. The ErsatzTV guide sync item is still open.
+- Decided: anything created in `media_catalog` outside the app must be owned by the app role. Migrations are the source of truth for schema. Ask before dropping or altering tables in `media_catalog`, since other services sync into it. Secrets stay in config.toml and never get pasted into docs or chats. First debugging step is `journalctl -u tapehouse -f`.
+- Next: confirm the container's current address and fix `base_url` if it's still wrong. The ErsatzTV guide sync item is still open.

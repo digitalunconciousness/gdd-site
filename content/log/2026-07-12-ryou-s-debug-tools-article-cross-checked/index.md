@@ -14,5 +14,4 @@ draft = false
 - The gameplay mode byte is 0x20F061, and stage select survives as mode 8 in stock IC17 code that the conversion patch doesn't touch. Setting it brings up the stage select, so a late stage can be loaded directly, cutting a crash repro to about 5 minutes instead of a full playthrough. The unused mode-8 input check sits at 0x1459.
 - The mode architecture (cutscenes and the end-of-stage tally are sub-modes off 0x20F061) makes a mode handler the likely R10 caller.
 - Gap: nothing in the article on the IC8 bytecode VM, token 0x84, or its dispatchers.
-- DECIDED: none recorded.
-- NEXT: stage select as the fast path for the capture run, with the mode byte logged alongside the crash breakpoint.
+- Next: stage select as the fast path for the capture run, with the mode byte logged alongside the crash breakpoint.

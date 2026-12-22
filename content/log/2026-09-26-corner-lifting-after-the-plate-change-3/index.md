@@ -9,7 +9,7 @@ reconstructed = true
 draft = false
 +++
 *Reconstructed 2026-12-13 from the "Bottom right corner adhesion issue" chat. The outcome wasn't recorded.*
-- SYMPTOM: one corner of the part lifts in the first layers, wherever it sits on the bed. The plate cover had just been
+- Symptom: one corner of the part lifts in the first layers, wherever it sits on the bed. The plate cover had just been
   replaced and the levelling knobs tightened; the mesh was about a month old.
 - Read: a fault that follows the part's corner points at cooling or drafts, not levelling. The new plate still
   invalidates the old mesh.

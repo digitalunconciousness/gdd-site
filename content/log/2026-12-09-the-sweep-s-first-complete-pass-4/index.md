@@ -14,7 +14,7 @@ reconstructed = false
 - The Pi's own check the same night: nothing failed, the web server and the logger running, the disk and logic jobs ready,
   and the installed files matching its checkout, which has everything up to #112 (the commits after it are docs). So WRITES
   and RECORDS went in with the sweep's install.
-- The owner's FORMAT and RESTORE hardware test of 2026-12-08 passed (the Pi's audit). The RESTORE wrote the donor's whole
+- My FORMAT and RESTORE hardware test of 2026-12-08 passed (the Pi's audit). The RESTORE wrote the donor's whole
   80 GB and read it back twice, done at 23:32 UTC; the drive has its own partitions again (ext4 and swap), WRITES lists it
   verified, and there were no USB errors. It is the second real RESTORE (the first, 2026-11-16). The audit counts the FORMAT
   as done too, the first on a real drive; its line (the filesystem, and whether the Pi read the new partition table by

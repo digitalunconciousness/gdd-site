@@ -15,5 +15,4 @@ draft = true
 - Swapped the rows at the screw terminals on both sides (bottom row to SW4-6, top row to SW1-3).
 - After the swap, P2 read 1 = 0 and 4, 2 = 1, 3 = 5, 4 = 3, 5 = 2, 6 = 0 and 4. Buttons 1 and 6 were bridged where their wires land on 2SW3 and 2SW4, which sit next to each other on the strip. Separated them, and jstest looked right after that.
 - After the rewire, ES wouldn't confirm into a game because the wizard's mapping was from the old wiring. The fix at the time was to redo the wizard, with a USB keyboard to drive the menus.
-- DECIDED: none recorded.
-- NEXT: redo the ES wizard.
+- Next: redo the ES wizard.

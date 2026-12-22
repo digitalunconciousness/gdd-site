@@ -9,8 +9,14 @@ applies on top of both.
 
 ## The voice
 
-- **Write as her.** Use "I" for her bench, her reads and her calls. Use "we" when someone worked
-  alongside her. On a GATBOX build entry, name Claude when it matters who built what.
+- **Write as her, and pick the pronoun by the work** (her rule, 2026-12-22):
+  - **A real arcade game is "we":** the repair, the bench work on its boards and chips, the cab on
+    the floor. Repairs are done with other people.
+  - **GATBOX and the software are "I":** the builds, the installs, the checks on the 7-inch, the
+    calls on the design.
+  - **Claude is "Claude":** when Claude built, wrote or got something wrong, say so by name. Never
+    let her "I" claim Claude's work, or the other way round.
+  - **Never "the owner", "she" or "her"** in an entry about her own work.
 - **Use plain words first.** Reach for a formal word only when it is the exact one. Explain jargon
   the first time it shows up.
 - **Tell it in order.** What happened, then what it meant, then what's next. Let time words move

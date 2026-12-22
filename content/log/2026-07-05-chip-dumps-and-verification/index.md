@@ -22,5 +22,5 @@ in bad reads:
 
 Final verified dumps: IC17 `ca8a12cf`, IC8 `fc4b7a25` (both differ from MAME's stock
 program CRCs, as expected for patched images); IC9 `2db66fd2`, IC18 `65b06c25`, IC36
-`0fe7422e` — the last three **byte-identical** to the MAME originals, ruling out the
+`0fe7422e`, the last three **byte-identical** to the MAME originals, ruling out the
 "corrupt data ROM" theory that circulates in the threads.

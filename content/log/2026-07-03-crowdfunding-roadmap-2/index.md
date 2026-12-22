@@ -13,8 +13,8 @@ draft = false
   the hardware pipeline. Got a phased roadmap: product definition, design for manufacturing, PCBA and enclosure
   sourcing, 2026 tariffs and landed cost, the RAM shortage's effect on Pi 5 prices, certification, audience, platform,
   campaign, fulfilment.
-- DECIDED: **Crowd Supply** over Kickstarter (open-hardware focus, fulfilment through Mouser, campaign mentoring).
-- DECIDED: the product is **the deck itself**, not a bundle with third-party instruments. The internal mains subsystem
+- Decided: **Crowd Supply** over Kickstarter (open-hardware focus, fulfilment through Mouser, campaign mentoring).
+- Decided: the product is **the deck itself**, not a bundle with third-party instruments. The internal mains subsystem
   (contactor, dim-bulb tester, arcade PSU) moves outside for a **Campaign Edition**, so certification is tractable.
-- NEXT: a COGS and funding-goal spreadsheet and a Campaign Edition spec sheet (the spreadsheet is still on the
+- Next: a COGS and funding-goal spreadsheet and a Campaign Edition spec sheet (the spreadsheet is still on the
   engineering queue).

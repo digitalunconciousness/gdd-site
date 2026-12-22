@@ -18,7 +18,7 @@ reconstructed = false
   turn to `sigrok` / `fx2lafw`. 8 to 24 MHz for 250 ms, 1 s and 2 s each came back with every sample, twice, with the logger
   running, so a capture can be up to 48 M samples. sigrok-cli reads and decodes captures inside gatbox-web's sandbox; only
   GLib's complaint about a missing home needed a `HOME`.
-- The owner's answers: no MEGA4 arming (the analyzer is always powered; arming it through the MEGA4 would be its own
+- My answers: no MEGA4 arming (the analyzer is always powered; arming it through the MEGA4 would be its own
   change, like the T48's POWER CYCLE); keep the laptop tool, sharing the code; captures from the phone are fine; sigrok
   loading its firmware into the analyzer is not a hardware write (one line in rule 6); edits to a capture go through the
   job, so gatbox-web only reads the archive; and a ninth tab, LOGIC, with LOGIC inside DUMP as the fallback.
@@ -30,5 +30,5 @@ reconstructed = false
 - Nine tabs at 56 px did not fit under the header on the 7″ (516 px), so the nav now runs the full height beside it.
 - The laptop tool is now `tools/gatbox-logic-desk`: the same tab and job on a laptop, serving the checkout's own files,
   with a test that fails when it drifts from gatbox-web.
-- Next: the owner's OK on the system-config diff, the install, a first capture on the 7″, and importing the 12-06 T2
+- Next: my OK on the system-config diff, the install, a first capture on the 7″, and importing the 12-06 T2
   captures from the laptop.

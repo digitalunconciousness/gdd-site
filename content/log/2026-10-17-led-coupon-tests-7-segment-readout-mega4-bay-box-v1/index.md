@@ -16,8 +16,8 @@ reconstructed = false
 
 ### 7-segment readout (Adafruit #878), calipers
 Face 50.21 × 18.97, depth 14.08 assembled, backpack 26.69 × 18.97.
-- First placed on the garage front (jog moved up). **Superseded the same day:** no jog wheel bought, and the owner
-  wants it on the core. The core's 78 strip is restacked instead.
+- First placed on the garage front (jog moved up). **Superseded the same day:** no jog wheel bought, and I
+  want it on the core. The core's 78 strip is restacked instead.
 - **Core front, bottom to top:** grooves | bargraph z 41 | readout z 60 | pips z 74 | parting line. Stack centre
   line x 130.36 (5 left of the strip centre). **Thumb notch moves to x 164** (base and lid).
 - **Pips are one row at z 74 on every module** (core LOG/NET/ALM at 17 pitch, garage PWR/VID, scanner SCAN/MACH).
@@ -48,7 +48,7 @@ Face 50.21 × 18.97, depth 14.08 assembled, backpack 26.69 × 18.97.
 - Under the tray in front of the Pi is still free: about 78 × 88 × 26.
 
 ### Box v1: "a box now" (no e-ink, no MEGA4, no arming buttons yet)
-The owner wants the pile of wires in a box with what she owns now: Pi 5, UT61E + D02 + PL-2303 brick, 7" (C) in the lid,
+I want the pile of wires in a box with what I own now: Pi 5, UT61E + D02 + PL-2303 brick, 7" (C) in the lid,
 **EY-H2 scanner**, **T48**. Front: **LED-ready holes** (all light openings cut, left empty). Heater stays as is for
 now: low-and-slow PETG (228 °C, 5 mm³/s max volumetric, fan 15-35 %).
 - New `gatbox-core-v1.scad` (print geometry on the Monolith blockout + rev d hinge/snap from mule-3):

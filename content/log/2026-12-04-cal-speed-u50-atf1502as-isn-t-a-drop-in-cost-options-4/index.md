@@ -13,5 +13,5 @@ draft = true
 - No public dump of the A-21859 found on Dec 4. Still none found on 2026-12-14.
 - Costs found Dec 4: ATF1502AS-10JU44 about $3.36 each; Microchip ATDH1150USB JTAG cable $92.89 at DigiKey, plus a reader for the original. No standalone A-21859 for sale. Working Seattle boards: Blitz 2000 Gold with CF listed at $300, dropped to $250 before it sold; Blitz with SSD $449.95 on eBay; Blitz 99 with its drive $275.
 - The spare A-22139 (200 MHz) is wanted by Vapor TRX, Hyperdrive and Mace owners, so it's trade bait.
-- DECIDED: none recorded. Claude's suggestion was to trade the A-22139 for an A-21859, then a dead Blitz or CarnEvil board if nobody bites in a week or two.
-- NEXT: post a want-to-trade. No result recorded.
+- Nothing decided on record. Claude's suggestion was to trade the A-22139 for an A-21859, then a dead Blitz or CarnEvil board if nobody bites in a week or two.
+- Next: post a want-to-trade. No result recorded.

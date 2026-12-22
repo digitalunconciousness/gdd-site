@@ -15,5 +15,5 @@ draft = true
 - Corrects 2026-09-22: the gun inputs are pins 3-6, and pin 7 is analog ground, not an input.
 - Corrects 2026-12-06: with /CS grounded and /RD resting low, U2 drives its data pins nearly all the time, so the 2026-12-04 meter result stands. The result byte isn't changing.
 - Expected /INTR to look flat because /RD low holds it reset. Wrong; see 2026-12-09.
-- DECIDED: clip map CH0 /CS pin 2, CH1 /WR pin 19, CH2 /RD pin 1, CH3 /INTR pin 18, CH4 D7 pin 9, CH5/CH6 ADA0/ADA1 (U64 pins 16/17 or P3 pins 4/3), ground pin 10.
-- NEXT: capture. There's room for only one to four hooks on U2 at a time.
+- Decided: clip map CH0 /CS pin 2, CH1 /WR pin 19, CH2 /RD pin 1, CH3 /INTR pin 18, CH4 D7 pin 9, CH5/CH6 ADA0/ADA1 (U64 pins 16/17 or P3 pins 4/3), ground pin 10.
+- Next: capture. There's room for only one to four hooks on U2 at a time.

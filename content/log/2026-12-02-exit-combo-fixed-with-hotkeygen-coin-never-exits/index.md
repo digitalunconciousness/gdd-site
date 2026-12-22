@@ -14,6 +14,6 @@ draft = true
 - Verified: replaying raw I-PAC2 keys into Old-Towers (RetroArch), a 70 ms Esc exits; hold P1 Start + press P2 Start exits on the real buttons; it still works after a reboot (exited a C64 game).
 - After changing these files: `hotkeygen --default-context` with no game running, or reboot.
 - es_input.cfg still has hotkey = coin, so RetroArch gets `input_enable_hotkey_btn = "6"` with nothing else bound to it.
-- I did not recheck the 100 ms behavior against the current hotkeygen source.
-- DECIDED: customers exit with hold P1 Start + press P2 Start. Coins are paid tokens, so coin is never part of an exit combo, and all P1 coin shortcuts are off.
-- NEXT: with MAME/FBNeo ROMs on, test the exit combo, and test that a token adds a credit while other buttons are held. No result recorded.
+- We didn't recheck the 100 ms behavior against the current hotkeygen source.
+- Decided: customers exit with hold P1 Start + press P2 Start. Coins are paid tokens, so coin is never part of an exit combo, and all P1 coin shortcuts are off.
+- Next: with MAME/FBNeo ROMs on, test the exit combo, and test that a token adds a credit while other buttons are held. No result recorded.

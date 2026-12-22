@@ -13,5 +13,5 @@ draft = true
 - The repo had no remote yet. My Forgejo was down, so the plan is a private GitHub repo now, after grepping the full history for secrets, with Forgejo added later as a second push URL.
 - ROM check on the cab: /userdata/roms/fbneo held only _info.txt; /userdata/roms/mame held _info.txt and a mame2003 folder. Batocera's own source ships an empty mame2003 folder skeleton (cfg, hi, nvram and others; checked 2026-12-14), so that folder alone doesn't mean ROMs are present.
 - Stopgap for the token test: Super Tank from the MAME team's free downloads. Its license is non-commercial, so it's a bench test only and has to come off before the cab goes into service.
-- DECIDED: private GitHub remote first, Forgejo later.
-- NEXT: push; Super Tank test. No result recorded.
+- Decided: private GitHub remote first, Forgejo later.
+- Next: push; Super Tank test. No result recorded.

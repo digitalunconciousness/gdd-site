@@ -16,4 +16,4 @@ draft = false
   power-on / lid-open / screen-boot clip, both 1920×1080 at 29.97 fps, fonts bundled under the OFL.
 - Added: the Chromium command for a 1024×600 dashboard capture, OBS on KDE Wayland, text-card copy, a synthwave music
   shortlist with each source's licence rules, and tested ffmpeg commands for the XL1 footage.
-- OPEN: whether the XL1 goes into the Hauppauge by S-Video or composite.
+- Still open: whether the XL1 goes into the Hauppauge by S-Video or composite.

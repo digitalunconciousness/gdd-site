@@ -14,5 +14,5 @@ draft = false
 - It works on the Pro plan as a local Claude Code skill: a SKILL.md plus 41 stdlib Python scripts around ffmpeg and
   ffprobe, with a one-command Reels render from a clip and a cue file. The scripts and installer were read for network
   calls and shell use first.
-- DECIDED: the skill, not its MCP server (about 19k tokens of tool definitions per session). Captions need whisper.cpp
+- Decided: the skill, not its MCP server (about 19k tokens of tool definitions per session). Captions need whisper.cpp
   and a model.

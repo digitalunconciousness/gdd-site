@@ -10,7 +10,7 @@ draft = false
 +++
 *Reconstructed 2026-12-13 from the "Getting started with Raspberry Pi 5 project" chat.*
 - Arrived: Raspberry Pi 5 4GB, UNI-T UT61E, USB barcode/QR scanner.
-- FIXED: the starter guide said the Pi 5's GPIO is 5V-tolerant. No Pi is; all GPIO is 3.3V. The ignition-key aux input
+- Fixed: the starter guide said the Pi 5's GPIO is 5V-tolerant. No Pi is; all GPIO is 3.3V. The ignition-key aux input
   needs a divider, opto or level shifter.
 - New: `catbox-pi5-bringup.md` runbook and `catbox-scan.py` (QR → roster lookup, checked against the real roster: names
   slugified, no collisions across 95 machines).

@@ -8,16 +8,16 @@ imported = true
 reconstructed = false
 +++
 - Owner: "OK as written". Spec `docs/plans/2026-11-04-phase-d-archive.md`; branch `phase-d-archive`, stacked on
-  `phase-b-library`. Built D1 (the server), D2 (its pages), D3 (the deck's sync) and D4 (the 7"). D1 to D3 go to her as a unit,
-  with a dry run on her real library; D4 followed on her go.
+  `phase-b-library`. Built D1 (the server), D2 (its pages), D3 (the deck's sync) and D4 (the 7"). D1 to D3 come to me as a unit,
+  with a dry run on my real library; D4 followed on my go.
 - The archive is a stdlib server in its own container, running the deck's own `library.py` over a content-addressed file
   store. It speaks the library protocol (changes, records, digest) and phase C's file calls. Tokens are hashed, one for
   the deck and one read-only token per app, which sees only its games, reads manuals and is never given a ROM image.
   Two listeners: the tunnel one (localhost) takes people through Cloudflare Access, the private one (optional) takes
   reader tokens and nothing else. It never calls out, and its log holds no query and no token.
-- Her partner's pages, phone-first: games and search, a game with its manuals, limits, facts, MAME set, ROM list and
+- My partner's pages, phone-first: games and search, a game with its manuals, limits, facts, MAME set, ROM list and
   dumped images; a PDF viewer; upload; add a game (the key shown before saving); edit a game, a document, a fact, a
-  limit. A limit he adds arrives unconfirmed and stays so until she confirms it on the 7". A save made against an old
+  limit. A limit my partner adds arrives unconfirmed and stays so until I confirm it on the 7". A save made against an old
   revision shows both versions and keeps what he typed.
 - A fact I got wrong in the design and corrected: Cloudflare's current documentation names `Cf-Access-Jwt-Assertion` as
   the header Access sends and names no email header. The archive reads the JWT's `email` claim and does not verify the
@@ -41,14 +41,14 @@ reconstructed = false
   writes (the fix keeps each library's newest cursor at the end of a run and compares it at the start).
 - D4. LIBRARY → CONFLICTS on the 7": each kept conflict as BEFORE / THIS DECK / THE ARCHIVE with the differing fields lit,
   KEEP either, or EDIT the deck's version first (games). A choice is a note the sync applies on its next run only if both
-  sides are still what she saw, judged on that run's own plan (so an EDITed game is judged as edited). A CONFLICT badge on
+  sides are still what I saw, judged on that run's own plan (so an EDITed game is judged as edited). A CONFLICT badge on
   the game and in the list, and SYSTEM's Library tile says how the sync went, what is waiting, the conflicts and whether
   the two libraries are identical. Every dump image goes up as a file. Games added after the seed get their ROM list from a
   small job over MAME's own driver list (hashes only, no network), asked for through a spool like FIND A MANUAL.
 - Things worth knowing: the dashboard test needs matplotlib, absent here, so it ran in a venv; its first runs hung because
   every `open` leaves a tab with a live feed (Chromium allows six connections a host), so the CONFLICTS cases run in a fresh
   browser; a stale sheet was clicked by one wait until each wait named its sheet by title.
-- Not done: D5 to D7 (the apps' read-only copies, the vendored read-side contract, docs). Not installed anywhere. Her steps are `archive/RUNBOOK.md` (Proxmox, Cloudflare, tokens) and, on the deck, the install
+- Not done: D5 to D7 (the apps' read-only copies, the vendored read-side contract, docs). Not installed anywhere. My steps are `archive/RUNBOOK.md` (Proxmox, Cloudflare, tokens) and, on the deck, the install
   diff in BRINGUP.md (D3: the manifest files, one tmpfiles line, two lines in `gatbox-sync.service`; D4: a group, a spool, two
   lines in `gatbox-web.service` and two new units).
-- Owner, next: read the install diffs and, when she wants it, the dry run on her real library.
+- Next for me: read the install diffs and, when I want it, do the dry run on my real library.

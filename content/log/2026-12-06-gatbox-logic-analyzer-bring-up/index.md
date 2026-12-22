@@ -14,5 +14,5 @@ draft = true
 - An unconnected input reads HIGH on this analyzer.
 - T2 capture plan adjusted: the gatbox-logic ADC0844 preset expects /CS on CH0, /WR on CH1 and lines that rest HIGH. On T2 /CS is tied to ground (solid LOW is normal) and the meter says /WR and /RD rest LOW at the chip, so read the raw waveform before the verdicts.
 - Also revised the 2026-12-04 meter result: data pins that don't change don't prove U2 is dead if its outputs are off most of the time. Reversed on 2026-12-07.
-- DECIDED: 24 MHz, 250 ms per capture (12 MHz if 24 errors), one gun hard left then hard right, on the Calibrate Guns screen.
-- NEXT: confirm U2's pinout before clipping.
+- Decided: 24 MHz, 250 ms per capture (12 MHz if 24 errors), one gun hard left then hard right, on the Calibrate Guns screen.
+- Next: confirm U2's pinout before clipping.

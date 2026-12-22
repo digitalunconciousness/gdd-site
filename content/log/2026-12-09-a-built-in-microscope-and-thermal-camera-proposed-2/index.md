@@ -9,7 +9,7 @@ reconstructed = true
 draft = false
 +++
 *Reconstructed 2026-12-13 from the "Microscope and thermal camera feasibility" chat. No decision recorded.*
-- Wanted: her own, not an off-the-shelf unit. Feasible: a bare FLIR Lepton 3.5 (160 × 120) on SPI1 for thermal, and a
+- Wanted: my own, not an off-the-shelf unit. Feasible: a bare FLIR Lepton 3.5 (160 × 120) on SPI1 for thermal, and a
   Raspberry Pi HQ camera with a C-mount zoom lens on the second CSI port for the microscope. The HDMI screen leaves both
   camera ports free.
 - Rejected: Tiny1-C (USB, saves nothing), MLX90640 (too coarse).
