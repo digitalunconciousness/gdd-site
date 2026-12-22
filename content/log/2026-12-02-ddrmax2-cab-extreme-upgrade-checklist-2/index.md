@@ -17,5 +17,4 @@ draft = true
 - Rollback: keep the MAX2 disc and cassette together.
 - Other mods looked at: PC conversion with ITGmania (MiniMaid no longer made, used about $600; J-PAC or GHETT.io boards work), FSR pad sensors, CRT to LCD (test input lag). DDR World doesn't support CRT cabs. Full fan song packs are copies of Konami's music, which is a legal risk on a paying floor.
 - The cab's screen showed BOOT CHECK in the photo. If it ever hangs there, check the drive first.
-- DECIDED: none recorded.
-- NEXT: open the 573 and photograph the BIOS label, the drive and the RTC chip to see what's missing.
+- Next: open the 573 and photograph the BIOS label, the drive and the RTC chip to see what's missing.

@@ -10,11 +10,11 @@ reconstructed = false
 - What started it: box v1's screen broke away from the lid at the carrier studs. The Pi's top USB 3 port is broken, so the
   MEGA4 and the hub HAT have to live inside the box. A pile of cords needs a home on the box. Lighting is coming. The scanner
   pod should slide on without screws.
-- The owner's calls:
+- My calls:
   - Pods drop onto **vertical dovetails**. This replaces the 2026-10-23 Picatinny rails.
   - Cords live in a **cord pod** (right) and a **drawer** under the core.
   - Homes for the power bricks, USB + HDMI cables, the analyzer and its hooks, the 4 TB store, the T48, and maybe the dock.
-  - She thinks the MEGA4 has 3 ports on a long edge and 1 on a short edge (photo to confirm).
+  - I think the MEGA4 has 3 ports on a long edge and 1 on a short edge (photo to confirm).
 - Approach ("v1.5"): keep the box v1 base, which didn't fail. Add a 36 mm plinth under it (drawer, front panel with ARM / MARK
   and a front USB-A, MEGA4 + HAT stacked in a hub bay, the 4 TB store, rear I/O), bolt-on dovetail rails, a taller scanner
   pod, a cord pod with the umbilical trench and the Pi-window recess, and a rear hood over the Pi's USB window that braces
@@ -34,18 +34,18 @@ reconstructed = false
   lid break, and after that the plinth as print geometry.
 
 ### Same day, afternoon: the MEGA4 and the HAT
-- The owner's photo settles the MEGA4: 3 ports on one long edge, 1 on a short edge, the upstream plug on the other short edge
+- My photo settles the MEGA4: 3 ports on one long edge, 1 on a short edge, the upstream plug on the other short edge
   beside the 3-port corner, USB-C on the opposite long edge.
 - MEGA4 in the plinth: back-left, long axis front to back, **upside down** on four 10 mm bosses. Its 3 ports face the
   store (4 TB store, front USB-A, rear USB 3 jack for the dock), the upstream goes out the back into a plinth-level wing of
   the hood, the USB-C takes a right-angle cable, and the 4th port faces the drawer (blocked). chk_m4 is empty. The optional
   floor screw moved from (100, 176) to (100, 188): it hit the rear plug.
-- The owner asked about putting the HAT on the Pi's GPIO. Proposed instead: the v1 cavity's back, the hub bay box v1 already
+- I asked about putting the HAT on the Pi's GPIO. Proposed instead: the v1 cavity's back, the hub bay box v1 already
   has. Outside ports and the upstream go through v1's 3-opening mouth, the T48 comes in through the divider pass-through, and
   the PL-2303 is in the same cavity. On the Pi it would need a riser of about 16–19 mm over the Active Cooler, would cover
   half the cooler and push the tray and the T48 up about 10, and would share the header with the lighthub's ribbon.
   chk_hat (vs everything v1 printed in the cavity, the D02 head, the brick and the coil) is empty; 2 mm taller hits the
   head.
 - The dock moves to the MEGA4, so imaging is no longer capped by USB 2. There's no spare port with everything plugged in.
-- Waiting on: The owner's call on the HAT, a top-down HAT photo (which edges have its ports, where its underside micro-USB
+- Waiting on: my call on the HAT, a top-down HAT photo (which edges have its ports, where its underside micro-USB
   is, whether the header passes the pins through), and calipers on the MEGA4's port centres before the plinth prints.

@@ -13,5 +13,5 @@ draft = true
 - The cab-side part also checks which MAME version v44 ships, whether the cab has Java (that decides where hi2txt runs), and how v44 stores custom collections and hides systems.
 - Checked 2026-12-14 in Batocera 44's build files: standalone MAME 0.289 (GroovyMAME gm0289) and libretro MAME 0.289 (lrmame0289). A non-merged set needs to match that version.
 - Later, at home or on a fast connection: the ROM library from the homelab (current non-merged MAME matching v44, plus FBNeo), ScreenScraper video for a curated set of games, and a check that .hi files save in current MAME. At the bar: the scoreboard Pi and Postgres, Enforce Security plus an SSH key recheck, and kiosk lockdown last.
-- DECIDED: get through items 1 to 6 starting that day, cab-side work first and the rest at home, then deploy on Friday 2026-12-04.
-- NEXT: the cab-side part. No result recorded for any of it, or for Friday's deploy.
+- Decided: get through items 1 to 6 starting that day, cab-side work first and the rest at home, then deploy on Friday 2026-12-04.
+- Next: the cab-side part. No result recorded for any of it, or for Friday's deploy.

@@ -14,5 +14,4 @@ draft = true
 - User services go in /userdata/system/services/ (it didn't exist yet; names may use letters, digits and underscores). `batocera-services enable|disable|start|stop|restart|status|list`; S99userservices starts enabled ones at boot. None were enabled.
 - Restarting ES: `batocera-es-swissknife --restart` worked (it kills ES and the emulationstation-standalone loop relaunches it, so ES doesn't get to save). A full X and ES restart is `/etc/init.d/S31emulationstation restart` (not run yet).
 - Running display tools from SSH needs `DISPLAY=:0 XAUTHORITY=/var/lib/.Xauthority`. Current mode 1600x1200.60.00; global.videomode, global.videooutput, global.ratio, global.bezel and es.resolution are all unset.
-- DECIDED: none recorded.
-- NEXT: panel config.
+- Next: panel config.

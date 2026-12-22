@@ -32,7 +32,7 @@ reconstructed = false
   read side on the bench only. It says nothing about cab power, heat or writes, and the cause of the GL crash is still
   open. The new card is written and verified but **not yet booted**.
 - **Not yet done:** the image, map and hash are only on the laptop (homelab rsync pending), and the original card still
-  needs labelling "ORIGINAL — DO NOT WRITE".
+  needs labelling "ORIGINAL: DO NOT WRITE".
 - **Deliverable.** `Arcade_Drive_Imaging_Procedure.pdf`, 9 pages: CF procedure (this job as the example), IDE drive to
   SSD (CarnEvil as the example), things to look for, a 17-row troubleshooting table, job records and a blank record.
   It reflects this log and the 11-02 job.

@@ -24,5 +24,5 @@ reconstructed = false
   - Pasting several lines at once garbled the by-id variable twice.
 - **The monitor** came back from its cap kit still needing a flyback, and maybe transistors. That's a separate job.
 - **Owner:** "This work flow needs to be integrated into gatbox." The design note
-  (`gatbox-disk-imaging-plan.md`) turns each snag above into a requirement. It's waiting on her OK and the §9
+  (`gatbox-disk-imaging-plan.md`) turns each snag above into a requirement. It's waiting on my OK and the §9
   decisions, including a change to hard rule 6.

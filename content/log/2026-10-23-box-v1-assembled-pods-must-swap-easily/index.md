@@ -12,10 +12,10 @@ reconstructed = false
 - Scanner pod attached with v1's stopgap: 2 × M2.5 × 8 from inside the pod into heat-sets in the core's left wall
   (y 100 z 20, y 180 z 24).
 
-### Requirement (the owner): pods are easily swappable
+### My requirement: pods are easily swappable
 - Pods were always meant to swap easily, with only the pods a job needs attached.
 - Screwing them through the side wall goes against that. **Fix it in the next revision.**
-- The owner recalls a Picatinny-rail-like system.
+- I remember something like a Picatinny rail.
 
 History:
 - Picatinny came up in the 2026-09-28 design-concepts chat. It was dropped there for a "metal spine" plus hook plus
@@ -31,7 +31,7 @@ Constraints any mount has to live with:
   hook pockets already leave 1.5 mm.
 - Pods keep the lid snap-tongue zone clear (y 22–42, z 68–95, 3 deep).
 
-**DECIDED (the owner, 2026-10-23): rails (option B).**
+**Decided (2026-10-23): rails (option B).**
 - Draw to the real MIL-STD-1913 profile, so printed and aluminium rails are interchangeable and the pods never change.
 - Print PETG rails to prove fit. Buy aluminium for keeps: a rail has to span the whole rig (250 now, 310 with the
   garage), which is past what the bed can print in one piece (about 210 straight, about 290 diagonal). Under the

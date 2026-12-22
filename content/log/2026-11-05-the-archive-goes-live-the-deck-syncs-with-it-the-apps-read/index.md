@@ -33,7 +33,7 @@ reconstructed = false
   Access did not cover that path. That mattered: the archive reads the identity from `Cf-Access-Jwt-Assertion` without
   verifying a signature, so a header made up by anyone would have been believed. It was noticed because the pages said
   "Not signed in" to a browser that had worked earlier. Recreating the application closed it, and a forged header now
-  gets the 302. The RUNBOOK has the two checks and the forged-header test. The owner chose not to add signature
+  gets the 302. The RUNBOOK has the two checks and the forged-header test. I chose not to add signature
   verification to the archive.
 - What the apps do, which the apps' own pages did not make obvious: a pull asks the archive only for the games its
   machines or assets name. With none named it makes no request, so `changed=0 … ok=True` proved nothing about the
@@ -43,9 +43,9 @@ reconstructed = false
   Also, `deploy.sh` reads the env file as a shell script: cabcrawl stops in its preflight with `&lt;token>: command not
   found`, and the tracker says "can't reach the database" with an `export: not a valid identifier` line above it, when the
   token landed on a line of its own. Notes are in each app's RUNBOOK.
-- Two wrong diagnostics of mine, for the record. I read an empty first page of the feed as "the archive has no such game"
+- Two wrong diagnostics of Claude's, for the record. It read an empty first page of the feed as "the archive has no such game"
   from a request with `limit=3`; the feed filters by game after it takes a page, so a small limit can return nothing with
-  `more` true. The RUNBOOK's walker follows every page. And I gave a `read -rs` prompt without saying it waits silently
+  `more` true. The RUNBOOK's walker follows every page. And it gave a `read -rs` prompt without saying it waits silently
   for the paste, which looked like a hang.
 - Disk imaging, branch `disk-imaging`, merged into main. Main had moved by phases B, C and D; five files conflicted and
   each was resolved by keeping both sides. Two things git could not see: both branches had added a function called
@@ -53,7 +53,7 @@ reconstructed = false
   DISK one is `diskImagesCard`, and the dashboard test now fails on a repeated function name); and the dashboard test
   stalled at exactly six connections to one host, the browser's limit, because every tab it opens keeps a live stream
   (the 11-04 entry hit the same thing). The harness gained `close_others()`, called once after the DISK section.
-  `test-dash` passes 195, `test-disk` 93. Hard rule 6 now names the disk write next to the T48 burn (the owner's decision
+  `test-dash` passes 195, `test-disk` 93. Hard rule 6 now names the disk write next to the T48 burn (my decision
   of 2026-11-02). Merging installs nothing on the Pi beyond two Python modules; the CLI and the units wait for Task 4.
 - Not done: Task 0 (the read-only script for the Pi, in stages: the dock empty, the 4 TB drive in, a donor drive on the
   dock), Task 3 (the MAME check on an image, which waits for Task 0's `chdman` output) and Task 4 (the install diff:

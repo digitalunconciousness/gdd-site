@@ -16,5 +16,3 @@ draft = true
 - MAME debugger plus Lua: named as the most accessible path. Force stuck-at-0 or stuck-at-1 on data lines without recompiling (example given: a bad LS245 bus transceiver).
 - MiSTer Centipede core (Verilog): could approximate gate-level faults by editing the HDL. Visual6502: transistor-level, but stops at the CPU die.
 - Finding: nothing does this off the shelf for a CPU board. It would be a new project built on MAME, Lua and possibly MiSTer.
-- DECIDED: none recorded.
-- NEXT: none recorded.

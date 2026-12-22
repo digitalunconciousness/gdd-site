@@ -32,9 +32,9 @@ added on 2026-04-30 and 2026-05-01, so the history can't date each phase.*
   | 11 | Interactive technician workflow | planned |
   | 12 | Physical prototype and parts plan | planned |
 
-- CAVEAT: the wiki marks phase 9 complete, but a later commit says the desktop app wasn't showing MAME's output. A run
+- Caveat: the wiki marks phase 9 complete, but a later commit says the desktop app wasn't showing MAME's output. A run
   from a fresh checkout, with its record kept, comes before any page or post points people at a release.
 - Today (PR #1): MAME pinned to `mame0289` and named in every release; home paths and the personal author line out of
   the tracked files; build output and saved CI runs no longer tracked.
-- NEXT: the newer MAME plugin the app talks to (it exists only locally), the privacy check and a licence, and a recorded
+- Next: the newer MAME plugin the app talks to (it exists only locally), the privacy check and a licence, and a recorded
   run.

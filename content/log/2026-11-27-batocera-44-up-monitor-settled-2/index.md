@@ -15,5 +15,5 @@ draft = true
 - Checked 2026-12-14: Batocera 44 (released 2026-11-17 per the release notes) is still the newest release, and the newest release tag in Batocera's repo is batocera-44.
 - Set up Claude Code on the laptop for the config work: an SSH alias for the cab with connection multiplexing, a private git repo for the cab's config (cab/ mirrors /userdata paths, plus notes/ and scripts/), the ask-first permission mode, and a phased prompt (survey, repo scaffolding, control panel, restore runbook).
 - The chat doesn't time-stamp the Claude Code setup. It came right after this in the same chat and before the 2026-11-30 survey, so I've kept it under this date.
-- DECIDED: keep the cab's own 4:3 monitor.
-- NEXT: run the survey and rebuild the panel config from the repo.
+- Decided: keep the cab's own 4:3 monitor.
+- Next: run the survey and rebuild the panel config from the repo.

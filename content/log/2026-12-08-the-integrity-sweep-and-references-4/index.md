@@ -7,10 +7,10 @@ repairs = []
 imported = true
 reconstructed = false
 +++
-- The owner's next two picks, taken together: an image integrity sweep and a test-fixture library. A reference image is only
+- My next two picks, taken together: an image integrity sweep and a test-fixture library. A reference image is only
   worth checking a card against if its own bytes are still the ones read, so both re-read images against the SHA-256 kept
   when they were read. Design note: `docs/plans/2026-12-08-sweep-and-fixtures.md`.
-- Her answers: each image re-hashed once a week (the sweep looks every 4 hours and checks only what is due, so a store that is
+- My answers: each image re-hashed once a week (the sweep looks every 4 hours and checks only what is due, so a store that is
   often unplugged still gets checked); a damaged copy on the archive is sent again by the deck on its own when the deck's copy
   matched; CHECK AGAINST THE REFERENCES uses the FOR machine's references, all of them for NOT ARCADE; a reference needs no MAME
   CHECK; and a SWEEP NOW button on SYSTEM ("a sweep now button in the settings could be good").
@@ -34,5 +34,5 @@ reconstructed = false
 - The archive sweeps its copies the same way, a disk image that fails is moved aside and kept, and the deck sends it again or
   holds it and says why.
 - Built on `sweep-fixtures`, not installed. It needs system config (a user, a spool, three units, two lines in gatbox-web's
-  unit; two units on the archive), shown in the pull request; she OK'd it the same evening.
+  unit; two units on the archive), shown in the pull request; I OK'd it the same evening.
 - Next: the merge, the install on both sides, and a first SWEEP NOW on the 7″.

@@ -19,5 +19,4 @@ draft = true
 - 9 tables owned by the app role: ersatz_channels, ersatz_programs, users, media_requests, media_request_history, jellyfin_account_requests, _sqlx_migrations, tapehouse_jellyfin_items, vhs_tapes.
 - How the 18 ended up owned by `postgres` isn't recorded. The chat guessed a manual migration run or a restore done as `postgres`.
 - The date comes from the journal timestamps later in the same chat (03:01 UTC on 2026-04-28). The chat itself shows a last update of 2026-07-13.
-- DECIDED: none recorded.
-- NEXT: hand the 18 tables to the app role, restart, watch the journal.
+- Next: hand the 18 tables to the app role, restart, watch the journal.

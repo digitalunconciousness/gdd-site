@@ -7,10 +7,10 @@ repairs = []
 imported = true
 reconstructed = false
 +++
-- The owner's next two picks, taken together: an audit log of every hardware write, and a printable record for every
+- My next two picks, taken together: an audit log of every hardware write, and a printable record for every
   procedure. They share their data: each line of the log is a job, and each job's record is the page that gets printed.
   Design note: `docs/plans/2026-12-08-write-log-and-records.md`.
-- Her answers: WRITES goes under SYSTEM (a tenth tab won't fit beside the nine at 56 px); reads (dumps, disk READs and
+- My answers: WRITES goes under SYSTEM (a tenth tab won't fit beside the nine at 56 px); reads (dumps, disk READs and
   IMPORTs) stay out of the log and keep their records on their own tabs; the session record's blanks are what was found, what
   was done and tech; and a phone reads WRITES and every record, since a phone is how a record gets printed.
 - WRITES is an index, not a new file: gatbox-web merges `burns.jsonl` (gatbox-dump's) and the store's `writes.jsonl`
@@ -23,5 +23,5 @@ reconstructed = false
   to write on. A WRITE's record links to the record of the image it put on the drive, while that image is still in the store.
 - Found on the way: the MACHINE fold's dump CHECK opened `undefined/<file>`. Fixed.
 - Built on `write-log`, not installed. No system config: three new Python files go in through the bootstrap.
-- Next: the owner's review and merge, the install, and a look at SYSTEM → WRITES on the 7″. The LOGIC first capture is
+- Next: my review and merge, the install, and a look at SYSTEM → WRITES on the 7″. The LOGIC first capture is
   still to come.
