@@ -1,8 +1,8 @@
 +++
 title = "SegaSonic the Hedgehog, IC17 part 2: reading the originals, burning the repair chips, and the one thing that nearly went wrong"
 date = 2026-12-17
-lastmod = 2026-12-17
-status = "diagnosed"
+lastmod = 2026-12-22
+status = "partial"
 depth = "full"
 from_memory = false
 owner_ok = true
@@ -16,7 +16,7 @@ chips = ["27C1024", "27C020"]
 safety = []
 symptom = "Freezes on the frame it was rendering after a failed or finished game. See part 1 for the cause."
 root_cause = "Conversion code never clears the cleared-levels counter at new game."
-fix = "Repaired IC17 (131072 bytes, SHA-256 `2850d4f23d0ade3104a7a82e3b412752f7d542f190e52816b4d42a54818c1a2b`, CRC32 `82B00210`) programmed onto a new AMD AM27C1024-150DC. IC9 re-burned onto a new AMD AM27C020-120DC because the original had a leg broken off. Status: **programmed and verified; not yet tested on the board.**"
+fix = "Repaired IC17 (131072 bytes, SHA-256 `2850d4f23d0ade3104a7a82e3b412752f7d542f190e52816b4d42a54818c1a2b`, CRC32 `82B00210`) programmed onto a new AMD AM27C1024-150DC. IC9 re-burned onto a new AMD AM27C020-120DC because the original had a leg broken off. Status: **programmed and verified; on Dec 21 the board ran with the repaired IC17 and a new game after the ending played normally. Full acceptance still to do.**"
 next_tech = "Read the original chip twice and check its hash against what you think is on the board before you burn anything. Don't trust a checklist written for the stock ROM set when your board runs a conversion."
 tools = ["XGecu T48", "minipro 0.7.4", "GATBOX (Raspberry Pi 5)", "MAME (pre-checks)"]
 related = ["repairs/segasonic-ic17-part-1-the-diagnosis"]
@@ -34,8 +34,24 @@ part = "original"
 note = "Stay original."
 +++
 
-**Status: new IC17 and IC9 chips are programmed, verified and read back on the bench. They have not been fitted or powered yet.**
+**Status: the board runs with the repaired IC17. A new game after the ending played normally on Dec 21. The full acceptance tests are still to do.**
 Part 1 was the diagnosis and the patch. This part is the physical phase, up to the moment before power. Part 3 is the board test.
+
+## Update, Dec 21: the first power-on
+
+We wired up the cab's power and turned it on.
+
+1. The game had sound but no picture.
+2. We put the original ROMs back in. Nothing changed, so the missing picture wasn't the new chips.
+3. We ran wires and found the screen sync wires weren't separated properly. Once they were, the game ran.
+4. We put the repaired IC17 back in and played through to the bad ending.
+5. The new game after that ending started and played normally. That's the path that froze before, so this is the first time the fix has worked on the real board.
+
+That's one pass, not acceptance. Still to do, from the plan at the end of this page: three cold power-ons, a full clear through the credits and name entry (we plan to try that on Dec 23), repeated successful and failed escapes without a reset, continues, and extended play. Part 3 goes up after that.
+
+For the next tech: if a board has sound and no picture after work on the cab, check the video wiring before you blame the chips you just changed. Swapping the original ROMs back in is a quick way to rule them out.
+
+The rest of this page is as written on Dec 17, before the board was powered.
 
 ## Reading the originals first
 

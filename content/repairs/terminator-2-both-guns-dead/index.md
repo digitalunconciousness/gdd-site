@@ -1,8 +1,8 @@
 +++
 title = "Terminator 2: both guns dead"
 date = 2026-12-09
-lastmod = 2026-12-18
-status = "waiting-parts"
+lastmod = 2026-12-22
+status = "partial"
 depth = "full"
 from_memory = false
 owner_ok = true
@@ -16,14 +16,14 @@ chips = ["ADC0844", "74HCT244", "74HCT14", "74ALS574", "74HC541"]
 safety = ["powered-board"]
 symptom = "Both guns died at the same moment. Both read X = 255, Y = 0."
 root_cause = "U2, the ADC0844 that reads all four gun pots, returns 0x00 on every channel. Suspected drink spill."
-fix = "Spill cleaned. New ADC0844CCN on order; U2 is socketed."
-next_tech = "Probe ground on U2 pin 10 (DGND), not AGND, and clean any spill before fitting the new chip."
+fix = "Spill cleaned. New National ADC0844CCN fitted in U2 (socketed) on Dec 21. Both guns track in calibration and a short play test went fine. Back on the floor for a public test; not called fixed until it holds up."
+next_tech = "Probe ground on U2 pin 10 (DGND), not AGND, clean any spill before fitting the new chip, and check both rows of pins are in the socket before power."
 tools = ["meter", "logic analyzer (gatbox-logic, 24 MHz)"]
 related = ["repairs/terminator-2-p2-gun-x-axis", "repairs/terminator-2-u95-boot-check"]
 [[parts]]
 ref = "U2"
 part = "ADC0844CCN"
-note = "Obsolete; DigiKey lists a Rochester Electronics substitute. Worth a spare."
+note = "Fitted Dec 21: a National ADC0844CCN. Obsolete; DigiKey lists a Rochester Electronics substitute. Worth a spare."
 [[sources]]
 title = "TI ADC0844/ADC0848 datasheet, SNAS523D (Rev. D, March 2013)"
 url = "https://www.ti.com/lit/gpn/adc0848"
@@ -59,7 +59,11 @@ MAME's T2 driver reverses both guns' X axes and leaves Y alone. A raw 0 on every
 ## Fix
 
 - Done: the spill cleaned.
-- Waiting: a new ADC0844CCN. When it arrives: power off, ground yourself (the datasheet warns of limited ESD protection), fit it with the notch matching the socket, run gun calibration from the test menu and check both guns track. Optional: a 4 MHz sweep capture on the data pins; the readings should rise and fall as each gun moves.
+- Done, Dec 21: a new National ADC0844CCN in U2. U2 is socketed, so it was a straight swap: power off, ground yourself (the datasheet warns of limited ESD protection), notch to the notch. One of our photos from the swap shows the chip's bottom row of pins sitting outside the socket, and we reseated it.
+- Done, Dec 21: we joined the start button's daisy-chained ground with a Wago connector.
+- Checked, Dec 21: gun calibration from the test menu, and both guns track. A short play test went fine.
+- Now: the cab is back on the floor for a public test, a few nights of players. This page will say how it held up.
+- Not done: the optional 4 MHz sweep capture on the data pins, where the readings should rise and fall as each gun moves.
 
 ## For the next tech
 
@@ -75,6 +79,7 @@ MAME's T2 driver reverses both guns' X axes and leaves Y alone. A raw 0 on every
 - Capture at 24 MHz for 250 to 500 ms for handshake timing, and 2 to 4 MHz for long gun sweeps. 2 s at 24 MHz overran the host.
 - gatbox-logic's ADC0844 preset assumes /CS on CH0, /WR on CH1 and lines that rest high. On this board, read the waveform, not the verdict.
 - The T2 probe checklist doc still says U2 isn't socketed. It is.
+- After a socketed swap, look at both rows of pins before power. One of ours sat outside the socket on the first try.
 - This board also carries lamp and coil voltages, so a liquid bridge near U2 can put more than 5 V on its pins. Clean a spill before the new chip goes in.
 
 ## The Dec 9 captures
