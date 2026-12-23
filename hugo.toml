@@ -37,7 +37,7 @@ mastodon = ""
 # tracker tag on any page. The script and its endpoint are served from this site's own address
 # (deploy/Caddyfile), so the CSP stays 'self'.
 [params.umami]
-websiteID = ""  # FILL IN: the website ID from Umami, once it is installed
+websiteID = "f634469d-7b34-404b-baa4-74a995567ce4"
 # GDD's public profiles: the follow links (footer, and the home page's intro) and the home page's
 # structured data (schema.org Organization, sameAs), so search engines can tie them to the site. Public
 # profile pages only: no invite links, and no host of our own other than the site's (the Mastodon
