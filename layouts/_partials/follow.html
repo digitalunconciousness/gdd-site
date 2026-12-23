@@ -1,10 +1,10 @@
-{{- /* Plain links to GDD's profiles (hugo.toml's profiles): no embed, no icon from another site. */ -}}
+{{- /* Plain links to GDD's profiles (hugo.toml's profiles, the Discord invite last): no embed, no icon from another site. */ -}}
 {{- with site.Params.profiles }}
 <div class="follow">
   <p id="follow-{{ $.Kind }}">Follow GDD</p>
   <ul aria-labelledby="follow-{{ $.Kind }}">
   {{- range . }}
-    <li><a href="{{ .url }}" rel="me">{{ .name }}</a></li>
+    <li><a href="{{ .url }}"{{ if not .invite }} rel="me"{{ end }}>{{ .name }}</a></li>
   {{- end }}
   </ul>
 </div>

@@ -162,6 +162,8 @@ class Profiles(unittest.TestCase):
     # host of our own, is refused here before it reaches the repository.
     HOSTS = {"www.youtube.com", "www.facebook.com", "www.instagram.com", "www.threads.com", "bsky.app",
              "www.tiktok.com"}
+    # An invite is a follow link, never a profile: only these hosts, and never in sameAs.
+    INVITE_HOSTS = {"discord.gg"}
 
     def profiles(self):
         import tomllib
@@ -178,7 +180,7 @@ class Profiles(unittest.TestCase):
                 self.assertTrue(p["name"])
                 parts = urlsplit(p["url"])
                 self.assertEqual(parts.scheme, "https")
-                self.assertIn(parts.hostname, self.HOSTS)
+                self.assertIn(parts.hostname, self.INVITE_HOSTS if p.get("invite") else self.HOSTS)
                 self.assertEqual((parts.query, parts.fragment), ("", ""))
 
     def test_where_the_partials_are_used(self):
@@ -201,7 +203,10 @@ class Profiles(unittest.TestCase):
         import tempfile
         import tomllib
         cfg = tomllib.loads((ROOT / "hugo.toml").read_text())
-        urls = [p["url"] for p in cfg["params"]["profiles"]]
+        profiles = cfg["params"]["profiles"]
+        urls = [p["url"] for p in profiles]
+        same = [p["url"] for p in profiles if not p.get("invite")]
+        self.assertLess(len(same), len(urls))  # the Discord invite is a follow link only
         with tempfile.TemporaryDirectory(prefix="gdd-profiles-") as out:
             subprocess.run([str(ROOT / ".bin" / "hugo"), "--source", str(ROOT), "--destination", out,
                             "--minify", "--quiet", "--noBuildLock"], check=True)
@@ -212,7 +217,7 @@ class Profiles(unittest.TestCase):
             self.assertEqual(org["@type"], "Organization")
             self.assertEqual(org["name"], "Greybard Diagnostic and Design")
             self.assertEqual(org["url"], cfg["baseURL"])
-            self.assertEqual(org["sameAs"], urls)
+            self.assertEqual(org["sameAs"], same)
             about = (pathlib.Path(out) / "about" / "index.html").read_text()
             self.assertNotIn("application/ld+json", about)
             for name, page in (("home", home), ("about", about)):

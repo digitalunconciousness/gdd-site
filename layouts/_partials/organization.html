@@ -8,6 +8,6 @@ script: the browser runs nothing, so the CSP is unchanged. The profiles are hugo
   "url" site.BaseURL
   "description" site.Params.description
 -}}
-{{- $same := slice }}{{ range site.Params.profiles }}{{ $same = $same | append .url }}{{ end -}}
+{{- $same := slice }}{{ range site.Params.profiles }}{{ if not .invite }}{{ $same = $same | append .url }}{{ end }}{{ end -}}
 {{- with $same }}{{ $org = merge $org (dict "sameAs" .) }}{{ end -}}
 <script type="application/ld+json">{{ $org | jsonify | safeJS }}</script>
