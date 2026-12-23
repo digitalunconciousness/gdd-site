@@ -47,6 +47,14 @@ class Tokens(unittest.TestCase):
                     self.assertGreaterEqual(contrast(HOUSE[f], HOUSE[b]), 4.5,
                                             f"{f} on {b} is {contrast(HOUSE[f], HOUSE[b]):.2f}:1")
 
+    def test_long_strings_wrap_inside_the_repair_box(self):
+        # A SHA-256 in a repair's Fix ran past the box on desktop (the owner, 2026-12-23): a grid
+        # column with a plain 1fr grows to its longest unbroken string.
+        self.assertRegex(CSS, r"\.facts \{[^}]*grid-template-columns: minmax\(0, 1fr\)")
+        self.assertIn("grid-template-columns: 17ch minmax(0, 1fr);", CSS)
+        self.assertRegex(CSS, r"\.facts dd \{[^}]*overflow-wrap: anywhere")
+        self.assertRegex(CSS, r":not\(pre\) > code \{[^}]*overflow-wrap: anywhere")
+
     def test_focus_is_never_removed(self):
         self.assertNotRegex(CSS, r"outline:\s*(none|0)\b")
         self.assertIn(":focus-visible", CSS)

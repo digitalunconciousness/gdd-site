@@ -62,6 +62,8 @@ h2 { font-size: 1.35rem; margin: 2em 0 0.6em; }
 h3 { font-size: 1.1rem; margin: 1.6em 0 0.5em; }
 p, ul, ol, dl, table { margin: 0 0 1em; }
 code, .mono { font-family: var(--mono); }
+/* A hash or a long part number in running text breaks at the edge rather than widening the page. */
+:not(pre) > code { overflow-wrap: anywhere; }
 
 /* The header: brand mark left, the sections as a wrapping row. */
 header.site {
@@ -137,12 +139,14 @@ footer.site a { color: var(--cyan); }
 .banner { border: 2px solid var(--red); background: rgba(255, 77, 109, 0.08); padding: 12px 16px; margin-bottom: 1.2em; }
 .banner p { margin: 0; }
 .banner-title { font-family: var(--display); color: var(--red); margin-bottom: 4px !important; }
-.facts { display: grid; gap: 4px 18px; }
+/* minmax(0, 1fr): a grid column grows to fit its longest unbroken string (a hash, a part number)
+   unless it may shrink below it. With it, the text wraps inside the box instead of running past it. */
+.facts { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px 18px; }
 .facts dt { font-family: var(--display); color: var(--magenta); }
-.facts dd { margin: 0 0 12px; }
+.facts dd { margin: 0 0 12px; overflow-wrap: anywhere; }
 .facts dd p { margin: 0; }
 @media (min-width: 640px) {
-  .facts { grid-template-columns: 17ch 1fr; }
+  .facts { grid-template-columns: 17ch minmax(0, 1fr); }
   .facts dd { margin-bottom: 8px; }
 }
 .guided { background: var(--panel); border: 1px solid var(--border); padding: 18px 18px 8px; }
