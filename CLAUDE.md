@@ -64,7 +64,9 @@ scripts/privacy_check.sh origin/main..HEAD   # the family's privacy check, befor
    (`tools/pins.toml`). No npm, no Node, no third-party theme. A version bump is a PR.
 3. **`tools/` is Python's standard library only** (tomllib). apt before pip; no venv without asking.
 4. **The theme is ours:** plain HTML, CSS and minimal plain JS on the house tokens, fonts served by the
-   site. No browser storage, cookies, analytics or third-party requests.
+   site. No browser storage, cookies or third-party requests. The only analytics is the owner's
+   self-hosted Umami (`docs/plans/2026-12-23-umami.md`): its tracker and endpoint come from the site's
+   own address, the CSP stays `'self'`, and its address stays out of the repository. No other.
 5. **Every page works with JavaScript off except search,** which says so.
 6. **Copy and UI go through antislop.** No marketing words, no em dashes in what we write.
 7. **The family's rules:** nothing personal in git; the privacy check before every push; commit as

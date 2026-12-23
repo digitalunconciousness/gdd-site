@@ -5,8 +5,9 @@ build log of [GATBOX](https://github.com/digitalunconciousness/Gatbox) and the
 [cabinet fault simulator](https://github.com/digitalunconciousness/arcade-cabinet-simulator).
 
 It is a static site: Markdown entries with TOML front matter, built by a pinned Hugo and indexed by a
-pinned Pagefind. It sets no cookies, has no analytics and loads nothing from another site. Every page
-works without JavaScript except search.
+pinned Pagefind. It sets no cookies, stores nothing in the browser and loads nothing from another site.
+Visits are counted by a self-hosted Umami, whose script and endpoint are served from the site's own
+address (`docs/plans/2026-12-23-umami.md`). Every page works without JavaScript except search.
 
 ## Build it
 

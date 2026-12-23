@@ -95,7 +95,7 @@ class Headers(unittest.TestCase):
         for ln in lines:
             with self.subTest(line=ln.strip()):
                 self.assertIn("no-transform", ln)
-        self.assertIn("@pages not path /pagefind/* /fonts/*", text)
+        self.assertIn("@pages not path /pagefind/* /fonts/* /stats/*", text)
 
     def test_the_error_route_sends_the_security_headers(self):
         text = (ROOT / "deploy" / "Caddyfile").read_text()
@@ -139,6 +139,77 @@ class Headers(unittest.TestCase):
         for name, section in cfg["privacy"].items():
             with self.subTest(name=name):
                 self.assertIs(section.get("disable"), True)
+
+
+class VisitorCounts(unittest.TestCase):
+    """Umami on the homelab counts visits (docs/plans/2026-12-23-umami.md): its script and its endpoint come
+    from the site's own address, only those two paths reach it, and no address of it is in the repository."""
+    UUID = re.compile(r"^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$")
+
+    def caddyfile(self):
+        return (ROOT / "deploy" / "Caddyfile").read_text()
+
+    def test_only_the_tracker_and_its_endpoint_are_proxied(self):
+        text = self.caddyfile()
+        self.assertIn("@stats path /stats/script.js /stats/api/send\n", text)
+        self.assertIn("handle @stats {", text)
+        self.assertIn("uri strip_prefix /stats", text)
+        self.assertEqual(text.count("reverse_proxy"), 1)
+        self.assertNotIn("handle_path", text)  # a /stats/* prefix would publish Umami's login and API
+        self.assertNotRegex(text, r"/stats/\*\s*\{")
+
+    def test_the_upstream_comes_from_the_environment(self):
+        text = self.caddyfile()
+        self.assertIn("reverse_proxy {$GDD_UMAMI_UPSTREAM:127.0.0.1:9} {", text)
+        # No address of the homelab: the only IPv4 address in the file is the loopback fallback.
+        self.assertEqual(set(re.findall(r"\b\d{1,3}(?:\.\d{1,3}){3}\b", text)), {"127.0.0.1"})
+
+    def test_proxied_responses_get_one_cache_control(self):
+        text = self.caddyfile()
+        self.assertIn('header_down Cache-Control "public, no-cache, no-transform"', text)
+
+    def test_the_website_id_is_empty_or_a_uuid(self):
+        import tomllib
+        wid = tomllib.loads((ROOT / "hugo.toml").read_text())["params"]["umami"]["websiteID"]
+        if wid:
+            self.assertRegex(wid, self.UUID)
+
+    def test_the_tag_loads_from_the_sites_own_address(self):
+        part = (ROOT / "layouts" / "_partials" / "umami.html").read_text()
+        self.assertIn('src="/stats/script.js"', part)
+        self.assertIn("with site.Params.umami.websiteID", part)
+        self.assertIn('data-do-not-track="true"', part)
+        self.assertIn("data-domains=", part)
+        self.assertIn('{{ partial "umami.html" . }}', (ROOT / "layouts" / "_partials" / "head.html").read_text())
+
+    def test_the_words_match_what_the_site_does(self):
+        about = (ROOT / "content" / "about" / "index.md").read_text()
+        footer = (ROOT / "layouts" / "_partials" / "footer.html").read_text()
+        for name, text in (("about", about), ("footer", footer)):
+            with self.subTest(page=name):
+                self.assertNotIn("no analytics", text.lower())
+                self.assertNotIn("no tracking", text.lower())
+        self.assertIn("Umami", about)
+
+    @unittest.skipUnless((ROOT / ".bin" / "hugo").exists(), "no .bin/hugo (tools/fetch_pins.py)")
+    def test_the_built_site(self):
+        import os
+        import subprocess
+        import tempfile
+        import tomllib
+        host = re.match(r"https://([^/]+)/", tomllib.loads((ROOT / "hugo.toml").read_text())["baseURL"]).group(1)
+        wid = "00000000-0000-4000-8000-000000000000"
+        tag = (f'<script defer src="/stats/script.js" data-website-id="{wid}" data-domains="{host}" '
+               'data-do-not-track="true"></script>')
+        for given, expect in (("", 0), (wid, 1)):
+            with self.subTest(website_id=given), tempfile.TemporaryDirectory(prefix="gdd-umami-") as out:
+                env = dict(os.environ, HUGO_PARAMS_UMAMI_WEBSITEID=given)
+                subprocess.run([str(ROOT / ".bin" / "hugo"), "--source", str(ROOT), "--destination", out,
+                                "--minify", "--quiet", "--noBuildLock"], check=True, env=env)
+                for page in ("index.html", "about/index.html", "404.html"):
+                    html = (pathlib.Path(out) / page).read_text()
+                    self.assertEqual(html.count(tag), expect, page)
+                    self.assertEqual(html.count("/stats/script.js"), expect, page)
 
 
 class BusinessName(unittest.TestCase):

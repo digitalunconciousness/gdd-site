@@ -32,6 +32,12 @@ pagerSize = 30
 description = "Arcade board repair, written up for the next tech, and the build log of GATBOX and a cabinet fault simulator."
 # The Mastodon profile for About's rel="me" link: open (the plan's Open list). Empty: no link.
 mastodon = ""
+# Visitor counts by the homelab's own Umami (docs/plans/2026-12-23-umami.md). websiteID is the ID Umami
+# shows for this site under Settings, Websites (a UUID; it is public, every page carries it). Empty: no
+# tracker tag on any page. The script and its endpoint are served from this site's own address
+# (deploy/Caddyfile), so the CSP stays 'self'.
+[params.umami]
+websiteID = ""  # FILL IN: the website ID from Umami, once it is installed
 # GDD's public profiles: the follow links (footer, and the home page's intro) and the home page's
 # structured data (schema.org Organization, sameAs), so search engines can tie them to the site. Public
 # profile pages only: no invite links, and no host of our own other than the site's (the Mastodon

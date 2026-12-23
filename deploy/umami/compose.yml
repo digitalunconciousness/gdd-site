@@ -1,0 +1,47 @@
+# Umami, for the GDD site's visitor counts (docs/plans/2026-12-23-umami.md). Installed by hand on the
+# homelab (deploy/README.md, "Visitor counts"); a merge never changes it. Based on Umami's own
+# docker-compose.yml for 3.5.1, with the version pinned and the secrets moved to a .env file beside
+# this one. The .env file stays on the host and never goes in git.
+services:
+  umami:
+    image: ghcr.io/umami-software/umami:3.5.1
+    ports:
+      # The dashboard and the collect endpoint, on the LAN only. The public site reaches the two
+      # paths it needs through the web container's Caddy; nothing here is published by Cloudflare.
+      - "3000:3000"
+    environment:
+      DATABASE_URL: postgresql://umami:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}@db:5432/umami
+      APP_SECRET: ${APP_SECRET:?set APP_SECRET in .env}
+      TWO_FACTOR_ENCRYPTION_KEY: ${TWO_FACTOR_ENCRYPTION_KEY:?set TWO_FACTOR_ENCRYPTION_KEY in .env}
+      # The visitor's address comes from Cloudflare's header (the web container's Caddy passes it
+      # through). Umami uses it for the session hash and the country, and doesn't store it.
+      CLIENT_IP_HEADER: cf-connecting-ip
+      # No calls out from Umami: no telemetry, no website icons from another service.
+      DISABLE_TELEMETRY: "1"
+      PRIVATE_MODE: "1"
+    depends_on:
+      db:
+        condition: service_healthy
+    init: true
+    restart: always
+    healthcheck:
+      test: ["CMD-SHELL", "curl http://localhost:3000/api/heartbeat"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+  db:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_DB: umami
+      POSTGRES_USER: umami
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+    volumes:
+      - umami-db-data:/var/lib/postgresql/data
+    restart: always
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+volumes:
+  umami-db-data:

@@ -29,10 +29,26 @@
 	# no-transform is passed through unmodified). The three matchers don't overlap, so each
 	# response gets exactly one Cache-Control. Pages are revalidated every time; Pagefind's index
 	# files are named by content hash, and the fonts change only with tools/pins.toml.
-	@pages not path /pagefind/* /fonts/*
+	@pages not path /pagefind/* /fonts/* /stats/*
 	header @pages Cache-Control "public, no-cache, no-transform"
 	header /pagefind/* Cache-Control "public, max-age=86400, no-transform"
 	header /fonts/* Cache-Control "public, max-age=604800, no-transform"
+
+	# Visitor counts (docs/plans/2026-12-23-umami.md). Exactly two paths go to the homelab's own
+	# Umami: its tracker script and the endpoint the script posts a page view to. Its dashboard,
+	# login and the rest of its API are never published here. The upstream's address is site data,
+	# so it lives in Caddy's environment on the container (deploy/README.md), not in this file.
+	# Unset, these two paths answer 502 and every other page is served as before. Cloudflare's
+	# CF-Connecting-IP and CF-IPCountry headers pass through to Umami untouched; it reads the
+	# country from them and keeps no IP address. The Cache-Control here replaces Umami's own, so
+	# these responses get exactly one, like every other response.
+	@stats path /stats/script.js /stats/api/send
+	handle @stats {
+		uri strip_prefix /stats
+		reverse_proxy {$GDD_UMAMI_UPSTREAM:127.0.0.1:9} {
+			header_down Cache-Control "public, no-cache, no-transform"
+		}
+	}
 
 	handle_errors {
 		import security_headers
@@ -42,5 +58,7 @@
 		file_server
 	}
 
-	file_server
+	handle {
+		file_server
+	}
 }

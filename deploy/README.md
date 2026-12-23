@@ -11,6 +11,7 @@ the steps below.
 | `Caddyfile` | `/etc/caddy/Caddyfile` |
 | `gdd-deploy` | `/usr/local/bin/gdd-deploy` (mode 0755) |
 | `gdd-deploy.service`, `gdd-deploy.timer` | `/etc/systemd/system/` |
+| `umami/compose.yml` | on the Docker host that runs Umami, not in the web container ("Visitor counts", below) |
 
 The layout comes from the S0 runbook:
 
@@ -131,6 +132,64 @@ ls -la /etc/cloudflared /root/.cloudflared 2>&1
 Keep it that way: the credentials file root-only, and no `cert.pem` left anywhere on the container.
 `gdd-deploy.service` can't see `/etc/cloudflared` (`InaccessiblePaths=`), and `ProtectHome=` hides
 `/root`. The tunnel ID is site data: it stays out of the repository and out of pastes.
+
+## Visitor counts (Umami)
+
+The design is `docs/plans/2026-12-23-umami.md`. Umami runs in its own container with its own
+Postgres, on any homelab host that runs Docker. The web container's Caddy passes it exactly two
+paths, `/stats/script.js` and `/stats/api/send`. Its dashboard stays on the LAN. Its address is
+set on the web container, never in this repository.
+
+⏸ **1. Umami, on the Docker host** (as root). The `.env` file holds the secrets and stays here:
+
+```sh
+install -d -m 0750 /opt/umami && cd /opt/umami
+cp ‹clone›/deploy/umami/compose.yml .
+umask 077
+cat > .env <<ENV
+POSTGRES_PASSWORD=$(openssl rand -hex 24)
+APP_SECRET=$(openssl rand -hex 32)
+TWO_FACTOR_ENCRYPTION_KEY=$(openssl rand -hex 32)
+ENV
+docker compose up -d
+docker compose ps
+curl -s http://127.0.0.1:3000/api/heartbeat; echo
+```
+
+**2. The website entry.** From a browser on the LAN (or the VPN), open `http://‹umami-address›:3000`
+and sign in as `admin` / `umami`. Umami makes you change that password first. Then **Websites**,
+**Add website**: name `GDD`, domain `gdd.greybardserver.com`, **Save**. Open it with **Edit**: the
+**Tracking code** box holds `data-website-id="…"`. That value goes in `hugo.toml` as
+`params.umami.websiteID`, by PR. Two-factor sign-in is under **Settings**, **Security**.
+
+⏸ **3. Caddy, in the web container** (as root), once the Caddyfile with the `@stats` route is on
+`main`. The web container must be able to reach the Docker host on port 3000:
+
+```sh
+install -d -m 0755 /etc/systemd/system/caddy.service.d
+cat > /etc/systemd/system/caddy.service.d/umami.conf <<'UNIT'
+[Service]
+Environment=GDD_UMAMI_UPSTREAM=‹umami-address›:3000
+UNIT
+systemctl daemon-reload
+curl -s -o /dev/null -w '%{http_code}\n' http://‹umami-address›:3000/api/heartbeat   # 200
+GDD_UMAMI_UPSTREAM=‹umami-address›:3000 caddy validate --config /etc/caddy/Caddyfile
+systemctl restart caddy
+curl -s -o /dev/null -w '%{http_code}\n' http://127.0.0.1/stats/script.js       # 200
+curl -s -o /dev/null -w '%{http_code}\n' http://127.0.0.1/stats/api/auth/login  # 404: not published
+```
+
+The address goes only in that drop-in, never in the Caddyfile. Without the drop-in the two paths
+answer 502 and every page is served as before.
+
+**4. Check it live.** Once the PR with the website ID is merged and published, open any page of the
+site and look at **Realtime** in Umami's dashboard: the visit shows with a country. Cloudflare adds
+the country header by default (its **Network**, **IP Geolocation** setting). To leave your own
+visits out, run `localStorage.setItem('umami.disabled', 1)` in the browser console on the site, once
+per browser.
+
+**Updating Umami:** change the version in `compose.yml` here (a PR), copy it over, then
+`docker compose pull && docker compose up -d` in `/opt/umami`.
 
 ## Caddy: restart, not reload
 
