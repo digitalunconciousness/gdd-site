@@ -156,41 +156,53 @@ class BusinessName(unittest.TestCase):
         self.assertEqual(found, [])
 
 
-class StructuredData(unittest.TestCase):
-    """The home page names the business and its public profiles as schema.org data (sameAs)."""
+class Profiles(unittest.TestCase):
+    """GDD's public profiles: follow links on every page, and schema.org sameAs on the home page."""
     # The platforms whose public profile pages may be listed. Anything else, an invite link or a
     # host of our own, is refused here before it reaches the repository.
-    HOSTS = {"www.youtube.com", "www.instagram.com", "www.threads.com", "bsky.app", "www.tiktok.com",
-             "www.facebook.com"}
+    HOSTS = {"www.youtube.com", "www.facebook.com", "www.instagram.com", "www.threads.com", "bsky.app",
+             "www.tiktok.com"}
+
+    def profiles(self):
+        import tomllib
+        return tomllib.loads((ROOT / "hugo.toml").read_text())["params"]["profiles"]
 
     def test_the_profiles_are_public_https_pages_on_known_platforms(self):
-        import tomllib
         from urllib.parse import urlsplit
-        same = tomllib.loads((ROOT / "hugo.toml").read_text())["params"]["sameAs"]
-        self.assertTrue(same)
-        self.assertEqual(len(same), len(set(same)))
-        for url in same:
-            with self.subTest(url=url):
-                parts = urlsplit(url)
+        profiles = self.profiles()
+        self.assertTrue(profiles)
+        urls = [p["url"] for p in profiles]
+        self.assertEqual(len(urls), len(set(urls)))
+        for p in profiles:
+            with self.subTest(url=p["url"]):
+                self.assertTrue(p["name"])
+                parts = urlsplit(p["url"])
                 self.assertEqual(parts.scheme, "https")
                 self.assertIn(parts.hostname, self.HOSTS)
                 self.assertEqual((parts.query, parts.fragment), ("", ""))
 
-    def test_only_the_home_page_carries_it(self):
+    def test_where_the_partials_are_used(self):
         head = (ROOT / "layouts" / "_partials" / "head.html").read_text()
         self.assertIn('{{ if .IsHome }}{{ partial "organization.html" . }}{{ end }}', head)
         part = (ROOT / "layouts" / "_partials" / "organization.html").read_text()
         self.assertIn('<script type="application/ld+json">', part)
         self.assertIn('"sameAs"', part)
+        footer = (ROOT / "layouts" / "_partials" / "footer.html").read_text()
+        self.assertIn('{{ if not .IsHome }}{{ partial "follow.html" . }}{{ end }}', footer)
+        self.assertIn('{{ partial "follow.html" . }}', (ROOT / "layouts" / "home.html").read_text())
+
+    def test_follow_links_are_touch_targets(self):
+        self.assertRegex(CSS, r"\.follow a \{[^}]*min-height: 44px")
 
     @unittest.skipUnless((ROOT / ".bin" / "hugo").exists(), "no .bin/hugo (tools/fetch_pins.py)")
-    def test_the_built_home_page_has_the_organization(self):
+    def test_the_built_site(self):
         import json
         import subprocess
         import tempfile
         import tomllib
         cfg = tomllib.loads((ROOT / "hugo.toml").read_text())
-        with tempfile.TemporaryDirectory(prefix="gdd-ld-") as out:
+        urls = [p["url"] for p in cfg["params"]["profiles"]]
+        with tempfile.TemporaryDirectory(prefix="gdd-profiles-") as out:
             subprocess.run([str(ROOT / ".bin" / "hugo"), "--source", str(ROOT), "--destination", out,
                             "--minify", "--quiet", "--noBuildLock"], check=True)
             home = (pathlib.Path(out) / "index.html").read_text()
@@ -200,9 +212,14 @@ class StructuredData(unittest.TestCase):
             self.assertEqual(org["@type"], "Organization")
             self.assertEqual(org["name"], "Greybard Diagnostic and Design")
             self.assertEqual(org["url"], cfg["baseURL"])
-            self.assertEqual(org["sameAs"], cfg["params"]["sameAs"])
+            self.assertEqual(org["sameAs"], urls)
             about = (pathlib.Path(out) / "about" / "index.html").read_text()
             self.assertNotIn("application/ld+json", about)
+            for name, page in (("home", home), ("about", about)):
+                with self.subTest(page=name):
+                    self.assertEqual(page.count('class="follow"'), 1)
+                    for url in urls:
+                        self.assertIn(url, page)
 
 
 if __name__ == "__main__":

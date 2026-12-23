@@ -1,5 +1,5 @@
 {{- /* The business as schema.org structured data, on the home page only. A data block, not a
-script: the browser runs nothing, so the CSP is unchanged. The profiles are hugo.toml's sameAs. */ -}}
+script: the browser runs nothing, so the CSP is unchanged. The profiles are hugo.toml's profiles. */ -}}
 {{- $org := dict
   "@context" "https://schema.org"
   "@type" "Organization"
@@ -8,5 +8,6 @@ script: the browser runs nothing, so the CSP is unchanged. The profiles are hugo
   "url" site.BaseURL
   "description" site.Params.description
 -}}
-{{- with site.Params.sameAs }}{{ $org = merge $org (dict "sameAs" .) }}{{ end -}}
+{{- $same := slice }}{{ range site.Params.profiles }}{{ $same = $same | append .url }}{{ end -}}
+{{- with $same }}{{ $org = merge $org (dict "sameAs" .) }}{{ end -}}
 <script type="application/ld+json">{{ $org | jsonify | safeJS }}</script>
