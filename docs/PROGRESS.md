@@ -101,5 +101,5 @@ Waiting on:
 - **In the repository:** the tracker tag (`layouts/_partials/umami.html`, off while `params.umami.websiteID` is
   empty), the Caddyfile's two-path route to Umami, `deploy/umami/compose.yml`, the install steps in
   `deploy/README.md`, and the About page, footer, README, plan and CLAUDE.md wording. The CSP is unchanged.
-- ⏸ **Still the owner's:** install Umami and add the website entry, set the Caddy drop-in and install the new
-  Caddyfile (`deploy/README.md`, "Visitor counts"), then a PR with the website ID.
+- **Installed 2026-12-23** by the owner: Umami with its website entry, the Caddy drop-in and the new Caddyfile in the
+  web container (the owner reported a 200 there). The website ID went into `hugo.toml` by the next PR.
