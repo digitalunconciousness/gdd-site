@@ -32,6 +32,33 @@ pagerSize = 30
 description = "Arcade board repair, written up for the next tech, and the build log of GATBOX and a cabinet fault simulator."
 # The Mastodon profile for About's rel="me" link: open (the plan's Open list). Empty: no link.
 mastodon = ""
+# GDD's public profiles: the follow links (footer, and the home page's intro) and the home page's
+# structured data (schema.org Organization, sameAs), so search engines can tie them to the site. Public
+# profile pages only: no invite links, and no host of our own other than the site's (the Mastodon
+# server's address stays out of the repository). An entry with invite = true is a follow link only: it is
+# not a profile, so it stays out of sameAs.
+[[params.profiles]]
+name = "YouTube"
+url = "https://www.youtube.com/channel/UC6j7R0kIvh4ZmUbjVA9ne6A"
+[[params.profiles]]
+name = "Facebook"
+url = "https://www.facebook.com/greybarddiagnostic"
+[[params.profiles]]
+name = "Instagram"
+url = "https://www.instagram.com/greybarddiagnostic/"
+[[params.profiles]]
+name = "Threads"
+url = "https://www.threads.com/@greybarddiagnostic"
+[[params.profiles]]
+name = "Bluesky"
+url = "https://bsky.app/profile/greybarddiagnostic.bsky.social"
+[[params.profiles]]
+name = "TikTok"
+url = "https://www.tiktok.com/@greybarddiagnostic"
+[[params.profiles]]
+name = "Discord"
+url = "https://discord.gg/65AmPBcHCc"
+invite = true
 
 # Hugo's built-in embeds would load from other hosts; none are used, and all are off.
 [privacy]

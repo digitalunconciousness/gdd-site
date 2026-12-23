@@ -9,3 +9,4 @@
 <link rel="preload" href="/fonts/ShareTechMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
 {{ range .AlternativeOutputFormats }}{{ if eq .Name "rss" }}<link rel="alternate" type="application/rss+xml" href="{{ .RelPermalink }}" title="{{ $.Title }}">{{ end }}{{ end }}
 {{ if not .IsHome }}<link rel="alternate" type="application/rss+xml" href="/index.xml" title="{{ site.Title }}: everything">{{ end }}
+{{ if .IsHome }}{{ partial "organization.html" . }}{{ end }}

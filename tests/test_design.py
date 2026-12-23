@@ -164,5 +164,76 @@ class BusinessName(unittest.TestCase):
         self.assertEqual(found, [])
 
 
+class Profiles(unittest.TestCase):
+    """GDD's public profiles: follow links on every page, and schema.org sameAs on the home page."""
+    # The platforms whose public profile pages may be listed. Anything else, an invite link or a
+    # host of our own, is refused here before it reaches the repository.
+    HOSTS = {"www.youtube.com", "www.facebook.com", "www.instagram.com", "www.threads.com", "bsky.app",
+             "www.tiktok.com"}
+    # An invite is a follow link, never a profile: only these hosts, and never in sameAs.
+    INVITE_HOSTS = {"discord.gg"}
+
+    def profiles(self):
+        import tomllib
+        return tomllib.loads((ROOT / "hugo.toml").read_text())["params"]["profiles"]
+
+    def test_the_profiles_are_public_https_pages_on_known_platforms(self):
+        from urllib.parse import urlsplit
+        profiles = self.profiles()
+        self.assertTrue(profiles)
+        urls = [p["url"] for p in profiles]
+        self.assertEqual(len(urls), len(set(urls)))
+        for p in profiles:
+            with self.subTest(url=p["url"]):
+                self.assertTrue(p["name"])
+                parts = urlsplit(p["url"])
+                self.assertEqual(parts.scheme, "https")
+                self.assertIn(parts.hostname, self.INVITE_HOSTS if p.get("invite") else self.HOSTS)
+                self.assertEqual((parts.query, parts.fragment), ("", ""))
+
+    def test_where_the_partials_are_used(self):
+        head = (ROOT / "layouts" / "_partials" / "head.html").read_text()
+        self.assertIn('{{ if .IsHome }}{{ partial "organization.html" . }}{{ end }}', head)
+        part = (ROOT / "layouts" / "_partials" / "organization.html").read_text()
+        self.assertIn('<script type="application/ld+json">', part)
+        self.assertIn('"sameAs"', part)
+        footer = (ROOT / "layouts" / "_partials" / "footer.html").read_text()
+        self.assertIn('{{ if not .IsHome }}{{ partial "follow.html" . }}{{ end }}', footer)
+        self.assertIn('{{ partial "follow.html" . }}', (ROOT / "layouts" / "home.html").read_text())
+
+    def test_follow_links_are_touch_targets(self):
+        self.assertRegex(CSS, r"\.follow a \{[^}]*min-height: 44px")
+
+    @unittest.skipUnless((ROOT / ".bin" / "hugo").exists(), "no .bin/hugo (tools/fetch_pins.py)")
+    def test_the_built_site(self):
+        import json
+        import subprocess
+        import tempfile
+        import tomllib
+        cfg = tomllib.loads((ROOT / "hugo.toml").read_text())
+        profiles = cfg["params"]["profiles"]
+        urls = [p["url"] for p in profiles]
+        same = [p["url"] for p in profiles if not p.get("invite")]
+        self.assertLess(len(same), len(urls))  # the Discord invite is a follow link only
+        with tempfile.TemporaryDirectory(prefix="gdd-profiles-") as out:
+            subprocess.run([str(ROOT / ".bin" / "hugo"), "--source", str(ROOT), "--destination", out,
+                            "--minify", "--quiet", "--noBuildLock"], check=True)
+            home = (pathlib.Path(out) / "index.html").read_text()
+            blocks = re.findall(r'<script type="?application/ld\+json"?>(.*?)</script>', home, re.S)
+            self.assertEqual(len(blocks), 1)
+            org = json.loads(blocks[0])
+            self.assertEqual(org["@type"], "Organization")
+            self.assertEqual(org["name"], "Greybard Diagnostic and Design")
+            self.assertEqual(org["url"], cfg["baseURL"])
+            self.assertEqual(org["sameAs"], same)
+            about = (pathlib.Path(out) / "about" / "index.html").read_text()
+            self.assertNotIn("application/ld+json", about)
+            for name, page in (("home", home), ("about", about)):
+                with self.subTest(page=name):
+                    self.assertEqual(page.count('class="follow"'), 1)
+                    for url in urls:
+                        self.assertIn(url, page)
+
+
 if __name__ == "__main__":
     unittest.main()

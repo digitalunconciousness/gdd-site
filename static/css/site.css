@@ -97,6 +97,16 @@ footer.site p { max-width: var(--measure); margin: 0 auto 0.5em; }
 body.kind-home footer.site p { max-width: calc(1100px - 2 * var(--gutter)); }
 footer.site a { color: var(--cyan); }
 
+/* Follow GDD: the profiles as a wrapping row of plain links, each a 44 px touch target. In the footer
+on every page but home, under the intro on home. */
+.follow { display: flex; flex-wrap: wrap; align-items: center; gap: 0 4px; }
+.follow p { margin: 0 8px 0 0; }
+.follow ul { display: flex; flex-wrap: wrap; gap: 0 4px; list-style: none; margin: 0; padding: 0; }
+.follow a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 10px; }
+footer.site .follow { max-width: var(--measure); margin: 0 auto 0.5em; }
+footer.site .follow p { max-width: none; margin: 0 8px 0 0; }
+.intro .follow { margin: 0 0 1em; }
+
 /* Home: the intro, then repairs and the log side by side on a wide screen. */
 .intro { max-width: var(--measure); margin-bottom: 8px; }
 .intro h1 { font-size: clamp(1.8rem, 6vw, 3rem); }
