@@ -15,6 +15,9 @@ import sys
 import urllib.parse
 
 ATTRS = {"a": "href", "link": "href", "script": "src", "img": "src", "source": "src", "iframe": "src"}
+# Served by the web server, not the build: deploy/Caddyfile passes these to the homelab's Umami
+# (docs/plans/2026-12-23-umami.md). Exact paths only; anything else under /stats/ is still checked.
+PROXIED = {"/stats/script.js"}
 
 
 class Page(html.parser.HTMLParser):
@@ -73,6 +76,8 @@ def check(site: pathlib.Path, base: str) -> list[str]:
                 path = u.path or "/"
             else:
                 path = urllib.parse.urljoin(rel_dir, u.path) if u.path else "/" + f.relative_to(site).as_posix()
+            if path in PROXIED:
+                continue
             target = target_file(site, path)
             if target is None:
                 problems.append(f"{f.relative_to(site)}:{line}: {link} does not exist")

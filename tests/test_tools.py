@@ -102,6 +102,18 @@ class Links(unittest.TestCase):
         (self.site / "index.html").write_text('<img src="/img/none.png" alt="">')
         self.assertTrue(linkcheck.check(self.site, "https://gdd.greybardserver.com/"))
 
+    def test_the_umami_script_is_served_by_caddy_not_the_build(self):
+        # deploy/Caddyfile proxies /stats/script.js to Umami, so no build has that file.
+        (self.site / "index.html").write_text('<script defer src="/stats/script.js"></script>')
+        self.assertEqual(linkcheck.check(self.site, "https://gdd.greybardserver.com/"), [])
+        caddy = (pathlib.Path(__file__).resolve().parent.parent / "deploy" / "Caddyfile").read_text()
+        for path in linkcheck.PROXIED:
+            self.assertIn(path, caddy)
+
+    def test_only_the_proxied_path_is_skipped(self):
+        (self.site / "index.html").write_text('<script defer src="/stats/other.js"></script>')
+        self.assertTrue(linkcheck.check(self.site, "https://gdd.greybardserver.com/"))
+
 
 if __name__ == "__main__":
     unittest.main()
