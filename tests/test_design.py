@@ -156,5 +156,54 @@ class BusinessName(unittest.TestCase):
         self.assertEqual(found, [])
 
 
+class StructuredData(unittest.TestCase):
+    """The home page names the business and its public profiles as schema.org data (sameAs)."""
+    # The platforms whose public profile pages may be listed. Anything else, an invite link or a
+    # host of our own, is refused here before it reaches the repository.
+    HOSTS = {"www.youtube.com", "www.instagram.com", "www.threads.com", "bsky.app", "www.tiktok.com",
+             "www.facebook.com"}
+
+    def test_the_profiles_are_public_https_pages_on_known_platforms(self):
+        import tomllib
+        from urllib.parse import urlsplit
+        same = tomllib.loads((ROOT / "hugo.toml").read_text())["params"]["sameAs"]
+        self.assertTrue(same)
+        self.assertEqual(len(same), len(set(same)))
+        for url in same:
+            with self.subTest(url=url):
+                parts = urlsplit(url)
+                self.assertEqual(parts.scheme, "https")
+                self.assertIn(parts.hostname, self.HOSTS)
+                self.assertEqual((parts.query, parts.fragment), ("", ""))
+
+    def test_only_the_home_page_carries_it(self):
+        head = (ROOT / "layouts" / "_partials" / "head.html").read_text()
+        self.assertIn('{{ if .IsHome }}{{ partial "organization.html" . }}{{ end }}', head)
+        part = (ROOT / "layouts" / "_partials" / "organization.html").read_text()
+        self.assertIn('<script type="application/ld+json">', part)
+        self.assertIn('"sameAs"', part)
+
+    @unittest.skipUnless((ROOT / ".bin" / "hugo").exists(), "no .bin/hugo (tools/fetch_pins.py)")
+    def test_the_built_home_page_has_the_organization(self):
+        import json
+        import subprocess
+        import tempfile
+        import tomllib
+        cfg = tomllib.loads((ROOT / "hugo.toml").read_text())
+        with tempfile.TemporaryDirectory(prefix="gdd-ld-") as out:
+            subprocess.run([str(ROOT / ".bin" / "hugo"), "--source", str(ROOT), "--destination", out,
+                            "--minify", "--quiet", "--noBuildLock"], check=True)
+            home = (pathlib.Path(out) / "index.html").read_text()
+            blocks = re.findall(r'<script type="?application/ld\+json"?>(.*?)</script>', home, re.S)
+            self.assertEqual(len(blocks), 1)
+            org = json.loads(blocks[0])
+            self.assertEqual(org["@type"], "Organization")
+            self.assertEqual(org["name"], "Greybard Diagnostic and Design")
+            self.assertEqual(org["url"], cfg["baseURL"])
+            self.assertEqual(org["sameAs"], cfg["params"]["sameAs"])
+            about = (pathlib.Path(out) / "about" / "index.html").read_text()
+            self.assertNotIn("application/ld+json", about)
+
+
 if __name__ == "__main__":
     unittest.main()

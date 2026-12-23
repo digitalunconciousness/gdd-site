@@ -32,6 +32,16 @@ pagerSize = 30
 description = "Arcade board repair, written up for the next tech, and the build log of GATBOX and a cabinet fault simulator."
 # The Mastodon profile for About's rel="me" link: open (the plan's Open list). Empty: no link.
 mastodon = ""
+# GDD's public profiles, for the home page's structured data (schema.org Organization, sameAs), so
+# search engines can tie them to the site. Public profile addresses only: no invite links, and no
+# host of our own other than the site's (the Mastodon server's address stays out of the repository).
+sameAs = [
+  "https://www.youtube.com/channel/UC6j7R0kIvh4ZmUbjVA9ne6A",
+  "https://www.instagram.com/greybarddiagnostic/",
+  "https://www.threads.com/@greybarddiagnostic",
+  "https://bsky.app/profile/greybarddiagnostic.bsky.social",
+  "https://www.tiktok.com/@greybarddiagnostic",
+]
 
 # Hugo's built-in embeds would load from other hosts; none are used, and all are off.
 [privacy]

@@ -1,0 +1,12 @@
+{{- /* The business as schema.org structured data, on the home page only. A data block, not a
+script: the browser runs nothing, so the CSP is unchanged. The profiles are hugo.toml's sameAs. */ -}}
+{{- $org := dict
+  "@context" "https://schema.org"
+  "@type" "Organization"
+  "@id" (printf "%s#organization" site.BaseURL)
+  "name" site.Title
+  "url" site.BaseURL
+  "description" site.Params.description
+-}}
+{{- with site.Params.sameAs }}{{ $org = merge $org (dict "sameAs" .) }}{{ end -}}
+<script type="application/ld+json">{{ $org | jsonify | safeJS }}</script>
