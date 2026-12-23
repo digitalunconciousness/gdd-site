@@ -93,3 +93,13 @@ Waiting on:
   draft for review. No real repair matches a simulated fault yet.
 - **The theme:** Markdown tables get the scrolling wrapper (a table render hook), and a table of four or more
   columns keeps a readable width; the repair page no longer adds a heading the entry already has.
+
+## Visitor counts, 2026-12-23
+
+- **The owner's call:** drop the plan's "no analytics" and count visits with a self-hosted Umami. The design
+  note is `docs/plans/2026-12-23-umami.md`; Claude wrote it and the PR.
+- **In the repository:** the tracker tag (`layouts/_partials/umami.html`, off while `params.umami.websiteID` is
+  empty), the Caddyfile's two-path route to Umami, `deploy/umami/compose.yml`, the install steps in
+  `deploy/README.md`, and the About page, footer, README, plan and CLAUDE.md wording. The CSP is unchanged.
+- ⏸ **Still the owner's:** install Umami and add the website entry, set the Caddy drop-in and install the new
+  Caddyfile (`deploy/README.md`, "Visitor counts"), then a PR with the website ID.

@@ -1,0 +1,7 @@
+{{- /* Visitor counts (docs/plans/2026-12-23-umami.md): Umami's tracker, served from this site's own address
+   and passed to the homelab's Umami by deploy/Caddyfile. No tag at all while params.umami.websiteID is empty.
+   data-domains: only the published address is counted, never a local preview. data-do-not-track: a browser
+   that sends Do Not Track isn't counted. */ -}}
+{{- with site.Params.umami.websiteID -}}
+<script defer src="/stats/script.js" data-website-id="{{ . }}" data-domains="{{ (urls.Parse site.BaseURL).Hostname }}" data-do-not-track="true"></script>
+{{- end -}}
