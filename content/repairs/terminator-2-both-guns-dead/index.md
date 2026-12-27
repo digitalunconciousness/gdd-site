@@ -1,8 +1,8 @@
 +++
 title = "Terminator 2: both guns dead"
 date = 2026-12-09
-lastmod = 2026-12-22
-status = "partial"
+lastmod = 2026-12-27
+status = "fixed"
 depth = "full"
 from_memory = false
 owner_ok = true
@@ -16,7 +16,7 @@ chips = ["ADC0844", "74HCT244", "74HCT14", "74ALS574", "74HC541"]
 safety = ["powered-board"]
 symptom = "Both guns died at the same moment. Both read X = 255, Y = 0."
 root_cause = "U2, the ADC0844 that reads all four gun pots, returns 0x00 on every channel. Suspected drink spill."
-fix = "Spill cleaned. New National ADC0844CCN fitted in U2 (socketed) on Dec 21. Both guns track in calibration and a short play test went fine. Back on the floor for a public test; not called fixed until it holds up."
+fix = "Spill cleaned. New National ADC0844CCN fitted in U2 (socketed) on Dec 21. Both guns track in calibration and a short play test went fine. Then a week on the floor with players, Dec 21 to Dec 27, with no gun trouble."
 next_tech = "Probe ground on U2 pin 10 (DGND), not AGND, clean any spill before fitting the new chip, and check both rows of pins are in the socket before power."
 tools = ["meter", "logic analyzer (gatbox-logic, 24 MHz)"]
 related = ["repairs/terminator-2-p2-gun-x-axis", "repairs/terminator-2-u95-boot-check"]
@@ -62,7 +62,7 @@ MAME's T2 driver reverses both guns' X axes and leaves Y alone. A raw 0 on every
 - Done, Dec 21: a new National ADC0844CCN in U2. U2 is socketed, so it was a straight swap: power off, ground yourself (the datasheet warns of limited ESD protection), notch to the notch. One of our photos from the swap shows the chip's bottom row of pins sitting outside the socket, and we reseated it.
 - Done, Dec 21: we joined the start button's daisy-chained ground with a Wago connector.
 - Checked, Dec 21: gun calibration from the test menu, and both guns track. A short play test went fine.
-- Now: the cab is back on the floor for a public test, a few nights of players. This page will say how it held up.
+- Held up, Dec 21 to Dec 27: a week back on the floor with players, and no gun trouble. We call it fixed.
 - Not done: the optional 4 MHz sweep capture on the data pins, where the readings should rise and fall as each gun moves.
 
 ## For the next tech
