@@ -22,6 +22,7 @@ The layout comes from the S0 runbook:
 | `/var/lib/gdd` | the bare mirror of the repository, and the last failed commit |
 | `/var/cache/gdd` | the pinned downloads, kept by sha256 |
 | `/etc/gdd/patterns.local` | the owner's patterns, `root:gdd 0640` |
+| `/etc/gdd/indexnow.key` | the IndexNow key, `root:gdd 0640`; optional ("Telling Bing about new pages") |
 | `/etc/cloudflared/` | the site's own tunnel: its config and credentials, root only (below) |
 
 If S0 used other paths, change the `Environment=` lines in the unit to match before installing it.
@@ -190,6 +191,25 @@ per browser.
 
 **Updating Umami:** change the version in `compose.yml` here (a PR), copy it over, then
 `docker compose pull && docker compose up -d` in `/opt/umami`.
+
+## Telling Bing about new pages (IndexNow)
+
+The design is `docs/plans/2026-12-29-indexnow.md`. After each publish, `gdd-deploy` sends the pages
+that changed to IndexNow, which Bing reads. It does nothing until the key file below exists.
+
+⏸ **In the web container** (as root), once the PR with this section is on `main`:
+
+```sh
+cd /root/gdd-site-install && git pull -q && git log -1 --format='%H %s'
+install -m 0755 deploy/gdd-deploy /usr/local/bin/gdd-deploy
+umask 027 && openssl rand -hex 16 > /etc/gdd/indexnow.key
+chown root:gdd /etc/gdd/indexnow.key && chmod 0640 /etc/gdd/indexnow.key
+sudo -u gdd /usr/local/bin/gdd-deploy --indexnow-all
+```
+
+The last line writes the key's file into the published release and sends every page once. It should
+end with `answer 200` or `answer 202`. From then on, each publish logs a line starting `IndexNow:`
+in `journalctl -u gdd-deploy.service`. To stop the pings, delete the key file.
 
 ## Caddy: restart, not reload
 

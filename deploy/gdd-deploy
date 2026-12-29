@@ -9,8 +9,13 @@ step passes does it copy the build to releases/<commit>/ and swap the `current` 
 atomic (a new symlink renamed over the old one). The newest releases are kept, five by default.
 A commit that fails is logged and not tried again until main moves.
 
+After a publish it tells IndexNow (Bing and the other engines that share it) which pages changed,
+when the owner has put a key in GDD_INDEXNOW_KEY. The key's file is written into the release, not
+the repository. A failed ping is logged and changes nothing: the publish has already happened.
+
     gdd-deploy                 # one pass
     gdd-deploy --status        # what is published, what failed, the releases kept
+    gdd-deploy --indexnow-all  # tell IndexNow about every page of the published release, once
 
 Settings come from the environment (the unit sets them), with these defaults:
     GDD_REPO=https://github.com/digitalunconciousness/gdd-site.git
@@ -20,12 +25,15 @@ Settings come from the environment (the unit sets them), with these defaults:
     GDD_CACHE=/var/cache/gdd     downloads, kept by sha256
     GDD_PATTERNS=/etc/gdd/patterns.local
     GDD_KEEP=5
+    GDD_INDEXNOW_KEY=/etc/gdd/indexnow.key      no file: no ping
+    GDD_INDEXNOW_ENDPOINT=https://api.indexnow.org/indexnow
 
 Standard library only. Exit status 0 when there was nothing to do or the publish succeeded.
 """
 from __future__ import annotations
 
 import fcntl
+import json
 import os
 import pathlib
 import re
@@ -35,8 +43,15 @@ import sys
 import tarfile
 import tempfile
 import time
+import urllib.error
+import urllib.parse
+import urllib.request
+import xml.etree.ElementTree as ET
 
 SHA = re.compile(r"^[0-9a-f]{40}$")
+INDEXNOW_KEY = re.compile(r"^[A-Za-z0-9-]{8,128}$")  # the protocol's own limits
+INDEXNOW_MAX = 10_000  # URLs per request
+SITEMAP_NS = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
 
 
 def env(name: str, default: str) -> str:
@@ -52,6 +67,8 @@ class Config:
         self.cache = pathlib.Path(env("GDD_CACHE", "/var/cache/gdd"))
         self.patterns = pathlib.Path(env("GDD_PATTERNS", "/etc/gdd/patterns.local"))
         self.keep = int(env("GDD_KEEP", "5"))
+        self.indexnow_key = pathlib.Path(env("GDD_INDEXNOW_KEY", "/etc/gdd/indexnow.key"))
+        self.indexnow_endpoint = env("GDD_INDEXNOW_ENDPOINT", "https://api.indexnow.org/indexnow")
 
     @property
     def mirror(self) -> pathlib.Path:
@@ -143,6 +160,67 @@ def prune(cfg: Config) -> None:
         shutil.rmtree(p)
 
 
+def read_indexnow_key(cfg: Config) -> str | None:
+    try:
+        key = cfg.indexnow_key.read_text().strip()
+    except OSError:
+        return None
+    if not INDEXNOW_KEY.match(key):
+        log(f"IndexNow: the key in {cfg.indexnow_key} isn't 8 to 128 letters, digits or dashes; no ping")
+        return None
+    return key
+
+
+def sitemap_urls(release: pathlib.Path | None) -> list[str]:
+    if release is None or not (release / "sitemap.xml").is_file():
+        return []
+    root = ET.parse(release / "sitemap.xml").getroot()
+    return [el.text.strip() for el in root.iter(f"{SITEMAP_NS}loc") if el.text]
+
+
+def page_file(release: pathlib.Path, url: str) -> pathlib.Path:
+    path = urllib.parse.urlsplit(url).path.lstrip("/")
+    if path == "" or path.endswith("/"):
+        path += "index.html"
+    return release / path
+
+
+def changed_urls(old: pathlib.Path | None, new: pathlib.Path) -> list[str]:
+    """Pages that are new, changed or gone since the last release. With no last release, all of them."""
+    new_urls = sitemap_urls(new)
+    if old is None:
+        return new_urls
+    old_urls = sitemap_urls(old)
+    changed = []
+    for url in new_urls:
+        a, b = page_file(old, url), page_file(new, url)
+        if not a.is_file() or not b.is_file() or a.read_bytes() != b.read_bytes():
+            changed.append(url)
+    kept = set(new_urls)
+    changed += [url for url in old_urls if url not in kept]
+    return changed
+
+
+def ping_indexnow(cfg: Config, key: str, urls: list[str]) -> None:
+    if not urls:
+        log("IndexNow: no page changed; no ping")
+        return
+    host = urllib.parse.urlsplit(urls[0]).netloc
+    urls = [u for u in urls if urllib.parse.urlsplit(u).netloc == host][:INDEXNOW_MAX]
+    body = json.dumps({"host": host, "key": key, "keyLocation": f"https://{host}/{key}.txt",
+                       "urlList": urls}).encode()
+    req = urllib.request.Request(cfg.indexnow_endpoint, data=body, method="POST",
+                                 headers={"Content-Type": "application/json; charset=utf-8"})
+    try:
+        with urllib.request.urlopen(req, timeout=30) as r:
+            log(f"IndexNow: sent {len(urls)} URL(s), answer {r.status}")
+    except urllib.error.HTTPError as e:
+        log(f"IndexNow: sent {len(urls)} URL(s), refused with {e.code}; the site is published anyway")
+    except (urllib.error.URLError, OSError) as e:
+        log(f"IndexNow: couldn't reach {urllib.parse.urlsplit(cfg.indexnow_endpoint).netloc} "
+            f"({type(e).__name__}); the site is published anyway")
+
+
 def publish(cfg: Config) -> int:
     sha = fetch(cfg)
     if current_release(cfg) == sha:
@@ -170,6 +248,9 @@ def publish(cfg: Config) -> int:
             cfg.failed_file.write_text(sha + "\n")
             log(f"{sha[:12]} not published; the site stays at {(current_release(cfg) or 'nothing')[:12]}")
             return 1
+        key = read_indexnow_key(cfg)
+        if key:
+            (out / f"{key}.txt").write_text(key)
         release = cfg.releases / sha
         staging = cfg.releases / f".{sha}.{os.getpid()}"
         if release.exists():
@@ -179,10 +260,17 @@ def publish(cfg: Config) -> int:
         os.replace(staging, release)
         now = time.time()
         os.utime(release, (now, now))
+    previous = current_release(cfg)
+    previous_dir = cfg.releases / previous if previous and (cfg.releases / previous).is_dir() else None
     swap(cfg, release)
     if cfg.failed_file.exists():
         cfg.failed_file.unlink()
     log(f"published {sha[:12]}")
+    if key:
+        try:
+            ping_indexnow(cfg, key, changed_urls(previous_dir, release))
+        except Exception as e:  # never let the ping undo or fail a publish
+            log(f"IndexNow: skipped ({type(e).__name__}: {e})")
     prune(cfg)
     return 0
 
@@ -200,10 +288,26 @@ def status(cfg: Config) -> int:
     return 0
 
 
+def indexnow_all(cfg: Config) -> int:
+    key = read_indexnow_key(cfg)
+    cur = current_release(cfg)
+    if not key or not cur:
+        log("IndexNow: needs a key file and a published release")
+        return 1
+    release = cfg.releases / cur
+    keyfile = release / f"{key}.txt"
+    if not keyfile.is_file():
+        keyfile.write_text(key)
+    ping_indexnow(cfg, key, sitemap_urls(release))
+    return 0
+
+
 def main(argv: list[str]) -> int:
     cfg = Config()
     if "--status" in argv:
         return status(cfg)
+    if "--indexnow-all" in argv:
+        return indexnow_all(cfg)
     cfg.state.mkdir(parents=True, exist_ok=True)
     with open(cfg.state / "lock", "w") as lock:
         try:
