@@ -1,7 +1,7 @@
 +++
 title = "SegaSonic the Hedgehog, IC17 part 2: reading the originals, burning the repair chips, and the one thing that nearly went wrong"
 date = 2026-12-17
-lastmod = 2026-12-22
+lastmod = 2026-12-29
 status = "partial"
 depth = "full"
 from_memory = false
@@ -19,7 +19,7 @@ root_cause = "Conversion code never clears the cleared-levels counter at new gam
 fix = "Repaired IC17 (131072 bytes, SHA-256 `2850d4f23d0ade3104a7a82e3b412752f7d542f190e52816b4d42a54818c1a2b`, CRC32 `82B00210`) programmed onto a new AMD AM27C1024-150DC. IC9 re-burned onto a new AMD AM27C020-120DC because the original had a leg broken off. Status: **programmed and verified; on Dec 21 the board ran with the repaired IC17 and a new game after the ending played normally. Full acceptance still to do.**"
 next_tech = "Read the original chip twice and check its hash against what you think is on the board before you burn anything. Don't trust a checklist written for the stock ROM set when your board runs a conversion."
 tools = ["XGecu T48", "minipro 0.7.4", "GATBOX (Raspberry Pi 5)", "MAME (pre-checks)"]
-related = ["repairs/segasonic-ic17-part-1-the-diagnosis"]
+related = ["repairs/segasonic-ic17-part-1-the-diagnosis", "repairs/segasonic-ic17-part-3-the-board-test"]
 [[parts]]
 ref = "IC17"
 part = "AM27C1024-150DC"
@@ -36,6 +36,8 @@ note = "Stay original."
 
 **Status: the board runs with the repaired IC17. A new game after the ending played normally on Dec 21. The full acceptance tests are still to do.**
 Part 1 was the diagnosis and the patch. This part is the physical phase, up to the moment before power. Part 3 is the board test.
+
+*Update, Dec 28: after a week on, the board got its first full clear, and the new game after the good ending started with no freeze. [Part 3](/repairs/segasonic-ic17-part-3-the-board-test/) has it. A public test comes before we call it fixed.*
 
 ## Update, Dec 21: the first power-on
 
