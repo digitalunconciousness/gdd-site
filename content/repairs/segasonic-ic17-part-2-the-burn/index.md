@@ -27,7 +27,7 @@ note = "New AMD chip with the repaired image. The original EPR-15787C is kept, m
 [[parts]]
 ref = "IC9"
 part = "AM27C020-120DC"
-note = "New AMD chip burned from the stock image. The original EPR-15780C (TI TMS27C020) has a pin broken off."
+note = "New AMD chip burned from the stock image. The original EPR-15780C (TI TMS27C020) looked like it had a pin broken off. The pin was only bent, and we saved the original (part 3)."
 [[parts]]
 ref = "IC8, IC18"
 part = "original"
@@ -79,6 +79,8 @@ The fix was in the data, not the code. The IC17 profile now expects the SHA-256 
 ## IC9
 
 The original IC9 (EPR-15780C, a TI TMS27C020) has a pin broken off, so I didn't try to read it. I burned a new chip from the known-good image, which matches MAME's list for that ROM. That's the right image for this board: the conversion leaves IC9 stock and only changes IC8 and IC17.
+
+*Update: the pin turned out to be just bent up, not broken off, and we were able to save the original IC9. It was the one in the board for the test in [part 3](/repairs/segasonic-ic17-part-3-the-board-test/).*
 
 The tool did, in order: the profile check, a blank check of the new AMD AM27C020, a check that the chip read all 0xFF, the write, minipro's verify, and two read-backs. All passed, and both read-backs equalled the image hash. I then reseated the chip and read it again, and it matched again.
 

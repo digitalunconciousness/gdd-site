@@ -15,7 +15,7 @@ chips = ["27C1024", "27C020"]
 safety = []
 symptom = "Freezes on the frame it was rendering after a failed or finished game. See part 1 for the cause."
 root_cause = "Conversion code never clears the cleared-levels counter at new game."
-fix = "The repaired IC17 from part 2. Status: **the board has been on since Dec 21. On Dec 28 it got the good ending, and the new game after it started with no freeze. A public test comes before we call it fixed.**"
+fix = "The repaired IC17 from part 2. Status: **the board has been on since Dec 21. On Dec 28 it got the good ending, went through the credits and name entry, and the new game after it started with no freeze. A public test comes before we call it fixed.**"
 next_tech = "Before you blame a repair for a bad run, check the controls. Our first run after a week on ended badly because of a sticky trackball, not the board."
 tools = []
 related = ["repairs/segasonic-ic17-part-1-the-diagnosis", "repairs/segasonic-ic17-part-2-the-burn"]
@@ -26,7 +26,7 @@ note = "The repaired chip from part 2."
 [[parts]]
 ref = "IC9"
 part = "original"
-note = "The original EPR-15780C was in the board for this test, not the new chip from part 2."
+note = "The original EPR-15780C. Its pin was bent, not broken off, and we saved it."
 [[parts]]
 ref = "IC8, IC18"
 part = "original"
@@ -48,7 +48,7 @@ We turned the cab off, cleaned the trackballs with isopropyl alcohol and turned 
 
 ## The good ending, then a new game
 
-The next run got the good ending. Then a new game started and played normally, with no freeze.
+The next run got the good ending, and we went through the credits and name entry. Then a new game started and played normally, with no freeze.
 
 That new game is the point of this whole series. Before the fix, the game after the ending is where the board locked up. This time it didn't. We got it on video.
 
@@ -56,7 +56,7 @@ That's the first full clear on the real board with the repaired IC17.
 
 ## IC9
 
-The original IC9 (EPR-15780C) was in the board for this test, not the new AMD chip burned in part 2. IC8 and IC18 are original too, and IC17 is the repaired chip.
+In part 2 we thought the original IC9 (EPR-15780C) had a pin broken off, so I burned a new AMD chip to replace it. The pin turned out to be just bent up, and we were able to save the original. The original IC9 was in the board for this test, not the new chip. IC8 and IC18 are original too, and IC17 is the repaired chip.
 
 ## Credit
 
