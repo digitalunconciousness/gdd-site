@@ -6,11 +6,14 @@ logic runs for real (the mirror, the export, the swap, the pruning) without Hugo
 """
 from __future__ import annotations
 
+import http.server
+import json
 import os
 import pathlib
 import subprocess
 import sys
 import tempfile
+import threading
 import unittest
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -145,6 +148,136 @@ class Deploy(unittest.TestCase):
         self.deploy()
         r = self.deploy("--status")
         self.assertIn(f"current:  {sha}", r.stdout)
+
+
+# A build that writes one page per line of PAGES and a sitemap listing them, like Hugo's.
+STUB_BUILD_PAGES = """\
+import argparse, pathlib
+ap = argparse.ArgumentParser()
+ap.add_argument("--root"); ap.add_argument("--out"); ap.add_argument("--patterns")
+a = ap.parse_args()
+root, out = pathlib.Path(a.root), pathlib.Path(a.out)
+out.mkdir(parents=True)
+locs = []
+for line in (root / "PAGES").read_text().splitlines():
+    path, text = line.split(" ", 1)
+    f = out / path.lstrip("/") / "index.html"
+    f.parent.mkdir(parents=True, exist_ok=True)
+    f.write_text(text)
+    locs.append(f"<url><loc>https://gdd.example.test{path}</loc></url>")
+(out / "sitemap.xml").write_text('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(locs) + "</urlset>")
+"""
+
+KEY = "0123456789abcdef0123456789abcdef"
+
+
+class Catcher(http.server.BaseHTTPRequestHandler):
+    posts: list = []
+    status = 200
+
+    def do_POST(self):
+        body = self.rfile.read(int(self.headers["Content-Length"]))
+        Catcher.posts.append(json.loads(body))
+        self.send_response(Catcher.status)
+        self.end_headers()
+
+    def log_message(self, *a):
+        pass
+
+
+class IndexNow(Deploy):
+    """After a publish, the pages that changed go to IndexNow; the ping never decides the publish."""
+
+    def setUp(self):
+        super().setUp()
+        (self.work / "tools" / "build.py").write_text(STUB_BUILD_PAGES)
+        self.keyfile = pathlib.Path(self.tmp.name) / "indexnow.key"
+        self.keyfile.write_text(KEY + "\n")
+        Catcher.posts, Catcher.status = [], 200
+        self.server = http.server.HTTPServer(("127.0.0.1", 0), Catcher)
+        threading.Thread(target=self.server.serve_forever, daemon=True).start()
+        self.env.update(GDD_INDEXNOW_KEY=str(self.keyfile),
+                        GDD_INDEXNOW_ENDPOINT=f"http://127.0.0.1:{self.server.server_port}/indexnow")
+
+    def tearDown(self):
+        self.server.shutdown()
+        self.server.server_close()
+        super().tearDown()
+
+    def pages(self, *lines: str) -> str:
+        (self.work / "PAGES").write_text("\n".join(lines) + "\n")
+        return self.commit("v")
+
+    def test_the_first_publish_sends_every_page_and_serves_the_key(self):
+        self.pages("/ home", "/log/a/ entry a")
+        r = self.deploy()
+        self.assertEqual(r.returncode, 0, r.stdout)
+        self.assertEqual((self.srv / "current" / f"{KEY}.txt").read_text(), KEY)
+        self.assertEqual(len(Catcher.posts), 1)
+        post = Catcher.posts[0]
+        self.assertEqual(post["host"], "gdd.example.test")
+        self.assertEqual(post["key"], KEY)
+        self.assertEqual(post["keyLocation"], f"https://gdd.example.test/{KEY}.txt")
+        self.assertEqual(sorted(post["urlList"]), ["https://gdd.example.test/", "https://gdd.example.test/log/a/"])
+
+    def test_a_later_publish_sends_only_new_changed_and_removed_pages(self):
+        self.pages("/ home", "/log/a/ entry a", "/log/b/ entry b")
+        self.deploy()
+        self.pages("/ home", "/log/a/ entry a, edited", "/log/c/ entry c")
+        r = self.deploy()
+        self.assertEqual(r.returncode, 0, r.stdout)
+        self.assertEqual(sorted(Catcher.posts[-1]["urlList"]), [
+            "https://gdd.example.test/log/a/", "https://gdd.example.test/log/b/",
+            "https://gdd.example.test/log/c/"])
+
+    def test_no_key_file_means_no_ping_and_no_key_page(self):
+        self.keyfile.unlink()
+        sha = self.pages("/ home")
+        r = self.deploy()
+        self.assertEqual(r.returncode, 0, r.stdout)
+        self.assertEqual(self.current(), sha)
+        self.assertEqual(Catcher.posts, [])
+        self.assertEqual([p.name for p in (self.srv / "current").glob("*.txt")], [])
+
+    def test_a_bad_key_is_not_used(self):
+        self.keyfile.write_text("short\n")
+        self.pages("/ home")
+        r = self.deploy()
+        self.assertEqual(r.returncode, 0, r.stdout)
+        self.assertEqual(Catcher.posts, [])
+        self.assertIn("no ping", r.stdout)
+
+    def test_a_refused_or_unreachable_ping_still_publishes(self):
+        Catcher.status = 403
+        sha = self.pages("/ home")
+        r = self.deploy()
+        self.assertEqual(r.returncode, 0, r.stdout)
+        self.assertEqual(self.current(), sha)
+        self.assertIn("refused with 403", r.stdout)
+        self.env["GDD_INDEXNOW_ENDPOINT"] = "http://127.0.0.1:9/indexnow"
+        sha = self.pages("/ home, edited")
+        r = self.deploy()
+        self.assertEqual(r.returncode, 0, r.stdout)
+        self.assertEqual(self.current(), sha)
+        self.assertIn("published anyway", r.stdout)
+
+    def test_indexnow_all_sends_every_page_of_the_published_release(self):
+        self.keyfile.unlink()
+        self.pages("/ home", "/log/a/ entry a")
+        self.deploy()
+        self.keyfile.write_text(KEY)
+        r = self.deploy("--indexnow-all")
+        self.assertEqual(r.returncode, 0, r.stdout)
+        self.assertEqual(len(Catcher.posts[-1]["urlList"]), 2)
+        self.assertTrue((self.srv / "current" / f"{KEY}.txt").is_file())
+
+    # The parent class's tests use the one-page stub build; they're not repeated here.
+    test_a_passing_commit_publishes_and_swaps_current = None
+    test_a_failing_commit_leaves_current_alone = None
+    test_five_releases_are_kept = None
+    test_no_patterns_file_publishes_nothing = None
+    test_the_commit_is_exported_without_git = None
+    test_status = None
 
 
 if __name__ == "__main__":

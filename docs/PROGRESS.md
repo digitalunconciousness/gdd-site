@@ -103,3 +103,10 @@ Waiting on:
   `deploy/README.md`, and the About page, footer, README, plan and CLAUDE.md wording. The CSP is unchanged.
 - **Installed 2026-12-23** by the owner: Umami with its website entry, the Caddy drop-in and the new Caddyfile in the
   web container (the owner reported a 200 there). The website ID went into `hugo.toml` by the next PR.
+
+## IndexNow, 2026-12-29
+
+- **The owner's call:** ping Bing through IndexNow when pages change, since Bing hadn't crawled the site.
+  The design note is `docs/plans/2026-12-29-indexnow.md`; Claude wrote it and the PR.
+- **In the repository:** the ping in `deploy/gdd-deploy` (off until `/etc/gdd/indexnow.key` exists), its tests,
+  and the install steps in `deploy/README.md`. The key itself is never committed.
