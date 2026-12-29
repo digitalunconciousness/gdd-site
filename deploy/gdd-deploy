@@ -171,6 +171,13 @@ def read_indexnow_key(cfg: Config) -> str | None:
     return key
 
 
+def write_key_file(release: pathlib.Path, key: str) -> None:
+    """The key's page, readable by Caddy whatever umask the run had (a run by hand from a root shell)."""
+    f = release / f"{key}.txt"
+    f.write_text(key)
+    os.chmod(f, 0o644)
+
+
 def sitemap_urls(release: pathlib.Path | None) -> list[str]:
     if release is None or not (release / "sitemap.xml").is_file():
         return []
@@ -250,7 +257,7 @@ def publish(cfg: Config) -> int:
             return 1
         key = read_indexnow_key(cfg)
         if key:
-            (out / f"{key}.txt").write_text(key)
+            write_key_file(out, key)
         release = cfg.releases / sha
         staging = cfg.releases / f".{sha}.{os.getpid()}"
         if release.exists():
@@ -295,9 +302,7 @@ def indexnow_all(cfg: Config) -> int:
         log("IndexNow: needs a key file and a published release")
         return 1
     release = cfg.releases / cur
-    keyfile = release / f"{key}.txt"
-    if not keyfile.is_file():
-        keyfile.write_text(key)
+    write_key_file(release, key)
     ping_indexnow(cfg, key, sitemap_urls(release))
     return 0
 

@@ -271,6 +271,20 @@ class IndexNow(Deploy):
         self.assertEqual(len(Catcher.posts[-1]["urlList"]), 2)
         self.assertTrue((self.srv / "current" / f"{KEY}.txt").is_file())
 
+    def test_the_key_page_is_world_readable_under_a_tight_umask(self):
+        # A run by hand from a root shell that still has umask 027 must not leave Caddy a 0640 file.
+        self.pages("/ home")
+        r = subprocess.run([sys.executable, str(DEPLOY)], env=self.env, capture_output=True, text=True,
+                           preexec_fn=lambda: os.umask(0o027))
+        self.assertEqual(r.returncode, 0, r.stdout)
+        keypage = self.srv / "current" / f"{KEY}.txt"
+        self.assertEqual(keypage.stat().st_mode & 0o777, 0o644)
+        keypage.chmod(0o600)
+        r = subprocess.run([sys.executable, str(DEPLOY), "--indexnow-all"], env=self.env, capture_output=True,
+                           text=True, preexec_fn=lambda: os.umask(0o027))
+        self.assertEqual(r.returncode, 0, r.stdout)
+        self.assertEqual(keypage.stat().st_mode & 0o777, 0o644)
+
     # The parent class's tests use the one-page stub build; they're not repeated here.
     test_a_passing_commit_publishes_and_swaps_current = None
     test_a_failing_commit_leaves_current_alone = None
