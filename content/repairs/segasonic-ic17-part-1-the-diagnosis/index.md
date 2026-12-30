@@ -1,12 +1,13 @@
 +++
 title = "SegaSonic the Hedgehog, IC17: a missing store instruction, a ROM checksum, and a repair I haven't burned yet"
 date = 2026-12-16
-lastmod = 2026-12-29
+lastmod = 2026-12-30
 status = "partial"
 depth = "full"
 from_memory = false
 owner_ok = true
 draft = false
+projects = ["segasonic"]
 games = ["SegaSonic the Hedgehog"]
 makers = ["Sega"]
 year = 1993
@@ -32,6 +33,8 @@ note = "Stays original."
 
 **Part 1. Status: diagnosed, repair built, verified in emulation. Not yet tested on the board.**
 Part 2 is the chip burning. Part 3 goes up after the board has been through acceptance.
+
+**Want to fix your own board? The patch file and the steps are in [the how-to](/repairs/segasonic-ic17-how-to/).**
 
 *Update, Dec 28: after a week on, the board got its first full clear, and the new game after the good ending started with no freeze. [Part 3](/repairs/segasonic-ic17-part-3-the-board-test/) has it. A public test comes before we call it fixed.*
 
@@ -106,7 +109,7 @@ The repair puts the original store back at the start of the routine, then keeps 
 
 R0 is already zero at that point because the original 006F0 instruction sets it just before the call. The new first instruction uses five bytes, which come out of erased space after the routine. The second fixup, the level tables, and both call sites are untouched.
 
-In the file that is a 20 byte window, of which 18 bytes differ. The 2 checksum bytes below bring the total to 20 changed bytes. I plan to release the patched ROM images, along with the instruction change above, so other techs with the same conversion can fix their boards. I'll release them only after the board passes its tests, so nobody burns an image that hasn't run on hardware. The raw hex bytes of the window are not listed in this entry.
+In the file that is a 20 byte window, of which 18 bytes differ. The 2 checksum bytes below bring the total to 20 changed bytes. The patch file is out, so other techs with the same conversion can fix their boards. It has no ROM in it: you apply it to a dump of your own IC17. The raw hex bytes of the window are not listed in this entry.
 
 ## The part I almost missed: the game checks its own ROM
 

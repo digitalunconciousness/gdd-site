@@ -1,11 +1,13 @@
 +++
 title = "SegaSonic the Hedgehog, IC17 part 3: a week on the real board, and the first full clear"
 date = 2026-12-28
+lastmod = 2026-12-30
 status = "partial"
 depth = "full"
 from_memory = false
 owner_ok = true
 draft = false
+projects = ["segasonic"]
 games = ["SegaSonic the Hedgehog"]
 makers = ["Sega"]
 year = 1993
@@ -35,6 +37,8 @@ note = "Stay original."
 
 **Status: first full clear on the real board, on Dec 28. A public test comes before we call it fixed.**
 [Part 1](/repairs/segasonic-ic17-part-1-the-diagnosis/) was the diagnosis and the 20 byte patch to IC17. [Part 2](/repairs/segasonic-ic17-part-2-the-burn/) was the burn and the first power-on on Dec 21. This part is the board test.
+
+**Want to fix your own board? The patch file and the steps are in [the how-to](/repairs/segasonic-ic17-how-to/).**
 
 ## A week on
 
