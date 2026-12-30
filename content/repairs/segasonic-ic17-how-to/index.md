@@ -6,6 +6,7 @@ depth = "full"
 from_memory = false
 owner_ok = true
 draft = false
+projects = ["segasonic"]
 games = ["SegaSonic the Hedgehog"]
 makers = ["Sega"]
 year = 1993

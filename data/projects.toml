@@ -55,11 +55,11 @@ summary = "Self-hosted Rust/Leptos dashboard over my Jellyfin, arr stack, Ersatz
 
 [segasonic]
 name = "SegaSonic the Hedgehog: the desuicide crash fix"
-repo = ""
-docs = ""
+repo = "https://github.com/digitalunconciousness/segasonic-ic17-fix"
+docs = "/repairs/segasonic-ic17-how-to/"
 status = "active"
-license = "Nothing released yet."
-summary = "Desuicided SegaSonic (Sega System 32) freezes on a new game after the ending. Root cause traced to the conversion patch's IC17 reset fixup; patched and burned. On Dec 28, after a week on, the real board got its first full clear with no freeze on the next game. A public test and release still to do."
+license = "No license chosen yet."
+summary = "Desuicided SegaSonic (Sega System 32) freezes on a new game after the ending, because the conversion never clears the cleared-levels count. The fix changes 20 bytes in one chip, IC17. On Dec 28, after a week on, the real board got its first full clear with no freeze on the next game. The patch file is on GitHub and the how-to has the steps. A public test is still to do."
 
 [multicade]
 name = "Barcade multicade cabinet"

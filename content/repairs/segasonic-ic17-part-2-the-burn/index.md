@@ -1,12 +1,13 @@
 +++
 title = "SegaSonic the Hedgehog, IC17 part 2: reading the originals, burning the repair chips, and the one thing that nearly went wrong"
 date = 2026-12-17
-lastmod = 2026-12-29
+lastmod = 2026-12-30
 status = "partial"
 depth = "full"
 from_memory = false
 owner_ok = true
 draft = false
+projects = ["segasonic"]
 games = ["SegaSonic the Hedgehog"]
 makers = ["Sega"]
 year = 1993
@@ -36,6 +37,8 @@ note = "Stay original."
 
 **Status: the board runs with the repaired IC17. A new game after the ending played normally on Dec 21. The full acceptance tests are still to do.**
 Part 1 was the diagnosis and the patch. This part is the physical phase, up to the moment before power. Part 3 is the board test.
+
+**Want to fix your own board? The patch file and the steps are in [the how-to](/repairs/segasonic-ic17-how-to/).**
 
 *Update, Dec 28: after a week on, the board got its first full clear, and the new game after the good ending started with no freeze. [Part 3](/repairs/segasonic-ic17-part-3-the-board-test/) has it. A public test comes before we call it fixed.*
 
