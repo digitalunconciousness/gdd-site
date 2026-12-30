@@ -59,7 +59,7 @@ repo = ""
 docs = ""
 status = "active"
 license = "Nothing released yet."
-summary = "Desuicided SegaSonic (Sega System 32) freezes on a new game after the ending. Root cause traced to the conversion patch's IC17 reset fixup; patched and burned, and on Dec 21 the real board ran a normal new game after an ending. Full board acceptance and release still to do."
+summary = "Desuicided SegaSonic (Sega System 32) freezes on a new game after the ending. Root cause traced to the conversion patch's IC17 reset fixup; patched and burned. On Dec 28, after a week on, the real board got its first full clear with no freeze on the next game. A public test and release still to do."
 
 [multicade]
 name = "Barcade multicade cabinet"
