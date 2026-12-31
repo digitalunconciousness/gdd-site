@@ -306,5 +306,21 @@ class Profiles(unittest.TestCase):
                         self.assertIn(url, page)
 
 
+class ProjectPages(unittest.TestCase):
+    def test_a_project_page_shows_its_own_text(self):
+        """content/projects/<key>/_index.md adds text to that project's page, between the header
+        and the entry list (the SegaSonic level select section is the first)."""
+        term = (ROOT / "layouts" / "projects" / "term.html").read_text()
+        self.assertIn("{{ .Content }}", term)
+        self.assertLess(term.index("</header>"), term.index("{{ .Content }}"))
+        self.assertLess(term.index("{{ .Content }}"), term.index('partial "entry-list.html"'))
+
+    def test_each_project_text_belongs_to_a_project(self):
+        import tomllib
+        projects = tomllib.loads((ROOT / "data" / "projects.toml").read_text())
+        for page in (ROOT / "content" / "projects").glob("*/_index.md"):
+            with self.subTest(project=page.parent.name):
+                self.assertIn(page.parent.name, projects)
+
 if __name__ == "__main__":
     unittest.main()

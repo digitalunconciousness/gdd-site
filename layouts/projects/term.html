@@ -10,5 +10,6 @@
   </ul>{{ end }}{{ end }}
   {{ with .OutputFormats.Get "rss" }}<p class="feed"><a href="{{ .RelPermalink }}">RSS feed for this project</a></p>{{ end }}
 </header>
+{{ .Content }}
 {{ partial "entry-list.html" (dict "pages" .Pages "empty" "No entries yet.") }}
 {{ end }}
